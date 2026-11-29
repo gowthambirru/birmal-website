@@ -1,15 +1,9 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import {
-  gsap,
-  useGSAP,
-  ScrollTrigger,
-  MOTION_QUERIES,
-  prefersReducedMotion,
-  resolveMotionConfig,
-} from "@/lib/gsap";
+import * as Dialog from "@radix-ui/react-dialog";
+import { BRAND_CONFIG } from "@/config/brand";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { X, Eye } from "lucide-react";
 
@@ -19,317 +13,218 @@ interface GalleryItem {
   category: "packs" | "lifestyle";
   src: string;
   description: string;
+  isCutout?: boolean;
 }
+
+const GALLERY_ITEMS: GalleryItem[] = [
+  {
+    id: "real-bottles-lineup",
+    title: "BIRMAL Shelf-Ready Bottles",
+    category: "packs",
+    src: "/images/products/birmal-bottles-real.webp",
+    description: "Tamper-evident green-capped BIRMAL pine concentrate bottles ready for dispatch.",
+  },
+  {
+    id: "bottle-lineup",
+    title: "Complete Pack Family",
+    category: "packs",
+    src: "/images/products/bottle-lineup.webp",
+    description: "From 200 ml starter bottles to 5L commercial jerry cans.",
+  },
+  {
+    id: "bottle-1l",
+    title: "1 Litre Bestseller Pack (MRP ₹330)",
+    category: "packs",
+    src: "/images/products/bottle-1l-cutout.webp",
+    description: "Flagship household pack making 66+ buckets (330+ litres) of fresh pine solution.",
+    isCutout: true,
+  },
+  {
+    id: "bottle-5l",
+    title: "5 Litre Commercial Can (MRP ₹1,450)",
+    category: "packs",
+    src: "/images/products/bottle-5l-cutout.webp",
+    description: "Heavy-duty dual-handle container for clinics, schools, offices, and societies.",
+    isCutout: true,
+  },
+  {
+    id: "bottle-500ml",
+    title: "500 ml Daily Pack (MRP ₹170)",
+    category: "packs",
+    src: "/images/products/bottle-500ml-cutout.webp",
+    description: "Balanced size for daily kitchens and 1–2 BHK floor mopping.",
+    isCutout: true,
+  },
+  {
+    id: "bottle-200ml",
+    title: "200 ml Trial Bottle (MRP ₹70)",
+    category: "packs",
+    src: "/images/products/bottle-200ml-cutout.webp",
+    description: "Handy starter size for bathrooms and first-time home trial.",
+    isCutout: true,
+  },
+  {
+    id: "hero-living-mop",
+    title: "Daily Marble Mopping",
+    category: "lifestyle",
+    src: "/images/lifestyle/hero-living-mop.webp",
+    description: "Clean, barefoot-safe gloss across sunlit Indian marble floors.",
+  },
+  {
+    id: "indoor-marble",
+    title: "Mirror-Clean Living Room",
+    category: "lifestyle",
+    src: "/images/lifestyle/about-indoor.webp",
+    description: "Neutral pH 7.0 lifts grime while protecting natural marble luster.",
+  },
+  {
+    id: "balcony-granite",
+    title: "Granite & Outdoor Balconies",
+    category: "lifestyle",
+    src: "/images/lifestyle/about-balcony.webp",
+    description: "Cuts tracked dust and rain residue quickly on stone balconies.",
+  },
+  {
+    id: "faq-splash",
+    title: "Natural Pine Freshness",
+    category: "lifestyle",
+    src: "/images/lifestyle/faq-splash.webp",
+    description: "Concentrated pine extract leaves rooms smelling crisp for 8–12 hours.",
+  },
+];
 
 export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState<string>("all");
-  const [selectedImage, setSelectedImage] = useState<GalleryItem | null>(null);
-  const pageRef = useRef<HTMLDivElement>(null);
-  const modalCardRef = useRef<HTMLDivElement>(null);
-  const hasFilteredRef = useRef(false);
+  const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
 
-  useEffect(() => {
-    if (!selectedImage) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedImage(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedImage]);
-
-  const handleCategoryChange = (cat: string) => {
-    hasFilteredRef.current = true;
-    setActiveCategory(cat);
-  };
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(
-        {
-          reduceMotion: MOTION_QUERIES.reduceMotion,
-          isMobile: MOTION_QUERIES.isMobile,
-          isDesktop: MOTION_QUERIES.isDesktop,
-        },
-        (context) => {
-          const motion = resolveMotionConfig(context.conditions);
-          const cards = gsap.utils.toArray<HTMLElement>(".gallery-card", pageRef.current);
-          if (!cards.length) return;
-
-          if (!hasFilteredRef.current) {
-            gsap.set(cards, {
-              autoAlpha: 0,
-              y: motion.y(20, 6),
-              scale: motion.reduced ? 0.99 : 0.97,
-            });
-            ScrollTrigger.batch(cards, {
-              start: "top 88%",
-              once: true,
-              onEnter: (batch) =>
-                gsap.to(batch, {
-                  autoAlpha: 1,
-                  y: 0,
-                  scale: 1,
-                  duration: motion.dur(0.48, 0.34),
-                  stagger: motion.reduced ? 0.035 : 0.055,
-                  ease: "power3.out",
-                  clearProps: "transform,opacity,visibility",
-                  overwrite: true,
-                }),
-            });
-          } else {
-            gsap.fromTo(
-              cards,
-              {
-                autoAlpha: 0,
-                y: motion.reduced ? 4 : 14,
-                scale: motion.reduced ? 0.99 : 0.96,
-              },
-              {
-                autoAlpha: 1,
-                y: 0,
-                scale: 1,
-                duration: motion.dur(0.36, 0.25),
-                stagger: motion.reduced ? 0.025 : 0.04,
-                ease: "power3.out",
-                clearProps: "transform,opacity,visibility",
-                overwrite: true,
-              }
-            );
-            ScrollTrigger.refresh();
-          }
-        }
-      );
-    },
-    { scope: pageRef, dependencies: [activeCategory] }
-  );
-
-  useGSAP(
-    () => {
-      if (!selectedImage || !modalCardRef.current) return;
-      const reduced = prefersReducedMotion();
-
-      gsap.fromTo(
-        modalCardRef.current,
-        { autoAlpha: 0, scale: reduced ? 0.99 : 0.94, y: reduced ? 4 : 12 },
-        {
-          autoAlpha: 1,
-          scale: 1,
-          y: 0,
-          duration: reduced ? 0.22 : 0.28,
-          ease: "power3.out",
-          clearProps: "transform,opacity,visibility",
-          overwrite: true,
-        }
-      );
-    },
-    { scope: pageRef, dependencies: [selectedImage] }
-  );
-
-  const galleryItems: GalleryItem[] = [
-    {
-      id: "lineup",
-      title: "Complete BIRMAL Pack Lineup",
-      category: "packs",
-      src: "/images/products/bottle-lineup.webp",
-      description: "Full range from 200 ml (₹70) and 500 ml (₹170) to 1 Litre (₹330) and 5 Litre bulk cans (₹1,450).",
-    },
-    {
-      id: "real-batch",
-      title: "BIRMAL Concentrated Bottles — Retail Showcase",
-      category: "packs",
-      src: "/images/products/birmal-bottles-real.webp",
-      description: "Tamper-evident green-capped bottles with pine fresh concentrate labels ready for retail shelves.",
-    },
-    {
-      id: "1l",
-      title: "BIRMAL 1 Litre Bottle (MRP ₹330)",
-      category: "packs",
-      src: "/images/products/bottle-1l.webp",
-      description: "Our top-selling family pack with measuring cap. Makes 100+ litres of cleaning solution.",
-    },
-    {
-      id: "5l",
-      title: "BIRMAL 5 Litres Bulk Can (MRP ₹1,450)",
-      category: "packs",
-      src: "/images/products/bottle-5l.webp",
-      description: "Sturdy HDPE jerry can built for offices, hospitals, clinics, and facility housekeeping.",
-    },
-    {
-      id: "500ml",
-      title: "BIRMAL 500 ml Everyday Bottle (MRP ₹170)",
-      category: "packs",
-      src: "/images/products/bottle-500ml.webp",
-      description: "Easy-grip 500 ml pack ideal for daily kitchen, living room, and balcony mopping.",
-    },
-    {
-      id: "200ml",
-      title: "BIRMAL 200 ml Trial Bottle (MRP ₹70)",
-      category: "packs",
-      src: "/images/products/bottle-200ml.webp",
-      description: "Compact pack to sample BIRMAL at home, pack for travel, or deep-clean bathrooms.",
-    },
-    {
-      id: "balcony",
-      title: "Clean Balcony & Patio Tiles",
-      category: "lifestyle",
-      src: "/images/lifestyle/about-balcony.webp",
-      description: "Outdoor stone and balcony flooring washed clean with zero sticky streaks.",
-    },
-    {
-      id: "living-room",
-      title: "Italian Marble Living Room Finish",
-      category: "lifestyle",
-      src: "/images/lifestyle/about-indoor.webp",
-      description: "Natural marble gloss stays bright thanks to our acid-free neutral pH 7.0 formula.",
-    },
-    {
-      id: "dilution",
-      title: "Two-Cap Bucket Dilution",
-      category: "lifestyle",
-      src: "/images/lifestyle/how-to-use-step1.webp",
-      description: "Just 2 caps (15–20 ml) stirred into 5 litres of water cleans an entire home.",
-    },
-    {
-      id: "mop-action",
-      title: "Smooth, Non-Sticky Mopping",
-      category: "lifestyle",
-      src: "/images/lifestyle/how-to-use-step2.webp",
-      description: "Lifts kitchen oil and dusty footprints cleanly without a second plain-water rinse.",
-    },
-    {
-      id: "bathroom-tiles",
-      title: "Fresh Bathroom Walls & Floor Tiles",
-      category: "lifestyle",
-      src: "/images/lifestyle/how-to-use-step3.webp",
-      description: "Clears soap residue and odours while leaving a crisp natural pine scent.",
-    },
-    {
-      id: "splash",
-      title: "Pine Concentrate Active Formula",
-      category: "lifestyle",
-      src: "/images/lifestyle/faq-splash.webp",
-      description: "Dense pine concentrate engineered to stay strong even when heavily diluted in water.",
-    },
-  ];
-
-  const filteredItems =
+  const filtered =
     activeCategory === "all"
-      ? galleryItems
-      : galleryItems.filter((item) => item.category === activeCategory);
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
 
   return (
-    <div ref={pageRef} className="w-full bg-white pb-24">
+    <div className="w-full bg-brand-canvas pb-20">
       <PageHeroBanner
-        eyebrow="PACK SHOTS & RESULTS"
-        title="BIRMAL Gallery"
-        description="Real bottle photos, full pack sizes, and everyday streak-free cleaning results across homes and workplaces."
-      >
-        {/* Filter Tabs */}
-        <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
-          {[
-            { id: "all", label: "ALL IMAGES" },
-            { id: "packs", label: "PRODUCT PACKS" },
-            { id: "lifestyle", label: "CLEANING LIFESTYLE" },
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => handleCategoryChange(tab.id)}
-              className={`px-6 py-2.5 rounded-full text-xs font-extrabold tracking-wider transition-all duration-200 active:scale-95 ${
-                activeCategory === tab.id
-                  ? "bg-[#0FA942] text-white shadow-pill"
-                  : "bg-white/[0.08] text-teal-100 border border-white/20 hover:bg-white/[0.16]"
-              }`}
-            >
-              {tab.label}
-            </button>
-          ))}
-        </div>
-      </PageHeroBanner>
+        eyebrow="BRAND & PRODUCT GALLERY"
+        title="BIRMAL in Real Homes & Shelves"
+        description="Explore all four pack sizes, studio bottle shots, and bright surface photography."
+      />
 
-      {/* Gallery Grid */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-          {filteredItems.map((item) => (
-            <div
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+        {/* Filter Pills */}
+        <div className="flex flex-wrap items-center justify-center gap-2.5">
+          {[
+            { id: "all", label: "All Photos" },
+            { id: "packs", label: "Bottle Packs" },
+            { id: "lifestyle", label: "Homes & Surfaces" },
+          ].map((cat) => {
+            const active = activeCategory === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveCategory(cat.id)}
+                className={`px-5 min-h-[44px] rounded-full text-xs font-extrabold tracking-wide transition-colors border ${
+                  active
+                    ? "bg-brand-pine text-white border-brand-pine shadow-sm"
+                    : "bg-white text-brand-pine border-brand-border hover:bg-brand-sage"
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filtered.map((item) => (
+            <button
               key={item.id}
-              onClick={() => setSelectedImage(item)}
-              className="gallery-card group relative bg-white rounded-3xl overflow-hidden shadow-card hover:shadow-card-hover transition-[box-shadow,border-color] duration-300 cursor-pointer border border-emerald-950/10 flex flex-col justify-between"
+              type="button"
+              onClick={() => setSelectedItem(item)}
+              className="group text-left bg-white rounded-3xl border border-brand-border overflow-hidden shadow-soft hover:border-brand-emerald/45 hover:-translate-y-1 transition-all duration-200 flex flex-col focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald"
             >
-              {/* Image Container */}
-              <div className="relative w-full h-64 sm:h-72 p-4 flex items-center justify-center bg-[#F8FBFA]">
+              <div
+                className={`relative aspect-[4/3] w-full overflow-hidden ${
+                  item.isCutout ? "bg-brand-sand/70 p-6 flex items-center justify-center" : "bg-brand-sand"
+                }`}
+              >
                 <Image
                   src={item.src}
                   alt={item.title}
-                  fill
-                  loading="eager"
-                  className="object-contain p-3 group-hover:scale-105 transition-transform duration-300"
+                  width={900}
+                  height={675}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  className={
+                    item.isCutout
+                      ? "h-full w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                      : "w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  }
                 />
-                {/* Overlay on Hover */}
-                <div className="absolute inset-0 bg-[#042826]/65 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center text-white gap-2.5">
-                  <div className="w-10 h-10 rounded-full bg-[#0FA942] flex items-center justify-center shadow-lg scale-90 group-hover:scale-100 transition-transform duration-200">
-                    <Eye className="w-5 h-5 text-white" />
-                  </div>
-                  <span className="text-xs font-extrabold uppercase tracking-wider">
-                    View Fullscreen
-                  </span>
-                </div>
+                <span className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 text-brand-pine flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm">
+                  <Eye className="w-4 h-4" />
+                </span>
               </div>
-
-              {/* Caption Card */}
-              <div className="p-5 bg-white border-t border-emerald-950/[0.06] space-y-1">
-                <h3 className="text-sm font-extrabold text-[#063B38] group-hover:text-[#0FA942] transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-xs text-gray-500 leading-snug line-clamp-2">
+              <div className="p-5 space-y-1">
+                <h2 className="text-base font-extrabold text-brand-pine">{item.title}</h2>
+                <p className="text-xs sm:text-sm text-brand-pine-muted leading-relaxed">
                   {item.description}
                 </p>
               </div>
-            </div>
+            </button>
           ))}
         </div>
-      </section>
 
-      {/* Lightbox Modal */}
-      {selectedImage && (
-        <div
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6"
-          onClick={() => setSelectedImage(null)}
+        {/* Radix Dialog Lightbox Modal */}
+        <Dialog.Root
+          open={Boolean(selectedItem)}
+          onOpenChange={(open) => {
+            if (!open) setSelectedItem(null);
+          }}
         >
-          <div
-            ref={modalCardRef}
-            className="relative bg-white rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[90vh]"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="p-4 sm:p-5 flex items-center justify-between border-b border-gray-100 bg-[#F5F9F7]">
-              <div>
-                <h3 className="text-base sm:text-lg font-black text-[#063B38]">
-                  {selectedImage.title}
-                </h3>
-                <p className="text-xs text-gray-500">{selectedImage.description}</p>
-              </div>
-              <button
-                onClick={() => setSelectedImage(null)}
-                aria-label="Close"
-                className="w-9 h-9 rounded-full bg-gray-200 text-gray-700 flex items-center justify-center hover:bg-[#0FA942] hover:text-white active:scale-95 transition-all"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Modal Image Body */}
-            <div className="relative w-full h-[50vh] sm:h-[65vh] bg-white p-4 flex items-center justify-center">
-              <Image
-                src={selectedImage.src}
-                alt={selectedImage.title}
-                fill
-                className="object-contain"
-              />
-            </div>
-          </div>
-        </div>
-      )}
+          <Dialog.Portal>
+            <Dialog.Overlay className="fixed inset-0 z-50 bg-brand-pine/55 backdrop-blur-sm" />
+            <Dialog.Content
+              aria-describedby={undefined}
+              className="fixed left-1/2 top-1/2 z-50 -translate-x-1/2 -translate-y-1/2 w-[92vw] max-w-3xl bg-white rounded-3xl border border-brand-border shadow-2xl overflow-hidden focus:outline-none"
+            >
+              {selectedItem && (
+                <div>
+                  <div className="flex items-center justify-between px-6 py-4 border-b border-brand-border">
+                    <div>
+                      <Dialog.Title className="font-display text-lg sm:text-xl font-bold text-brand-pine">
+                        {selectedItem.title}
+                      </Dialog.Title>
+                      <p className="text-xs text-brand-pine-muted mt-0.5">
+                        {selectedItem.description}
+                      </p>
+                    </div>
+                    <Dialog.Close asChild>
+                      <button
+                        type="button"
+                        aria-label="Close preview"
+                        className="w-10 h-10 rounded-full bg-brand-sand text-brand-pine flex items-center justify-center hover:bg-brand-sage shrink-0"
+                      >
+                        <X className="w-5 h-5" />
+                      </button>
+                    </Dialog.Close>
+                  </div>
+                  <div className="bg-brand-sand/50 p-4 sm:p-6 flex items-center justify-center max-h-[72vh]">
+                    <Image
+                      src={selectedItem.src}
+                      alt={selectedItem.title}
+                      width={1200}
+                      height={900}
+                      className="max-h-[62vh] w-auto object-contain rounded-2xl"
+                    />
+                  </div>
+                </div>
+              )}
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
+      </section>
     </div>
   );
 }

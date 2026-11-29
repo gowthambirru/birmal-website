@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
+import { MotionProvider } from "@/components/MotionProvider";
 import { BRAND_CONFIG } from "@/config/brand";
+
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-display",
+  display: "swap",
+});
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -19,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://birmal.in"),
   title: `${BRAND_CONFIG.name} | Strong Concentrated Floor Cleaner — Pine Fresh`,
   description:
-    "BIRMAL Concentrated Floor Cleaner by Birrumalae Pharma. 2X tough on stains, 99.9% germ protection, safe on marble & granite, with natural long-lasting pine freshness.",
+    "BIRMAL Concentrated Floor Cleaner by Birrumalae Pharma, Hyderabad. 2 caps in 5 litres clean marble, granite, and tiles with zero sticky residue and lasting pine freshness.",
   icons: {
     icon: [
       { url: `${basePath}/favicon.ico` },
@@ -35,20 +43,20 @@ export const metadata: Metadata = {
     "Birrumalae Pharma",
     "Hyderabad Floor Cleaner",
     "Marble Safe Cleaner",
-    "Best Floor Cleaner India",
+    "Granite Floor Cleaner India",
   ],
-  authors: [{ name: "Birrumalae Pharma Private Limited" }],
+  authors: [{ name: BRAND_CONFIG.companyLegalName }],
   openGraph: {
-    title: "BIRMAL Concentrated Floor Cleaner",
-    description: "Strong Concentrated Cleaner — Freshness In Every Clean.",
+    title: "BIRMAL Concentrated Floor Cleaner — Pine Fresh",
+    description: "Two caps. Five litres. Mirror-clean marble, granite & tile floors.",
     url: "https://birmal.in",
     siteName: "BIRMAL Official Website",
     images: [
       {
-        url: "/images/products/bottle-lineup.png",
+        url: "/images/lifestyle/hero-living-mop.webp",
         width: 1200,
-        height: 630,
-        alt: "BIRMAL Floor Cleaner Lineup",
+        height: 896,
+        alt: "BIRMAL Pine Fresh Concentrated Floor Cleaner",
       },
     ],
     locale: "en_IN",
@@ -62,12 +70,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={jakarta.variable}>
-      <body className="font-sans antialiased bg-white text-gray-900 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
-        <Header />
-        <main className="flex-1 w-full">{children}</main>
-        <Footer />
-        <BackToTop />
+    <html lang="en" className={`${fraunces.variable} ${jakarta.variable}`}>
+      <body className="font-sans antialiased bg-brand-canvas text-brand-pine min-h-screen flex flex-col selection:bg-brand-emerald selection:text-white">
+        <MotionProvider>
+          <Header />
+          <main className="flex-1 w-full">{children}</main>
+          <Footer />
+          <BackToTop />
+        </MotionProvider>
       </body>
     </html>
   );

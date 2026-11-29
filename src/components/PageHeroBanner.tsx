@@ -1,90 +1,81 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap, useGSAP, MOTION_QUERIES, resolveMotionConfig } from "@/lib/gsap";
-import { WaveDivider } from "@/components/WaveDivider";
+import { motion } from "framer-motion";
 
 interface PageHeroBannerProps {
   eyebrow: string;
   title: React.ReactNode;
   description: string;
   children?: React.ReactNode;
-  waveFillColor?: string;
+  surface?: "sand" | "canvas";
 }
 
 /**
- * Shared editorial subpage hero header with subtle radial lighting,
- * architectural line grid, and GSAP entrance choreography.
+ * Bright editorial inner-page hero banner with clean hairline border
+ * and lightweight GPU entrance motion.
  */
 export function PageHeroBanner({
   eyebrow,
   title,
   description,
   children,
-  waveFillColor = "#FFFFFF",
+  surface = "sand",
 }: PageHeroBannerProps) {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(
-        {
-          reduceMotion: MOTION_QUERIES.reduceMotion,
-          isMobile: MOTION_QUERIES.isMobile,
-          isDesktop: MOTION_QUERIES.isDesktop,
-        },
-        (context) => {
-          const motion = resolveMotionConfig(context.conditions);
-
-          gsap.from(".hero-stagger", {
-            y: motion.y(20, 6),
-            autoAlpha: 0,
-            duration: motion.dur(motion.desktop ? 0.55 : 0.42, 0.36),
-            stagger: motion.reduced ? 0.05 : 0.08,
-            ease: "power3.out",
-            clearProps: "transform,opacity,visibility",
-          });
-        }
-      );
-    },
-    { scope: sectionRef }
-  );
-
   return (
     <section
-      ref={sectionRef}
-      className="relative bg-gradient-to-b from-[#032422] via-[#063B38] to-[#084642] text-white pt-12 sm:pt-16 pb-0 overflow-hidden"
+      className={`relative pt-10 sm:pt-14 pb-12 sm:pb-16 border-b border-brand-border overflow-x-clip ${
+        surface === "sand" ? "bg-brand-sand" : "bg-brand-canvas"
+      }`}
     >
-      {/* Subtle Architectural Grid & Crown Light */}
-      <div className="absolute inset-0 bg-architectural-grid pointer-events-none opacity-70" />
       <div
         aria-hidden="true"
-        className="absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[320px] rounded-full pointer-events-none opacity-35"
+        className="pointer-events-none absolute -top-24 right-0 w-[420px] h-[320px] rounded-full opacity-55"
         style={{
           background:
-            "radial-gradient(ellipse at center, rgba(15, 169, 66, 0.35) 0%, rgba(15, 169, 66, 0) 70%)",
+            "radial-gradient(circle, rgba(234, 244, 238, 0.95) 0%, rgba(234, 244, 238, 0) 70%)",
         }}
       />
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
-        <div className="hero-stagger inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-emerald-400/25 text-emerald-300 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] backdrop-blur-sm">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#22C55E]" />
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-sage border border-brand-emerald/20 text-brand-emerald text-[11px] font-extrabold uppercase tracking-[0.14em]"
+        >
+          <span className="w-1.5 h-1.5 rounded-full bg-brand-emerald" />
           <span>{eyebrow}</span>
-        </div>
+        </motion.div>
 
-        <h1 className="hero-stagger text-3xl sm:text-5xl font-black tracking-[-0.02em] leading-[1.12] text-white">
+        <motion.h1
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, delay: 0.05, ease: "easeOut" }}
+          className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-[1.12] text-brand-pine"
+        >
           {title}
-        </h1>
+        </motion.h1>
 
-        <p className="hero-stagger text-sm sm:text-base text-teal-100/85 leading-relaxed max-w-2xl mx-auto font-normal">
+        <motion.p
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.42, delay: 0.1, ease: "easeOut" }}
+          className="text-sm sm:text-base text-brand-pine-muted leading-relaxed max-w-xl mx-auto"
+        >
           {description}
-        </p>
+        </motion.p>
 
-        {children && <div className="hero-stagger pt-2">{children}</div>}
+        {children && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.42, delay: 0.15, ease: "easeOut" }}
+            className="pt-2"
+          >
+            {children}
+          </motion.div>
+        )}
       </div>
-
-      <WaveDivider fillColor={waveFillColor} bgColor="transparent" className="mt-8 sm:mt-10" />
     </section>
   );
 }

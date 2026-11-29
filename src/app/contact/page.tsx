@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useRef } from "react";
-import { gsap, useGSAP, MOTION_QUERIES, prefersReducedMotion, resolveMotionConfig } from "@/lib/gsap";
+import { useState } from "react";
 import { BRAND_CONFIG } from "@/config/brand";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import {
@@ -20,261 +19,254 @@ export default function ContactPage() {
     name: "",
     phone: "",
     email: "",
-    inquiryType: "Retail Purchase",
+    inquiryType: "Retail Household Purchase",
     message: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-  const pageRef = useRef<HTMLDivElement>(null);
-  const successRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(
-        {
-          reduceMotion: MOTION_QUERIES.reduceMotion,
-          all: "(min-width: 0px)",
-        },
-        (context) => {
-          const motion = resolveMotionConfig(context.conditions);
-          gsap.from(".contact-col", {
-            y: motion.reduced ? 5 : 18,
-            autoAlpha: 0,
-            duration: motion.dur(0.55, 0.36),
-            stagger: motion.reduced ? 0.06 : 0.1,
-            clearProps: "transform,opacity,visibility",
-            scrollTrigger: {
-              trigger: ".contact-grid",
-              start: "top 86%",
-              once: true,
-            },
-          });
-        }
-      );
-    },
-    { scope: pageRef }
-  );
-
-  useGSAP(
-    () => {
-      if (!submitted || !successRef.current) return;
-      const reduced = prefersReducedMotion();
-
-      gsap.fromTo(
-        successRef.current,
-        { autoAlpha: 0, scale: reduced ? 0.99 : 0.94, y: reduced ? 4 : 12 },
-        {
-          autoAlpha: 1,
-          scale: 1,
-          y: 0,
-          duration: reduced ? 0.28 : 0.4,
-          ease: reduced ? "power2.out" : "back.out(1.5)",
-          clearProps: "transform,opacity,visibility",
-        }
-      );
-    },
-    { scope: pageRef, dependencies: [submitted] }
-  );
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-    }, 550);
+    setSubmitted(true);
   };
 
+  const compiledText = `BIRMAL Inquiry (${formData.inquiryType})\nName: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email}\nDetails: ${formData.message}`;
+  const whatsappDispatchUrl = `https://wa.me/919912359793?text=${encodeURIComponent(
+    compiledText
+  )}`;
+  const mailtoDispatchUrl = `mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=${encodeURIComponent(
+    `BIRMAL Inquiry: ${formData.inquiryType} - ${formData.name}`
+  )}&body=${encodeURIComponent(compiledText)}`;
+
   return (
-    <div ref={pageRef} className="w-full bg-white pb-24">
+    <div className="w-full bg-brand-canvas pb-20">
       <PageHeroBanner
         eyebrow="GET IN TOUCH"
         title="Contact BIRMAL"
-        description="Ordering for home, stocking your store, or looking for commercial bulk rates? Reach our Hyderabad team directly."
+        description="Ordering for your home, stocking a supermarket, or quoting commercial 5L cans? Reach our Hyderabad team directly."
       />
 
-      {/* 2-Column Contact Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-        <div className="contact-grid grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-          {/* Left Column (7 cols): Interactive Form */}
-          <div className="contact-col lg:col-span-7 bg-[#F5F9F7] rounded-3xl p-8 sm:p-12 border border-emerald-950/10 shadow-card">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+          {/* Left Column (7 cols): Interactive Dispatch Form */}
+          <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 border border-brand-border shadow-soft">
             {submitted ? (
-              <div ref={successRef} className="text-center py-12 space-y-4">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 text-[#0FA942] flex items-center justify-center mx-auto shadow-md">
-                  <CheckCircle2 className="w-10 h-10" />
+              <div className="text-center py-8 space-y-5">
+                <div className="w-14 h-14 rounded-full bg-brand-sage text-brand-emerald flex items-center justify-center mx-auto">
+                  <CheckCircle2 className="w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-black text-[#063B38]">
-                  Thank You, {formData.name}!
-                </h3>
-                <p className="text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
-                  Your inquiry regarding <strong className="text-gray-900">{formData.inquiryType}</strong> has been received by our Hyderabad customer care desk. Our sales team will get back to you shortly at {formData.phone || formData.email}.
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand-pine">
+                  Ready to Send, {formData.name}
+                </h2>
+                <p className="text-sm text-brand-pine-muted max-w-md mx-auto leading-relaxed">
+                  Choose below to dispatch your <strong className="text-brand-pine">{formData.inquiryType}</strong> message directly to our Hyderabad desk with one tap:
                 </p>
-                <div className="pt-4">
+
+                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+                  <a
+                    href={whatsappDispatchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 min-h-[48px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>Send via WhatsApp</span>
+                  </a>
+                  <a
+                    href={mailtoDispatchUrl}
+                    className="btn-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-full bg-brand-pine hover:bg-brand-pine-deep text-white text-xs font-extrabold uppercase tracking-wider"
+                  >
+                    <Mail className="w-4 h-4" />
+                    <span>Send via Email App</span>
+                  </a>
+                </div>
+
+                <div className="pt-2">
                   <button
+                    type="button"
                     onClick={() => {
                       setSubmitted(false);
                       setFormData({
                         name: "",
                         phone: "",
                         email: "",
-                        inquiryType: "Retail Purchase",
+                        inquiryType: "Retail Household Purchase",
                         message: "",
                       });
                     }}
-                    className="btn-interactive px-6 py-2.5 rounded-full bg-[#063B38] text-white text-xs font-extrabold uppercase tracking-wider hover:bg-[#0FA942]"
+                    className="text-xs font-bold text-brand-pine-muted hover:text-brand-pine underline underline-offset-4 py-2"
                   >
-                    Send Another Message
+                    Edit or write a new inquiry
                   </button>
                 </div>
               </div>
             ) : (
-              <form id="dealership" onSubmit={handleSubmit} className="space-y-6">
+              <form id="dealership" onSubmit={handleSubmit} className="space-y-5">
                 <div>
-                  <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#0FA942] block mb-1">
+                  <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-emerald block mb-1">
                     ONLINE INQUIRY
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-black text-[#063B38] tracking-tight">
+                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand-pine">
                     Send Us a Message
                   </h2>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-2">
+                    <label
+                      htmlFor="contact-name"
+                      className="block text-xs font-extrabold uppercase tracking-wider text-brand-pine mb-1.5"
+                    >
                       Full Name *
                     </label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       placeholder="e.g. Ramesh Kumar"
                       value={formData.name}
-                      onChange={(e) =>
-                        setFormData({ ...formData, name: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:border-[#0FA942] focus:ring-2 focus:ring-[#0FA942]/30 shadow-sm transition-all"
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      className="w-full px-4 min-h-[46px] rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-pine focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/25"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-2">
+                    <label
+                      htmlFor="contact-phone"
+                      className="block text-xs font-extrabold uppercase tracking-wider text-brand-pine mb-1.5"
+                    >
                       Phone Number *
                     </label>
                     <input
+                      id="contact-phone"
                       type="tel"
                       required
                       placeholder="e.g. +91 98765 43210"
                       value={formData.phone}
-                      onChange={(e) =>
-                        setFormData({ ...formData, phone: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:border-[#0FA942] focus:ring-2 focus:ring-[#0FA942]/30 shadow-sm transition-all"
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      className="w-full px-4 min-h-[46px] rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-pine focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/25"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-2">
+                    <label
+                      htmlFor="contact-email"
+                      className="block text-xs font-extrabold uppercase tracking-wider text-brand-pine mb-1.5"
+                    >
                       Email Address *
                     </label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       placeholder="e.g. ramesh@example.com"
                       value={formData.email}
-                      onChange={(e) =>
-                        setFormData({ ...formData, email: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:border-[#0FA942] focus:ring-2 focus:ring-[#0FA942]/30 shadow-sm transition-all"
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      className="w-full px-4 min-h-[46px] rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-pine focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/25"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-2">
+                    <label
+                      htmlFor="contact-type"
+                      className="block text-xs font-extrabold uppercase tracking-wider text-brand-pine mb-1.5"
+                    >
                       Inquiry Type
                     </label>
                     <select
+                      id="contact-type"
                       value={formData.inquiryType}
                       onChange={(e) =>
                         setFormData({ ...formData, inquiryType: e.target.value })
                       }
-                      className="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:border-[#0FA942] focus:ring-2 focus:ring-[#0FA942]/30 shadow-sm transition-all"
+                      className="w-full px-4 min-h-[46px] rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-pine focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/25"
                     >
-                      <option value="Retail Purchase">Retail Household Purchase</option>
-                      <option value="Bulk Supply">Bulk Orders &amp; Commercial Supply</option>
-                      <option value="Dealership">Distributor / Dealership Inquiry</option>
-                      <option value="General Support">Customer Care &amp; Feedback</option>
+                      <option value="Retail Household Purchase">
+                        Retail Household Purchase
+                      </option>
+                      <option value="Bulk Orders & Commercial Supply">
+                        Bulk Orders &amp; Commercial Supply
+                      </option>
+                      <option value="Distributor / Dealership Inquiry">
+                        Distributor / Dealership Inquiry
+                      </option>
+                      <option value="Customer Care & Feedback">
+                        Customer Care &amp; Feedback
+                      </option>
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-extrabold uppercase tracking-wider text-gray-700 mb-2">
+                  <label
+                    htmlFor="contact-msg"
+                    className="block text-xs font-extrabold uppercase tracking-wider text-brand-pine mb-1.5"
+                  >
                     Message / Quantity Requirements *
                   </label>
                   <textarea
+                    id="contact-msg"
                     rows={4}
                     required
-                    placeholder="Tell us about your requirements, city/location, or product sizes needed..."
+                    placeholder="Tell us your city, bottle sizes, or store requirements..."
                     value={formData.message}
                     onChange={(e) =>
                       setFormData({ ...formData, message: e.target.value })
                     }
-                    className="w-full px-4 py-3 rounded-xl bg-white border border-gray-300 text-sm focus:outline-none focus:border-[#0FA942] focus:ring-2 focus:ring-[#0FA942]/30 shadow-sm transition-all"
+                    className="w-full p-4 rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-pine focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/25"
                   />
                 </div>
 
                 <button
                   type="submit"
-                  disabled={loading}
-                  className="btn-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-[#0FA942] text-white text-xs font-extrabold uppercase tracking-wider hover:bg-[#0D8F38] shadow-pill disabled:opacity-50"
+                  className="btn-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 min-h-[48px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
                 >
                   <Send className="w-4 h-4" />
-                  <span>{loading ? "SUBMITTING..." : "SUBMIT INQUIRY"}</span>
+                  <span>Continue to Send</span>
                 </button>
               </form>
             )}
           </div>
 
-          {/* Right Column (5 cols): Corporate Details & Fast Contacts */}
-          <div className="contact-col lg:col-span-5 space-y-6">
-            <div className="bg-white rounded-3xl p-8 border border-emerald-950/10 shadow-card space-y-6">
+          {/* Right Column (5 cols): Verified Hyderabad Office & Direct Contacts */}
+          <div className="lg:col-span-5 space-y-5">
+            <div className="bg-white rounded-3xl p-7 border border-brand-border shadow-soft space-y-6">
               <div>
-                <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#0FA942] block mb-1">
+                <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-emerald block mb-1">
                   OFFICIAL HEADQUARTERS
                 </span>
-                <h3 className="text-xl font-black text-[#063B38]">
+                <h3 className="font-display text-xl font-bold text-brand-pine">
                   {BRAND_CONFIG.companyLegalName}
                 </h3>
-                <p className="text-xs text-gray-500 mt-0.5">
-                  Home Care &amp; Floor Hygiene Manufacturing Unit — Hyderabad
+                <p className="text-xs text-brand-pine-muted mt-0.5">
+                  Manufacturing Unit — Mallapur, Hyderabad
                 </p>
               </div>
 
-              <div className="space-y-4 text-sm text-gray-700">
+              <div className="space-y-4 text-sm text-brand-pine-muted">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#0FA942] shrink-0 mt-0.5" />
+                  <MapPin className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-gray-900 font-semibold text-xs uppercase tracking-wider mb-0.5">
+                    <strong className="block text-brand-pine text-xs uppercase tracking-wider mb-0.5">
                       Registered Plant &amp; Office
                     </strong>
-                    <p className="leading-relaxed text-xs sm:text-sm text-gray-600">
+                    <p className="leading-relaxed text-xs sm:text-sm">
                       {BRAND_CONFIG.contacts.address.full}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Phone className="w-5 h-5 text-[#0FA942] shrink-0 mt-0.5" />
+                  <Phone className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-gray-900 font-semibold text-xs uppercase tracking-wider mb-0.5">
+                    <strong className="block text-brand-pine text-xs uppercase tracking-wider mb-0.5">
                       Customer Care &amp; Sales Desk
                     </strong>
                     <a
                       href={`tel:${BRAND_CONFIG.contacts.primaryPhone}`}
-                      className="text-xs sm:text-sm text-gray-800 font-bold hover:text-[#0FA942] transition-colors"
+                      className="text-sm text-brand-pine font-bold hover:text-brand-emerald transition-colors"
                     >
                       {BRAND_CONFIG.contacts.primaryPhone}
                     </a>
@@ -282,20 +274,20 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Mail className="w-5 h-5 text-[#0FA942] shrink-0 mt-0.5" />
+                  <Mail className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-gray-900 font-semibold text-xs uppercase tracking-wider mb-0.5">
+                    <strong className="block text-brand-pine text-xs uppercase tracking-wider mb-0.5">
                       Email Communication
                     </strong>
                     <a
                       href={`mailto:${BRAND_CONFIG.contacts.email}`}
-                      className="text-xs sm:text-sm text-emerald-700 font-medium hover:underline block"
+                      className="text-sm text-brand-emerald font-semibold hover:underline block"
                     >
                       {BRAND_CONFIG.contacts.email}
                     </a>
                     <a
                       href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}`}
-                      className="text-xs sm:text-sm text-gray-500 hover:underline block"
+                      className="text-xs text-brand-pine-muted hover:underline block mt-0.5"
                     >
                       {BRAND_CONFIG.contacts.corporateEmail}
                     </a>
@@ -303,46 +295,40 @@ export default function ContactPage() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Clock className="w-5 h-5 text-[#0FA942] shrink-0 mt-0.5" />
+                  <Clock className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
                   <div>
-                    <strong className="block text-gray-900 font-semibold text-xs uppercase tracking-wider mb-0.5">
+                    <strong className="block text-brand-pine text-xs uppercase tracking-wider mb-0.5">
                       Operating Hours
                     </strong>
-                    <p className="text-xs sm:text-sm text-gray-600">
-                      {BRAND_CONFIG.contacts.hours}
-                    </p>
+                    <p className="text-sm">{BRAND_CONFIG.contacts.hours}</p>
                   </div>
                 </div>
               </div>
 
-              {/* Fast WhatsApp Chat Button */}
-              <div className="pt-2 border-t border-gray-100">
+              <div className="pt-2 border-t border-brand-border">
                 <a
                   href={BRAND_CONFIG.marketplace.whatsappOrderUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-interactive w-full flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#0FA942] text-white text-xs font-extrabold uppercase tracking-wider hover:bg-[#0D8F38] shadow-pill"
+                  className="btn-interactive w-full inline-flex items-center justify-center gap-2 px-6 min-h-[46px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  <span>CHAT INSTANTLY ON WHATSAPP</span>
+                  <span>Chat on WhatsApp</span>
                 </a>
               </div>
             </div>
 
-            {/* Statutory Corporate Identifiers Box */}
-            <div className="p-5 rounded-2xl bg-[#F5F9F7] border border-emerald-950/10 text-xs space-y-1.5 text-gray-700">
-              <div className="flex items-center gap-2 text-[#063B38] font-extrabold">
-                <ShieldCheck className="w-4 h-4 text-[#0FA942]" />
+            {/* Statutory Registration Card */}
+            <div className="p-5 rounded-2xl bg-brand-sand border border-brand-border text-xs space-y-1.5 text-brand-pine-muted">
+              <div className="flex items-center gap-2 text-brand-pine font-extrabold">
+                <ShieldCheck className="w-4 h-4 text-brand-emerald" />
                 <span>Statutory Registrations</span>
               </div>
               <p>
-                <strong>CIN:</strong> {BRAND_CONFIG.cin}
+                <strong className="text-brand-pine">CIN:</strong> {BRAND_CONFIG.cin}
               </p>
               <p>
-                <strong>PAN:</strong> {BRAND_CONFIG.pan}
-              </p>
-              <p className="text-gray-500 text-[11px] pt-1">
-                BIRMAL is a registered brand trademark of Birrumalae Pharma Private Limited.
+                <strong className="text-brand-pine">PAN:</strong> {BRAND_CONFIG.pan}
               </p>
             </div>
           </div>

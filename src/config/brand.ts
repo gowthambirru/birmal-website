@@ -2,9 +2,14 @@ export interface ProductSize {
   id: string;
   name: string;
   volume: string;
+  volumeMl: number;
   mrp: number;
   image: string;
+  cutoutImage: string;
   badge?: string;
+  isBestseller?: boolean;
+  solutionLitres: number;
+  bucketsCount: number;
   description: string;
   bestFor: string;
 }
@@ -43,24 +48,33 @@ export interface FAQItem {
   category: "Product & Safety" | "Usage & Dilution" | "Orders & Dealership";
 }
 
+export interface SurfaceGuide {
+  id: string;
+  label: string;
+  sceneTitle: string;
+  sceneSubtitle: string;
+  image: string;
+  tip: string;
+}
+
 export const BRAND_CONFIG = {
   // Brand Identity
   name: "BIRMAL",
   fullName: "Birmal Concentrated Floor Cleaner",
   companyLegalName: "BIRRUMALAE PHARMA PRIVATE LIMITED",
-  tagline: "Strong Concentrated Cleaner — Pine Fresh Formula",
-  slogan: "Freshness In Every Clean",
+  tagline: "Strong Concentrated Cleaner — Pine Fresh",
+  slogan: "Two Caps. Five Litres. Mirror-Clean Floors.",
   subheading:
-    "Concentrated pine floor cleaner made in Hyderabad for everyday Indian homes. Two caps in a bucket lift grease, grime, and odours without leaving sticky residue or dulling marble.",
+    "Concentrated pine floor cleaner built in Hyderabad for Indian marble, granite, and tiles—cuts grime cleanly with zero sticky residue.",
 
-  // Corporate Identifiers & Standards
+  // Statutory Identifiers
   cin: "U21001TS2026PTC215622",
   pan: "AAOCB7123Q",
   pinCode: "500076",
   motto: "Quality • Trust • Care",
-  manufacturingPromise: "Manufacturers of Quality Cleaning & Hygiene Products | Made In India",
+  manufacturingPromise: "Made in Hyderabad by Birrumalae Pharma",
 
-  // Contact Information
+  // Verified Contact Information
   contacts: {
     primaryPhone: "+91 9912359793",
     whatsappNumber: "+91 9912359793",
@@ -75,10 +89,10 @@ export const BRAND_CONFIG = {
       country: "India",
       full: "Plot No: 49, 50 & 51, Shed No. 3, Bramahapuri Colony, Mallapur, Hyderabad, Telangana State, India - 500076",
     },
-    hours: "Mon - Sat: 9:00 AM - 7:00 PM IST",
+    hours: "Mon – Sat: 9:00 AM – 7:00 PM IST",
   },
 
-  // E-commerce Marketplace Links
+  // Marketplace & Ordering Links
   marketplace: {
     amazonUrl: "https://www.amazon.in",
     flipkartUrl: "https://www.flipkart.com",
@@ -96,13 +110,13 @@ export const BRAND_CONFIG = {
     youtube: "https://youtube.com/@birmalcleaner",
   },
 
-  // Key Product Specifications & USPs
+  // Key Specifications
   productStats: {
-    dilutionPower: "1L makes 100+ Litres",
+    dilutionPower: "2 Caps (15 ml) = 5L Bucket",
     germProtection: "99.9% Germ Protection",
-    concentration: "2X Tough Stain Removal",
-    fragrance: "Natural Pine Freshness",
-    surfaceSafety: "pH Balanced — Safe on Marble & Granite",
+    concentration: "2X Concentrated Pine",
+    fragrance: "Lasting Pine Freshness",
+    surfaceSafety: "Neutral pH 7.0 • Safe on Marble & Granite",
   },
 
   // Official Retailer Price List (w.e.f. 09-Nov-2026)
@@ -110,7 +124,8 @@ export const BRAND_CONFIG = {
     effectiveDate: "09-Nov-2026",
     gstRate: "18%",
     retailerDiscount: "20% on MRP",
-    termsNote: "Prices are GST inclusive and subject to revision without prior notice.",
+    termsNote:
+      "Prices are GST inclusive (18% GST) and subject to revision without prior notice.",
     rows: [
       {
         id: "200ml",
@@ -143,203 +158,287 @@ export const BRAND_CONFIG = {
   products: [
     {
       id: "200ml",
-      name: "Birmal Concentrated Cleaner 200ml",
-      volume: "200ml",
+      name: "BIRMAL Pine Cleaner — 200 ml",
+      volume: "200 ml",
+      volumeMl: 200,
       mrp: 70,
       image: "/images/products/bottle-200ml.webp",
+      cutoutImage: "/images/products/bottle-200ml-cutout.webp",
       badge: "Trial Pack",
+      solutionLitres: 65,
+      bucketsCount: 13,
       description:
-        "Handy size to try BIRMAL at home or pack for travel. Makes up to 20 litres of mop solution from a single bottle.",
-      bestFor: "Small flats, bathrooms & first-time trial",
+        "Compact starter bottle for first-time trial or guest bathrooms. Makes 13+ full 5L buckets.",
+      bestFor: "Small flats, bathrooms & trial use",
     },
     {
       id: "500ml",
-      name: "Birmal Concentrated Cleaner 500ml",
-      volume: "500ml",
+      name: "BIRMAL Pine Cleaner — 500 ml",
+      volume: "500 ml",
+      volumeMl: 500,
       mrp: 170,
       image: "/images/products/bottle-500ml.webp",
-      badge: "Popular Size",
+      cutoutImage: "/images/products/bottle-500ml-cutout.webp",
+      badge: "Daily Home",
+      solutionLitres: 165,
+      bucketsCount: 33,
       description:
-        "Everyday household bottle for kitchens, living rooms, and balconies. Yields up to 50 litres of pine-fresh floor cleaner.",
+        "Balanced everyday bottle for kitchens, bedrooms, and balconies. Makes 33+ full 5L buckets.",
       bestFor: "Daily mopping in 1–2 BHK homes",
     },
     {
       id: "1l",
-      name: "Birmal Concentrated Cleaner 1 Litre",
+      name: "BIRMAL Pine Cleaner — 1 Litre",
       volume: "1 Litre",
+      volumeMl: 1000,
       mrp: 330,
       image: "/images/products/bottle-1l.webp",
-      badge: "Best Seller",
+      cutoutImage: "/images/products/bottle-1l-cutout.webp",
+      badge: "Bestseller",
+      isBestseller: true,
+      solutionLitres: 330,
+      bucketsCount: 66,
       description:
-        "Best-value family pack with a dosing cap. Just 15–20 ml in 5 litres of water makes over 100 litres of finished solution.",
-      bestFor: "3–4 BHK homes, villas & high-traffic floors",
+        "Best-value family pack with easy-dose cap. Costs about ₹5 per 5L bucket—less than half ordinary phenyl.",
+      bestFor: "3–4 BHK homes, villas & daily housekeeping",
     },
     {
       id: "5l",
-      name: "Birmal Concentrated Cleaner 5 Litres",
+      name: "BIRMAL Pine Cleaner — 5 Litres",
       volume: "5 Litres",
+      volumeMl: 5000,
       mrp: 1450,
       image: "/images/products/bottle-5l.webp",
-      badge: "Commercial Pack",
+      cutoutImage: "/images/products/bottle-5l-cutout.webp",
+      badge: "Bulk Value",
+      solutionLitres: 1650,
+      bucketsCount: 333,
       description:
-        "Heavy-duty 5L jerry can with an easy-pour handle built for commercial housekeeping. Yields 500+ litres of cleaning solution.",
-      bestFor: "Offices, hospitals, schools & large premises",
+        "Heavy-duty 5L can with dual grip handles for offices, clinics, apartments, and large premises.",
+      bestFor: "Offices, hospitals, schools & bulk supply",
     },
   ] as ProductSize[],
 
-  // 4 Interactive Benefit Tabs on Product Showcase
+  // 4 Interactive Surface Guides
+  surfaceGuides: [
+    {
+      id: "marble",
+      label: "Marble",
+      sceneTitle: "Indoor Living Room",
+      sceneSubtitle: "Italian Marble & Sealed Stone",
+      image: "/images/lifestyle/about-indoor.webp",
+      tip: "pH 7.0 lifts fine dust and footprints without clouding or etching polished marble.",
+    },
+    {
+      id: "balcony",
+      label: "Granite",
+      sceneTitle: "Outdoor Balcony",
+      sceneSubtitle: "Granite, Pavers & Muddy Paths",
+      image: "/images/lifestyle/about-balcony.webp",
+      tip: "Cuts monsoon mud and outdoor grit on rough granite—add a third cap for heavy dirt.",
+    },
+    {
+      id: "tiles",
+      label: "Ceramic Tiles",
+      sceneTitle: "Kitchen & Hallways",
+      sceneSubtitle: "Vitrified & Ceramic Floors",
+      image: "/images/lifestyle/how-to-use-step2.webp",
+      tip: "Breaks down cooking oil splatters quickly and dries streak-free with zero sticky film.",
+    },
+    {
+      id: "bathrooms",
+      label: "Bathrooms",
+      sceneTitle: "Bathrooms & Drains",
+      sceneSubtitle: "Ceramic, Sinks & Corners",
+      image: "/images/lifestyle/how-to-use-step3.webp",
+      tip: "Use neat on tough drain corners for 10 minutes before rinsing to clear soap scum and odour.",
+    },
+  ] as SurfaceGuide[],
+
+  // 4 Distinct Non-Repetitive Benefit Cards
+  benefitHighlights: [
+    {
+      id: "concentrated",
+      title: "2X Concentrated",
+      summary: "Just 2 caps (15 ml) clean a full 5-litre bucket.",
+      icon: "Droplets",
+    },
+    {
+      id: "stains",
+      title: "Tough on Stains",
+      summary: "Cuts kitchen oil, tracked mud, and daily grime fast.",
+      icon: "Sparkles",
+    },
+    {
+      id: "residue",
+      title: "Zero Sticky Residue",
+      summary: "Neutral pH 7.0 dries clean on marble, granite, and tiles.",
+      icon: "Layers",
+    },
+    {
+      id: "safe-dry",
+      title: "Family & Pet Friendly",
+      summary: "Safe for bare feet, kids, and pets once diluted and dry.",
+      icon: "ShieldCheck",
+    },
+  ],
+
+  // 4 Interactive Benefit Tabs for /products page
   benefitTabs: [
     {
       id: "economical",
       title: "More Washes Per Bottle",
       icon: "Coins",
-      headline: "One Concentrated Bottle Replaces Four",
+      headline: "One 1L Bottle Covers 65+ Buckets",
       description:
-        "Use just 2 caps (15–20 ml) in a 5-litre bucket to mop an entire 1,500 sq.ft home. Because it isn't watered down like ordinary phenyl, a 1L bottle lasts up to 65 washes.",
+        "Ordinary diluted phenyl finishes in days. BIRMAL packs pure pine concentrate—just 15 ml per 5L bucket runs ~₹5 per mop across a 1,500 sq.ft home.",
       bulletPoints: [
-        "1 Litre bottle yields 100+ litres of ready mop solution",
-        "Costs about ₹5–₹6 per 5L bucket (₹3.30 per litre)",
-        "Less plastic waste and fewer store refills",
+        "1 Litre yields 66 buckets (330+ litres at 15 ml / 5L)",
+        "Only ₹5.00 per 5L bucket on the 1L family pack",
+        "Less plastic thrown out and fewer monthly refills",
       ],
       image: "/images/lifestyle/about-indoor.webp",
     },
     {
       id: "multipurpose",
-      title: "Safe on Hard Floors",
+      title: "Safe on Natural Stone",
       icon: "Layers",
-      headline: "One Cleaner for Every Room & Stone",
+      headline: "Neutral pH 7.0 for Marble & Granite",
       description:
-        "Formulated at a neutral pH 7.0 with no harsh acid or caustic burn, so polished marble, granite, vitrified tiles, and sealed wood stay bright without chalky residue.",
+        "Acidic cleaners slowly dull expensive stone. BIRMAL cleans ceramic, vitrified tiles, Italian marble, and granite without chalky marks or haze.",
       bulletPoints: [
-        "Safe for Italian marble, granite, ceramic, and vitrified tiles",
-        "Cuts kitchen grease, bathroom soap scum, and floor scuffs",
-        "Dries clean with zero sticky film for bare feet",
+        "No acid burn or yellowing on light-toned marble",
+        "Lifts kitchen oil and bathroom soap film fast",
+        "Dries barefoot-clean without a second water rinse",
       ],
-      image: "/images/lifestyle/how-to-use-step3.webp",
+      image: "/images/lifestyle/how-to-use-step2.webp",
     },
     {
       id: "trusted",
-      title: "Made With Care",
+      title: "Hyderabad Pharma Standards",
       icon: "ShieldCheck",
-      headline: "Formulated by Birrumalae Pharma in Hyderabad",
+      headline: "Made by Birrumalae Pharma in Mallapur",
       description:
-        "Manufactured under controlled pharmaceutical hygiene checks using distilled pine oil and biodegradable cleaners that clear bacteria without harsh chemical fumes.",
+        "Every batch is blended and sealed at our Mallapur facility for steady viscosity, reliable 99.9% germ protection, and clean pine odour control.",
       bulletPoints: [
-        "99.9% germ protection on sealed hard floors",
-        "Safe around kids and pets once diluted and dried",
-        "Natural pine oil helps keep flies away",
+        "Tamper-evident sealed green caps on every pack",
+        "Safe once diluted and air-dried for families & pets",
+        "Crisp pine oil scent keeps flies and damp odours away",
       ],
       image: "/images/lifestyle/about-balcony.webp",
     },
     {
       id: "easy-to-use",
-      title: "Easy To Use",
+      title: "Quick 3-Step Routine",
       icon: "Sparkles",
-      headline: "Dilute, Mop & Let Dry — No Second Rinse",
+      headline: "Pour, Mop & Let Dry in Minutes",
       description:
-        "Designed for quick daily routines at home or in commercial facilities. Mix two caps in water, mop across the floor, and let air-dry in minutes.",
+        "Built for busy Indian mornings and commercial housekeeping teams. Measure two caps into half a bucket, wring well, and walk away.",
       bulletPoints: [
-        "Fast-drying, non-slippery finish saves time",
-        "No second plain-water rinse needed",
-        "1 Litre pack comes with a calibrated dosing cap",
+        "Calibrated bottle cap doubles as a 7.5 ml scoop",
+        "Fast air-drying finish cuts slip risk indoors",
+        "Works undiluted on drain traps and bathroom stains",
       ],
       image: "/images/lifestyle/how-to-use-step1.webp",
     },
   ],
 
-  // Step-by-Step Directions
+  // 3-Step Visual Directions
   usageSteps: [
     {
       step: 1,
-      title: "Measure & Dilute",
+      title: "Sweep Loose Dust",
+      shortTitle: "Sweep & Clear Dust",
       description:
-        "Sweep away loose dust, then pour 2 caps (15–20 ml) of BIRMAL into a 5-litre bucket of clean water and stir lightly.",
-      image: "/images/lifestyle/how-to-use-step1.webp",
-      note: "For muddy entrances or greasy kitchen floors, add a third cap.",
+        "Broom or vacuum loose dust first so mopping lifts grease and stains directly.",
+      image: "/images/lifestyle/how-to-use-step2.webp",
+      note: "Clear floors stay streak-free with less water.",
     },
     {
       step: 2,
-      title: "Mop Evenly",
+      title: "Mix 2 Caps in 5L Water",
+      shortTitle: "2 Caps (15 ml) in 5L Water",
       description:
-        "Dip your mop, wring out excess water, and wipe across the floor. The pine surfactants lift cooking grease and footprints without heavy scrubbing.",
-      image: "/images/lifestyle/how-to-use-step2.webp",
-      note: "Safe on Italian marble, granite, ceramic tiles, and laminate wood.",
+        "Pour 2 caps (15 ml) of BIRMAL into a 5-litre bucket of clean water and stir lightly.",
+      image: "/images/lifestyle/how-to-use-step1.webp",
+      note: "Use 3 caps for greasy kitchens or muddy balconies.",
     },
     {
       step: 3,
-      title: "Let Air-Dry",
+      title: "Mop & Let Air-Dry",
+      shortTitle: "Mop & Leave to Dry",
       description:
-        "Leave the floor to dry naturally—no second water rinse needed. Floors dry streak-free with a crisp pine scent.",
+        "Wipe evenly across marble, granite, or tiles and let air-dry—no second rinse needed.",
       image: "/images/lifestyle/how-to-use-step3.webp",
-      note: "For stubborn bathroom stains or drain corners, apply undiluted for 10 minutes before rinsing.",
+      note: "For drains or stubborn tiles, apply undiluted for 10 min then rinse.",
     },
   ],
 
-  // Retail Partners (Our Reach)
+  // Retail Partners
   retailPartners: [
     {
       name: "Reliance SMART",
       logo: "/images/partners/reliance-mart.svg",
       category: "supermarket",
-      description: "Available at modern retail supermarket shelves across India.",
+      description: "Modern retail supermarket shelves across India.",
     },
     {
       name: "DMart",
       logo: "/images/partners/dmart.svg",
       category: "supermarket",
-      description: "Leading hypermarket partner offering everyday household value.",
+      description: "Everyday household value across hypermarkets.",
     },
     {
       name: "Booker Wholesale",
       logo: "/images/partners/booker-wholesale.svg",
       category: "wholesale",
-      description: "Cash and carry distributor for kirana and institutional buyers.",
+      description: "Cash-and-carry partner for kirana and bulk buyers.",
     },
     {
       name: "METRO Cash & Carry",
       logo: "/images/partners/metro.svg",
       category: "wholesale",
-      description: "Serving commercial, hospitality, and corporate bulk clients.",
+      description: "Hospitality, clinic, and institutional bulk supply.",
     },
     {
       name: "Udaan",
       logo: "/images/partners/udaan.svg",
       category: "wholesale",
-      description: "Pan-India B2B supply network connecting retail stores.",
+      description: "Pan-India B2B store distribution network.",
     },
     {
       name: "Patel Retail",
       logo: "/images/partners/patel-retail.svg",
       category: "supermarket",
-      description: "Regional supermarket chain stocking everyday home essentials.",
+      description: "Regional supermarkets stocking home care.",
     },
     {
       name: "Apna Bazar",
       logo: "/images/partners/apna-bazar.svg",
       category: "supermarket",
-      description: "Consumer store chain trusted by local neighbourhoods.",
+      description: "Trusted neighbourhood grocery partner.",
     },
     {
       name: "RK Bazar",
       logo: "/images/partners/rk-bazar.svg",
       category: "supermarket",
-      description: "Neighbourhood grocery stores for daily family shopping.",
+      description: "Local supermarket outlets for daily needs.",
     },
     {
       name: "Amazon India",
       logo: "/images/partners/amazon.svg",
       category: "online",
-      description: "Home delivery across serviceable Indian pin codes.",
+      description: "Doorstep delivery across serviceable pin codes.",
     },
     {
       name: "Flipkart",
       logo: "/images/partners/flipkart.svg",
       category: "online",
-      description: "Order online with doorstep delivery across India.",
+      description: "Fast grocery delivery across towns and metros.",
     },
   ] as RetailPartner[],
 
-  // Testimonials
+  // Grounded Concise Testimonials
   testimonials: [
     {
       id: "1",
@@ -348,7 +447,7 @@ export const BRAND_CONFIG = {
       location: "Hyderabad",
       rating: 5,
       quote:
-        "I've tried plenty of floor cleaners, and BIRMAL stood out from day one. The pine smell stays fresh all afternoon without feeling harsh, and just two small caps clean the whole house.",
+        "Two small caps clean our whole 3 BHK, and the fresh pine scent stays all afternoon without smelling harsh.",
       avatarText: "MB",
     },
     {
@@ -358,7 +457,7 @@ export const BRAND_CONFIG = {
       location: "Secunderabad",
       rating: 5,
       quote:
-        "We've been using BIRMAL for months now. It clears kitchen oil splatters easily and leaves zero sticky marks on our tiles—one bottle lasts far longer than regular phenyl.",
+        "Clears kitchen oil right off vitrified tiles and dries completely non-sticky. One 1L bottle lasts us nearly two months.",
       avatarText: "PS",
     },
     {
@@ -368,7 +467,7 @@ export const BRAND_CONFIG = {
       location: "Bengaluru",
       rating: 5,
       quote:
-        "With kids and a dog at home, I'm careful about strong chemical floors. Once diluted and dry, BIRMAL feels completely gentle underfoot and keeps the house smelling clean for hours.",
+        "With kids and a dog indoors, I love that the floor dries fast, feels gentle barefoot, and protects our light marble.",
       avatarText: "SJ",
     },
     {
@@ -378,54 +477,54 @@ export const BRAND_CONFIG = {
       location: "Cyberabad",
       rating: 5,
       quote:
-        "Switching our office maintenance to the 5L BIRMAL cans cut our monthly cleaner spend noticeably. Our staff uses half the dose to keep granite corridors clean and non-slippery.",
+        "The 5L jerry cans cut our office housekeeping budget noticeably. Granite corridors dry clean with zero slip hazard.",
       avatarText: "RR",
     },
   ] as Testimonial[],
 
-  // FAQs
+  // Concise FAQs
   faqs: [
     {
       id: "safe-kids-pets",
       category: "Product & Safety",
-      question: "Is BIRMAL Floor Cleaner safe for homes with children and pets?",
+      question: "Is BIRMAL safe for homes with children and pets?",
       answer:
-        "Yes. When diluted as directed (2 caps in 5 litres of water) and left to dry, floors are safe for bare feet, toddlers, and pets. As with any concentrate, keep the sealed bottle out of reach of children.",
+        "Yes. Once diluted as directed (2 caps in 5 litres of water) and left to dry, floors are safe for bare feet, toddlers, and pets. Keep the sealed concentrate bottle out of children's reach.",
     },
     {
       id: "dilution-ratio",
       category: "Usage & Dilution",
-      question: "What is the recommended dilution ratio for daily mopping?",
+      question: "How much BIRMAL should I mix per bucket?",
       answer:
-        "Mix 2 full caps (15–20 ml) into half a bucket (5 litres) of water for everyday tile, marble, or granite floors. For stubborn bathroom grime or drain corners, apply a small amount undiluted for 10 minutes before rinsing.",
+        "Mix 2 full caps (15 ml) into a 5-litre bucket of water for everyday mopping—no second rinse needed. For stubborn bathroom spots or drain corners, apply undiluted for 10 minutes before rinsing.",
     },
     {
       id: "marble-granite-safe",
       category: "Product & Safety",
-      question: "Can BIRMAL be used on Italian marble and granite?",
+      question: "Can I use it on Italian marble and granite?",
       answer:
-        "Yes. Unlike acid-based cleaners that etch stone or leave yellow dullness, BIRMAL has a neutral pH 7.0 formula that cleans polished marble, granite, and vitrified tiles while preserving their natural shine.",
+        "Yes. BIRMAL is pH 7.0 neutral and acid-free, so it lifts grease and dirt off marble, granite, and ceramic tiles without dulling or yellowing the stone.",
     },
     {
       id: "fragrance-duration",
       category: "Product & Safety",
-      question: "How long does the pine fragrance last after mopping?",
+      question: "How long does the pine aroma last?",
       answer:
-        "Our concentrated pine oil extract keeps rooms smelling clean and fresh for roughly 8 to 12 hours while helping neutralise kitchen grease, pet smells, and damp monsoon odours.",
+        "Natural distilled pine oil clears kitchen and damp monsoon odours cleanly and leaves rooms smelling fresh for 8–12 hours after mopping.",
     },
     {
       id: "bulk-dealership",
       category: "Orders & Dealership",
-      question: "What are the pack prices and retailer margin terms?",
+      question: "What are the MRPs and trade rates for shops?",
       answer:
-        "Current GST-inclusive MRPs (effective 09-Nov-2026) are ₹70 for 200 ml, ₹170 for 500 ml, ₹330 for 1 Litre, and ₹1,450 for the 5 Litre bulk can. Registered retailers receive a 20% discount on MRP (landing rates: ₹56 for 200 ml, ₹136 for 500 ml, ₹264 for 1L, inclusive of 18% GST). Call +91 9912359793 or email birrumalaepharma@gmail.com for distributor orders.",
+        "GST-inclusive MRPs (w.e.f. 09-Nov-2026) are ₹70 (200 ml), ₹170 (500 ml), ₹330 (1 Litre), and ₹1,450 (5 Litres). Retailers receive 20% off MRP (₹56 / ₹136 / ₹264 landing, 18% GST inclusive). Call +91 9912359793 for distributor supply.",
     },
     {
       id: "where-to-buy-online",
       category: "Orders & Dealership",
-      question: "Where can I buy BIRMAL Floor Cleaner?",
+      question: "Where can I buy BIRMAL?",
       answer:
-        "You can pick up BIRMAL at supermarkets and cash & carry outlets like Reliance SMART, DMart, METRO, and Udaan, order on Amazon or Flipkart, or order directly on WhatsApp at +91 9912359793.",
+        "Find BIRMAL at Reliance SMART, DMart, METRO, Booker, Udaan, Amazon, and Flipkart—or order directly via WhatsApp at +91 9912359793.",
     },
   ] as FAQItem[],
 };

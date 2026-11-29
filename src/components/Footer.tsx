@@ -1,209 +1,144 @@
-"use client";
-
-import { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { gsap, useGSAP, MOTION_QUERIES, resolveMotionConfig } from "@/lib/gsap";
 import { BRAND_CONFIG } from "@/config/brand";
-import { ShieldCheck, Sparkles, Smile, Phone, Mail, MapPin, ChevronRight } from "lucide-react";
+import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
 
 export function Footer() {
-  const footerRef = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(
-        {
-          reduceMotion: MOTION_QUERIES.reduceMotion,
-          all: "(min-width: 0px)",
-        },
-        (context) => {
-          const motion = resolveMotionConfig(context.conditions);
-          gsap.from(".footer-col", {
-            y: motion.reduced ? 5 : 18,
-            autoAlpha: 0,
-            duration: motion.dur(0.5, 0.34),
-            stagger: motion.reduced ? 0.05 : 0.08,
-            clearProps: "transform,opacity,visibility",
-            scrollTrigger: {
-              trigger: ".footer-main",
-              start: "top 90%",
-              once: true,
-            },
-          });
-        }
-      );
-    },
-    { scope: footerRef }
-  );
-
   return (
-    <footer ref={footerRef} className="w-full relative overflow-hidden bg-[#032422] text-white">
-      {/* 1. Top Emerald Brand Assurance Strip */}
-      <div className="w-full bg-gradient-to-r from-[#0D8F38] via-[#0FA942] to-[#0D8F38] py-7 px-4 sm:px-6 lg:px-8 relative z-10 border-b border-emerald-400/20">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 md:divide-x md:divide-white/20">
-          {/* Badge 1 */}
-          <div className="flex items-center gap-4 justify-center md:justify-start md:pr-6">
-            <div className="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0">
-              <ShieldCheck className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <div className="text-lg sm:text-xl font-black text-white tracking-tight">
-                Made in Hyderabad
-              </div>
-              <div className="text-[11px] uppercase font-bold tracking-widest text-emerald-100">
-                Birrumalae Pharma
-              </div>
-            </div>
-          </div>
-
-          {/* Badge 2 */}
-          <div className="flex items-center gap-4 justify-center md:px-6">
-            <div className="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0">
-              <Sparkles className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <div className="text-lg sm:text-xl font-black text-white tracking-tight">
-                200ml to 5L Packs
-              </div>
-              <div className="text-[11px] uppercase font-bold tracking-widest text-emerald-100">
-                Home &amp; Commercial Sizes
-              </div>
-            </div>
-          </div>
-
-          {/* Badge 3 */}
-          <div className="flex items-center gap-4 justify-center md:justify-end md:pl-6">
-            <div className="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0">
-              <Smile className="w-6 h-6 text-white" />
-            </div>
-            <div>
-              <div className="text-lg sm:text-xl font-black text-white tracking-tight">
-                pH 7.0 Neutral
-              </div>
-              <div className="text-[11px] uppercase font-bold tracking-widest text-emerald-100">
-                Safe for Marble &amp; Families
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* 2. Main Deep Botanical Footer */}
-      <div className="footer-main relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-12">
+    <footer className="w-full bg-brand-pine text-white border-t border-brand-pine-deep">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
-          {/* Col 1: Brand Info (5 cols) */}
-          <div className="footer-col md:col-span-5 space-y-4">
-            <Link href="/" className="inline-block group py-1">
-              <div className="relative w-44 sm:w-48 h-16 bg-white rounded-2xl p-2 shadow-editorial ring-1 ring-white/20 group-hover:scale-[1.03] transition-transform duration-300">
-                <Image
-                  src="/images/birmal-logo.webp"
-                  alt="BIRMAL Floor Cleaner"
-                  fill
-                  className="object-contain p-1.5"
-                />
-              </div>
+          {/* Column 1: Brand, Address & Contact */}
+          <div className="md:col-span-5 space-y-5">
+            <Link
+              href="/"
+              className="inline-flex items-center bg-white rounded-2xl px-3.5 py-2 shadow-soft"
+            >
+              <Image
+                src="/images/birmal-logo-cutout.webp"
+                alt="BIRMAL Concentrated Floor Cleaner"
+                width={126}
+                height={84}
+                className="h-11 w-auto object-contain"
+              />
             </Link>
-            <p className="text-sm text-teal-100/80 leading-relaxed max-w-sm pt-1">
-              <strong className="text-white block font-extrabold text-sm mb-1 tracking-wide">
-                {BRAND_CONFIG.companyLegalName}
-              </strong>
-              Concentrated pine floor cleaners manufactured in Hyderabad for homes, offices, clinics, and retail partners across India.
-            </p>
 
-            <div className="space-y-2 pt-1">
-              <div className="flex items-center gap-3 text-sm text-emerald-200">
-                <Phone className="w-4 h-4 text-[#22C55E]" />
+            <div className="space-y-1.5">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+                {BRAND_CONFIG.companyLegalName}
+              </p>
+              <p className="text-sm text-emerald-50/80 leading-relaxed max-w-sm">
+                Concentrated pine floor cleaner crafted in Hyderabad for clean, streak-free Indian homes and workplaces.
+              </p>
+            </div>
+
+            <div className="space-y-2.5 text-sm text-emerald-50/90 pt-1">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-emerald-300 shrink-0 mt-1" strokeWidth={1.75} />
+                <span className="leading-relaxed text-xs sm:text-sm text-emerald-50/85">
+                  {BRAND_CONFIG.contacts.address.full}
+                </span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-emerald-300 shrink-0" strokeWidth={1.75} />
                 <a
                   href={`tel:${BRAND_CONFIG.contacts.primaryPhone}`}
-                  className="font-semibold hover:text-white transition-colors"
+                  className="font-semibold hover:text-emerald-300 transition-colors"
                 >
                   {BRAND_CONFIG.contacts.primaryPhone}
                 </a>
               </div>
-              <div className="flex items-center gap-3 text-sm text-emerald-200">
-                <Mail className="w-4 h-4 text-[#22C55E]" />
+              <div className="flex items-center gap-2.5 flex-wrap">
+                <Mail className="w-4 h-4 text-emerald-300 shrink-0" strokeWidth={1.75} />
                 <a
                   href={`mailto:${BRAND_CONFIG.contacts.email}`}
-                  className="hover:text-white hover:underline transition-colors"
+                  className="hover:text-emerald-300 transition-colors underline underline-offset-4"
                 >
                   {BRAND_CONFIG.contacts.email}
+                </a>
+                <span className="text-emerald-400/50">•</span>
+                <a
+                  href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}`}
+                  className="text-xs text-emerald-100/75 hover:text-emerald-300 transition-colors"
+                >
+                  {BRAND_CONFIG.contacts.corporateEmail}
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Col 2: Useful Links (3 cols) */}
-          <div className="footer-col md:col-span-3 space-y-4">
-            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-300 pb-2 border-b border-white/10">
-              Quick Navigation
+          {/* Column 2: Explore */}
+          <div className="md:col-span-3 space-y-4">
+            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-300">
+              Explore
             </h3>
-            <ul className="space-y-2.5 text-sm text-teal-100/80">
+            <ul className="space-y-2.5 text-sm text-emerald-50/85">
               {[
-                { href: "/products", label: "Birmal Floor Cleaner" },
-                { href: "/about", label: "About Us" },
-                { href: "/faq", label: "FAQ" },
-                { href: "/gallery", label: "Gallery" },
-                { href: "/where-to-buy", label: "Where To Buy" },
-                { href: "/contact", label: "Contact Us" },
+                { href: "/", label: "Home" },
+                { href: "/products/", label: "Pack Sizes & MRPs" },
+                { href: "/catalogue/", label: "2026 Price Catalogue" },
+                { href: "/about/", label: "About Us" },
+                { href: "/gallery/", label: "Product Gallery" },
+                { href: "/faq/", label: "FAQs" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group inline-flex items-center gap-1.5 hover:text-[#22C55E] transition-colors"
+                    className="hover:text-emerald-300 transition-colors inline-block py-0.5"
                   >
-                    <ChevronRight className="w-3.5 h-3.5 text-[#0FA942] transition-transform duration-200 group-hover:translate-x-1" />
-                    <span>{item.label}</span>
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Col 3: Manufacturing & Office Location (4 cols) */}
-          <div className="footer-col md:col-span-4 space-y-4">
-            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-300 pb-2 border-b border-white/10">
-              Corporate &amp; Factory Office
+          {/* Column 3: Buy, Trade & Statutory */}
+          <div className="md:col-span-4 space-y-4">
+            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-300">
+              Orders &amp; Trade
             </h3>
-            <div className="space-y-3 text-sm text-teal-100/80">
-              <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#22C55E] shrink-0 mt-1" />
-                <p className="leading-relaxed">
-                  <strong className="text-white block font-semibold">
-                    Corporate Office &amp; Unit:
-                  </strong>
-                  {BRAND_CONFIG.contacts.address.line1}, {BRAND_CONFIG.contacts.address.line2},{" "}
-                  {BRAND_CONFIG.contacts.address.city}, {BRAND_CONFIG.contacts.address.state},{" "}
-                  India - {BRAND_CONFIG.contacts.address.pincode}
-                </p>
-              </div>
+            <ul className="space-y-2.5 text-sm text-emerald-50/85">
+              <li>
+                <Link href="/where-to-buy/" className="hover:text-emerald-300 transition-colors inline-block py-0.5">
+                  Where to Buy (Online &amp; Retail)
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact/#dealership" className="hover:text-emerald-300 transition-colors inline-block py-0.5">
+                  Distributor &amp; Retail Inquiry
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact/" className="hover:text-emerald-300 transition-colors inline-block py-0.5">
+                  Contact Customer Care
+                </Link>
+              </li>
+            </ul>
 
-              <div className="pt-3 text-xs border-t border-white/10 space-y-1 text-teal-200/70">
-                <p>
-                  <strong className="text-teal-100">CIN:</strong> {BRAND_CONFIG.cin}
-                </p>
-                <p>
-                  <strong className="text-teal-100">PAN:</strong> {BRAND_CONFIG.pan}
-                </p>
-                <p className="text-[#22C55E] font-bold pt-1">
-                  Made in India • Quality • Trust • Care
-                </p>
-              </div>
+            <div className="pt-2">
+              <a
+                href={BRAND_CONFIG.marketplace.whatsappOrderUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-interactive inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-brand-emerald hover:bg-brand-emerald-bright text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
+              >
+                <MessageCircle className="w-4 h-4" />
+                <span>Order on WhatsApp</span>
+              </a>
+            </div>
+
+            <div className="pt-3 text-[11px] text-emerald-100/60 space-y-0.5">
+              <p>CIN: {BRAND_CONFIG.cin}</p>
+              <p>PAN: {BRAND_CONFIG.pan}</p>
             </div>
           </div>
         </div>
-      </div>
 
-      {/* 3. Bottom Copyright Bar */}
-      <div className="relative z-10 border-t border-white/10 bg-[#021B19] py-4 px-4 text-xs text-teal-200/60">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left">
-          <p>
-            &copy; {new Date().getFullYear()} {BRAND_CONFIG.name} ({BRAND_CONFIG.companyLegalName}). All rights reserved.
-          </p>
-          <p className="text-teal-400/80 font-medium">
-            Strong Concentrated Cleaner — Pine Fresh Formula
-          </p>
+        {/* Bottom Copyright */}
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-emerald-100/70">
+          <p>© 2026 BIRMAL — {BRAND_CONFIG.companyLegalName}. All rights reserved.</p>
+          <p>Made in Hyderabad, Telangana • birmal.in</p>
         </div>
       </div>
     </footer>

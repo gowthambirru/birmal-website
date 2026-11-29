@@ -1,77 +1,39 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ChevronUp } from "lucide-react";
 
 export function BackToTop() {
   const [visible, setVisible] = useState(false);
-  const btnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setVisible(window.scrollY > 320);
-    };
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setVisible(window.scrollY > 360);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useGSAP(
-    () => {
-      const el = btnRef.current;
-      if (!el) return;
-
-      if (visible) {
-        gsap.to(el, {
-          autoAlpha: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.35,
-          ease: "back.out(1.7)",
-          overwrite: true,
-        });
-      } else {
-        gsap.to(el, {
-          autoAlpha: 0,
-          y: 16,
-          scale: 0.85,
-          duration: 0.22,
-          ease: "power2.in",
-          overwrite: true,
-        });
-      }
-    },
-    { scope: btnRef, dependencies: [visible] }
-  );
-
-  const { contextSafe } = useGSAP({ scope: btnRef });
-
-  const scrollToTop = contextSafe(() => {
-    gsap.to(btnRef.current, {
-      scale: 0.9,
-      duration: 0.1,
-      yoyo: true,
-      repeat: 1,
-      ease: "power2.out",
-    });
-
-    gsap.to(window, {
-      scrollTo: { y: 0 },
-      duration: prefersReducedMotion() ? 0.35 : 0.75,
-      ease: "power3.inOut",
-    });
-  });
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
-    <button
-      ref={btnRef}
-      onClick={scrollToTop}
-      aria-label="Back to Top"
-      style={{ opacity: 0, visibility: "hidden" }}
-      className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full bg-[#063B38] text-white border border-emerald-400/40 flex items-center justify-center shadow-[0_12px_28px_-6px_rgba(3,36,34,0.45)] hover:bg-[#0FA942] hover:border-[#0FA942] hover:-translate-y-0.5 active:scale-95 transition-colors duration-200 group"
-    >
-      <ChevronUp className="w-5 h-5 stroke-[2.5] transition-transform duration-200 group-hover:-translate-y-0.5" />
-    </button>
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Back to Top"
+          initial={{ opacity: 0, y: 12, scale: 0.9 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 12, scale: 0.9 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          className="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-brand-pine text-white border border-white/20 flex items-center justify-center shadow-soft-lg hover:bg-brand-emerald transition-colors"
+        >
+          <ChevronUp className="w-5 h-5" strokeWidth={2.25} />
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
 }

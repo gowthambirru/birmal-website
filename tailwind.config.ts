@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import typography from "@tailwindcss/typography";
 
 const config: Config = {
   content: [
@@ -10,46 +11,38 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          teal: {
-            DEFAULT: "#063B38",
-            dark: "#053330",
-            deep: "#032422",
-            light: "#0A4E4A",
-            border: "#0E5E5A",
+          canvas: "#FAFAF7",
+          sand: "#F5F1E8",
+          sage: "#EAF4EE",
+          border: "#E7E4DA",
+          pine: {
+            DEFAULT: "#0F3A26",
+            deep: "#092618",
+            muted: "#42544B",
           },
-          green: {
-            DEFAULT: "#0FA942",
-            dark: "#0D8F38",
-            light: "#16A34A",
-            bright: "#22C55E",
-            surface: "#E8F7EE",
+          emerald: {
+            DEFAULT: "#148A4B",
+            hover: "#0F723D",
+            bright: "#1EA55D",
+            soft: "#D7EFE0",
           },
-          topbar: "#0B2220",
-          surface: {
-            DEFAULT: "#FFFFFF",
-            mint: "#F5F9F7",
-            subtle: "#EBF2F0",
-          },
-          text: {
-            primary: "#0F172A",
-            secondary: "#475569",
-            muted: "#64748B",
-            inverse: "#FFFFFF",
-          },
+          crimson: "#D62828",
         },
       },
       fontFamily: {
-        sans: ["var(--font-jakarta)", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
       },
       boxShadow: {
-        card: "0 10px 30px -8px rgba(6, 59, 56, 0.08), 0 1px 3px rgba(6, 59, 56, 0.04)",
-        "card-hover": "0 22px 44px -12px rgba(6, 59, 56, 0.16), 0 4px 10px rgba(6, 59, 56, 0.06)",
-        editorial: "0 24px 60px -15px rgba(3, 36, 34, 0.18)",
-        pill: "0 6px 20px -2px rgba(15, 169, 66, 0.35)",
-        "pill-hover": "0 10px 26px -2px rgba(15, 169, 66, 0.48)",
+        soft: "0 8px 30px -10px rgba(15, 58, 38, 0.08), 0 1px 3px rgba(15, 58, 38, 0.04)",
+        "soft-lg": "0 20px 50px -14px rgba(15, 58, 38, 0.14), 0 4px 12px rgba(15, 58, 38, 0.05)",
+        pill: "0 8px 24px -4px rgba(20, 138, 75, 0.30)",
+        "pill-hover": "0 12px 28px -4px rgba(20, 138, 75, 0.42)",
+        nav: "0 10px 32px -8px rgba(15, 58, 38, 0.10), 0 1px 4px rgba(15, 58, 38, 0.04)",
       },
     },
   },
-  plugins: [],
+  plugins: [typography],
 };
+
 export default config;

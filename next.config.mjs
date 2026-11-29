@@ -10,6 +10,7 @@ const nextConfig = {
     NEXT_PUBLIC_BASE_PATH: isGithubPages ? `/${repoName}` : '',
   },
   images: {
+    formats: ['image/avif', 'image/webp'],
     loader: 'custom',
     loaderFile: './src/image-loader.ts',
   },

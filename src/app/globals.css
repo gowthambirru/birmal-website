@@ -3,45 +3,53 @@
 @tailwind utilities;
 
 :root {
-  --brand-teal: #063B38;
-  --brand-teal-dark: #053330;
-  --brand-teal-deep: #032422;
-  --brand-green: #0FA942;
-  --brand-green-bright: #16C054;
-  --brand-mint: #F5F9F7;
+  --brand-canvas: #FAFAF7;
+  --brand-sand: #F5F1E8;
+  --brand-sage: #EAF4EE;
+  --brand-border: #E7E4DA;
+  --brand-pine: #0F3A26;
+  --brand-pine-muted: #42544B;
+  --brand-emerald: #148A4B;
+  --brand-crimson: #D62828;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
-  color: #0F172A;
-  background-color: #FFFFFF;
+  color: #0F3A26;
+  background-color: #FAFAF7;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Custom scrollbar */
+/* Clean minimal scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #042826;
+  background: #F5F1E8;
 }
 ::-webkit-scrollbar-thumb {
-  background: #0FA942;
+  background: #148A4B;
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #16A34A;
+  background: #0F3A26;
 }
 
-/* Tactile button shimmer & micro-press utilities (GPU compositor-only) */
+/* Tactile GPU-composited button micro-interactions */
 .btn-interactive {
   position: relative;
   overflow: hidden;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 220ms ease,
-    border-color 220ms ease,
-    box-shadow 260ms ease;
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 220ms ease;
 }
 
 .btn-interactive:active {
@@ -49,68 +57,54 @@ body {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .btn-interactive::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      110deg,
-      transparent 20%,
-      rgba(255, 255, 255, 0.22) 50%,
-      transparent 80%
-    );
-    transform: translateX(-120%);
-    pointer-events: none;
-  }
-
   .btn-interactive:hover {
-    transform: translateY(-2px);
-  }
-
-  .btn-interactive:hover::after {
-    transform: translateX(120%);
-    transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(-1.5px);
   }
 }
 
-/* Refined botanical architectural grid (ultra-subtle, zero noise) */
-.bg-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
+/* Accessible 44px touch-area slider styling */
+input[type="range"].birmal-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: #E7E4DA;
+  outline: none;
+  cursor: pointer;
 }
 
-.bg-dots-pattern {
-  background-image: radial-gradient(rgba(15, 169, 66, 0.16) 1.25px, transparent 1.25px);
-  background-size: 26px 26px;
+input[type="range"].birmal-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #148A4B;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(15, 58, 38, 0.28);
+  cursor: pointer;
+  transition: transform 150ms ease, background-color 150ms ease;
 }
 
-.bg-dots-pattern-white {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.25px, transparent 1.25px);
-  background-size: 26px 26px;
+input[type="range"].birmal-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  background: #0F723D;
 }
 
-/* Hairline botanical divider */
-.editorial-divider {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(15, 169, 66, 0.25) 25%,
-    rgba(6, 59, 56, 0.22) 50%,
-    rgba(15, 169, 66, 0.25) 75%,
-    transparent 100%
-  );
+input[type="range"].birmal-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #148A4B;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 4px 12px rgba(15, 58, 38, 0.28);
+  cursor: pointer;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-interactive {
-    transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease,
-      box-shadow 180ms ease;
-  }
-  .btn-interactive::after {
-    display: none;
+  html {
+    scroll-behavior: auto;
   }
   .btn-interactive:hover {
     transform: none;
