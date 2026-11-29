@@ -26,7 +26,7 @@ export default function FAQPage() {
       <PageHeroBanner
         eyebrow="HELP & ANSWERS"
         title="Frequently Asked Questions"
-        description="Straight answers on dilution ratios, marble floor safety, MRPs, and trade margins."
+        description="Straight answers on dilution ratios, marble floor safety, pack MRPs, and bulk orders."
       >
         <div className="pt-3 max-w-lg mx-auto">
           <div className="relative">

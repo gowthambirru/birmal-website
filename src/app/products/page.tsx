@@ -34,10 +34,10 @@ export default function ProductsPage() {
       >
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a
-            href="#trade-rates"
+            href="#pack-comparison"
             className="btn-interactive inline-flex items-center gap-2 px-6 min-h-[46px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
           >
-            <span>View Retailer Rates</span>
+            <span>Compare Pack Sizes</span>
             <ArrowRight className="w-4 h-4" />
           </a>
           <a
@@ -52,7 +52,7 @@ export default function ProductsPage() {
       </PageHeroBanner>
 
       {/* Interactive Pack Switcher */}
-      <PackSelectorShowcase tradeHref="#trade-rates" />
+      <PackSelectorShowcase tradeHref="#pack-comparison" />
 
       {/* Formulation Deep-Dive Tabs */}
       <section className="bg-brand-sand border-y border-brand-border py-16 sm:py-20">
@@ -139,16 +139,16 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* Official Retailer Price List (w.e.f. 09-Nov-2026) */}
-      <section id="trade-rates" className="bg-brand-canvas py-16 sm:py-20">
+      {/* Consumer Pack Comparison & MRPs */}
+      <section id="pack-comparison" className="bg-brand-canvas py-16 sm:py-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-brand-sage border border-brand-emerald/20 text-brand-emerald text-[11px] font-extrabold uppercase tracking-[0.14em]">
-                Trade Rate Card • Effective {BRAND_CONFIG.retailPriceList.effectiveDate}
+                Consumer Pack Guide • All Inclusive
               </span>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand-pine">
-                Official MRP &amp; Retailer Landing Prices
+                Compare Pack Sizes &amp; MRPs
               </h2>
             </div>
 
@@ -156,56 +156,52 @@ export default function ProductsPage() {
               href="/contact/#dealership"
               className="btn-interactive inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-brand-pine hover:bg-brand-emerald text-white text-xs font-extrabold uppercase tracking-wider self-start sm:self-auto"
             >
-              <span>Become a Stockist</span>
+              <span>Wholesale &amp; Bulk Inquiries</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 
           <div className="bg-white rounded-3xl border border-brand-border shadow-soft overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse min-w-[560px]">
+              <table className="w-full text-left border-collapse min-w-[540px]">
                 <thead>
                   <tr className="bg-brand-sand border-b border-brand-border text-[11px] font-extrabold uppercase tracking-wider text-brand-pine">
                     <th className="py-4 px-5">Pack Size</th>
-                    <th className="py-4 px-5">Basic Price</th>
-                    <th className="py-4 px-5">GST ({BRAND_CONFIG.retailPriceList.gstRate})</th>
-                    <th className="py-4 px-5">Retailer Landing</th>
+                    <th className="py-4 px-5">Best For</th>
+                    <th className="py-4 px-5">5L Buckets / Bottle</th>
+                    <th className="py-4 px-5">Total Solution</th>
                     <th className="py-4 px-5">Consumer MRP</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-brand-border text-sm">
-                  {BRAND_CONFIG.retailPriceList.rows.map((row) => (
-                    <tr key={row.id} className="hover:bg-brand-canvas transition-colors">
-                      <td className="py-4 px-5 font-extrabold text-brand-pine">{row.size}</td>
-                      <td className="py-4 px-5 text-brand-pine-muted tabular-nums">
-                        ₹{row.basicPrice.toFixed(2)}
+                  {BRAND_CONFIG.products.map((pack) => (
+                    <tr key={pack.id} className="hover:bg-brand-canvas transition-colors">
+                      <td className="py-4 px-5 font-extrabold text-brand-pine">
+                        {pack.volume}
+                        {pack.isBestseller && (
+                          <span className="ml-2 px-2 py-0.5 rounded-full bg-brand-crimson text-white text-[10px] font-extrabold uppercase tracking-wider">
+                            Popular
+                          </span>
+                        )}
                       </td>
-                      <td className="py-4 px-5 text-brand-pine-muted tabular-nums">
-                        ₹{row.gstAmount.toFixed(2)}
-                      </td>
+                      <td className="py-4 px-5 text-brand-pine-muted">{pack.bestFor}</td>
                       <td className="py-4 px-5 font-bold text-brand-emerald tabular-nums">
-                        ₹{row.retailerLanding.toFixed(2)}
+                        ~{pack.bucketsCount} buckets
+                      </td>
+                      <td className="py-4 px-5 text-brand-pine-muted tabular-nums">
+                        {pack.solutionLitres}L+
                       </td>
                       <td className="py-4 px-5 font-extrabold text-brand-pine tabular-nums">
-                        ₹{row.mrp.toFixed(2)}
+                        ₹{pack.mrp.toLocaleString("en-IN")}.00
                       </td>
                     </tr>
                   ))}
-                  <tr className="bg-brand-sage/40 text-sm">
-                    <td className="py-4 px-5 font-extrabold text-brand-pine">5 Litres (Bulk Can)</td>
-                    <td colSpan={3} className="py-4 px-5 text-xs sm:text-sm text-brand-pine-muted">
-                      Commercial &amp; institutional bulk quotes available on request ({BRAND_CONFIG.contacts.primaryPhone})
-                    </td>
-                    <td className="py-4 px-5 font-extrabold text-brand-pine tabular-nums">
-                      ₹1,450.00
-                    </td>
-                  </tr>
                 </tbody>
               </table>
             </div>
             <div className="px-5 py-3.5 bg-brand-sand/60 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-brand-pine-muted">
-              <span>Standard Margin: <strong className="text-brand-pine">{BRAND_CONFIG.retailPriceList.retailerDiscount}</strong></span>
-              <span>{BRAND_CONFIG.retailPriceList.termsNote}</span>
+              <span>Standard dilution: <strong className="text-brand-pine">2 caps (15 ml) per 5L bucket</strong></span>
+              <span>MRPs are inclusive of all taxes. For shop or bulk quotes call {BRAND_CONFIG.contacts.primaryPhone}.</span>
             </div>
           </div>
         </div>

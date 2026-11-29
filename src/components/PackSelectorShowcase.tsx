@@ -9,7 +9,7 @@ import { BRAND_CONFIG } from "@/config/brand";
 import { ArrowRight, MessageCircle, Droplet, Check } from "lucide-react";
 
 export function PackSelectorShowcase({
-  tradeHref = "/products/#trade-rates",
+  tradeHref = "/products/#pack-comparison",
 }: {
   tradeHref?: string;
 } = {}) {
@@ -175,7 +175,7 @@ export function PackSelectorShowcase({
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <Check className="w-4 h-4 text-brand-emerald" />
-                        20% off MRP for registered retailers
+                        Neutral pH 7.0 • Safe on Marble &amp; Granite
                       </span>
                     </div>
 
@@ -193,7 +193,7 @@ export function PackSelectorShowcase({
                         href={tradeHref}
                         className="btn-interactive inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-full bg-brand-sand hover:bg-brand-sage text-brand-pine border border-brand-border text-xs font-bold uppercase tracking-wider"
                       >
-                        <span>Full Prices &amp; Trade Rates</span>
+                        <span>Compare All Pack Sizes</span>
                         <ArrowRight className="w-4 h-4" />
                       </Link>
                     </div>

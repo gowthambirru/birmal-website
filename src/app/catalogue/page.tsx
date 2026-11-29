@@ -30,15 +30,15 @@ const CATALOGUE_PAGES = [
     subtitle: "200 ml (₹70) • 500 ml (₹170) • 1 Litre (₹330)",
     previewSrc: "/catalogue/previews/page_3.webp",
     description:
-      "Consumer pack specifications, solution yields, retailer landing rates, and MRPs.",
+      "Household pack specifications, bucket yields, and consumer MRPs inclusive of taxes.",
   },
   {
     pageNumber: 4,
-    title: "5L Bulk Pack, Retailer Rates & Contacts",
-    subtitle: "09-Nov-2026 Price List, Carton Specs & Desk",
+    title: "5L Bulk Pack, Summary & Contacts",
+    subtitle: "5L Commercial Can (₹1,450) & Direct Inquiries",
     previewSrc: "/catalogue/previews/page_4.webp",
     description:
-      "5L commercial jerry can details, 18% GST trade price card, and verified contacts.",
+      "5L commercial jerry can specs, pack comparison table, and verified Hyderabad contacts.",
   },
 ];
 
@@ -53,8 +53,8 @@ export default function CataloguePage() {
     <div className="w-full bg-brand-canvas pb-20">
       <PageHeroBanner
         eyebrow="OFFICIAL 2026 BROCHURE"
-        title="BIRMAL Product & Trade Catalogue"
-        description="Preview all four brochure pages online or download the printable PDF with verified 09-Nov-2026 MRPs and retailer margins."
+        title="BIRMAL Product Catalogue"
+        description="Preview all four brochure pages online or download the printable PDF with pack yields, MRPs, and contact details."
       >
         <div className="flex flex-wrap justify-center gap-3 pt-2">
           <a

@@ -166,14 +166,14 @@ export default function WhereToBuyPage() {
               Want to Stock BIRMAL in Your Store?
             </h3>
             <p className="text-sm text-brand-pine-muted">
-              Registered retailers earn {BRAND_CONFIG.retailPriceList.retailerDiscount} with 18% GST-inclusive billing.
+              Available in 200 ml, 500 ml, 1L, and 5L bulk cartons for supermarkets, clinics, and kirana outlets.
             </p>
           </div>
           <Link
             href="/contact/#dealership"
             className="btn-interactive inline-flex items-center gap-2 px-7 min-h-[48px] rounded-full bg-brand-pine hover:bg-brand-emerald text-white text-xs font-extrabold uppercase tracking-wider shrink-0"
           >
-            <span>Request Trade Rate Card</span>
+            <span>Inquire for Wholesale</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </section>

@@ -14,15 +14,6 @@ export interface ProductSize {
   bestFor: string;
 }
 
-export interface RetailPriceRow {
-  id: string;
-  size: string;
-  basicPrice: number;
-  gstAmount: number;
-  retailerLanding: number;
-  mrp: number;
-}
-
 export interface RetailPartner {
   name: string;
   logo: string;
@@ -117,41 +108,6 @@ export const BRAND_CONFIG = {
     concentration: "2X Concentrated Pine",
     fragrance: "Lasting Pine Freshness",
     surfaceSafety: "Neutral pH 7.0 • Safe on Marble & Granite",
-  },
-
-  // Official Retailer Price List (w.e.f. 09-Nov-2026)
-  retailPriceList: {
-    effectiveDate: "09-Nov-2026",
-    gstRate: "18%",
-    retailerDiscount: "20% on MRP",
-    termsNote:
-      "Prices are GST inclusive (18% GST) and subject to revision without prior notice.",
-    rows: [
-      {
-        id: "200ml",
-        size: "200 ml",
-        basicPrice: 47.46,
-        gstAmount: 8.54,
-        retailerLanding: 56.0,
-        mrp: 70.0,
-      },
-      {
-        id: "500ml",
-        size: "500 ml",
-        basicPrice: 115.25,
-        gstAmount: 20.75,
-        retailerLanding: 136.0,
-        mrp: 170.0,
-      },
-      {
-        id: "1l",
-        size: "1 Litre",
-        basicPrice: 223.73,
-        gstAmount: 40.27,
-        retailerLanding: 264.0,
-        mrp: 330.0,
-      },
-    ] as RetailPriceRow[],
   },
 
   // Products & SKUs
@@ -515,9 +471,9 @@ export const BRAND_CONFIG = {
     {
       id: "bulk-dealership",
       category: "Orders & Dealership",
-      question: "What are the MRPs and trade rates for shops?",
+      question: "What are the pack prices and how do I inquire for bulk or store orders?",
       answer:
-        "GST-inclusive MRPs (w.e.f. 09-Nov-2026) are ₹70 (200 ml), ₹170 (500 ml), ₹330 (1 Litre), and ₹1,450 (5 Litres). Retailers receive 20% off MRP (₹56 / ₹136 / ₹264 landing, 18% GST inclusive). Call +91 9912359793 for distributor supply.",
+        "Consumer MRPs (all inclusive) are ₹70 for 200 ml, ₹170 for 500 ml, ₹330 for 1 Litre, and ₹1,450 for the 5 Litre bulk can. For dealership, supermarket supply, or commercial housekeeping quotes, call +91 9912359793 or email birrumalaepharma@gmail.com.",
     },
     {
       id: "where-to-buy-online",
