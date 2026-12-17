@@ -330,7 +330,7 @@ export const BRAND_CONFIG = {
     },
   ],
 
-  // Retail Partners
+  // Retail Partners (Pan-India)
   retailPartners: [
     {
       name: "Reliance SMART",
@@ -345,12 +345,6 @@ export const BRAND_CONFIG = {
       description: "Everyday household value across hypermarkets.",
     },
     {
-      name: "Booker Wholesale",
-      logo: "/images/partners/booker-wholesale.svg",
-      category: "wholesale",
-      description: "Cash-and-carry partner for kirana and bulk buyers.",
-    },
-    {
       name: "METRO Cash & Carry",
       logo: "/images/partners/metro.svg",
       category: "wholesale",
@@ -361,24 +355,6 @@ export const BRAND_CONFIG = {
       logo: "/images/partners/udaan.svg",
       category: "wholesale",
       description: "Pan-India B2B store distribution network.",
-    },
-    {
-      name: "Patel Retail",
-      logo: "/images/partners/patel-retail.svg",
-      category: "supermarket",
-      description: "Regional supermarkets stocking home care.",
-    },
-    {
-      name: "Apna Bazar",
-      logo: "/images/partners/apna-bazar.svg",
-      category: "supermarket",
-      description: "Trusted neighbourhood grocery partner.",
-    },
-    {
-      name: "RK Bazar",
-      logo: "/images/partners/rk-bazar.svg",
-      category: "supermarket",
-      description: "Local supermarket outlets for daily needs.",
     },
     {
       name: "Amazon India",
@@ -480,7 +456,7 @@ export const BRAND_CONFIG = {
       category: "Orders & Dealership",
       question: "Where can I buy BIRMAL?",
       answer:
-        "Find BIRMAL at Reliance SMART, DMart, METRO, Booker, Udaan, Amazon, and Flipkart—or order directly via WhatsApp at +91 9912359793.",
+        "Find BIRMAL at Reliance SMART, DMart, METRO, Udaan, Amazon, and Flipkart—or order directly via WhatsApp at +91 9912359793.",
     },
   ] as FAQItem[],
 };
