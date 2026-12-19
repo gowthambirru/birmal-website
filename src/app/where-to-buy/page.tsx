@@ -1,26 +1,23 @@
+import { SearchData } from "@/components/SearchData";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND_CONFIG } from "@/config/brand";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
-import { ExternalLink, MessageCircle, ArrowRight } from "lucide-react";
+import { ExternalLink, Mail, ArrowRight } from "lucide-react";
 
-export const metadata = {
-  title: `Where to Buy | ${BRAND_CONFIG.name} Floor Cleaner`,
-  description:
-    "Order BIRMAL Concentrated Floor Cleaner on Amazon, Flipkart, WhatsApp (+91 9912359793), or pick up packs at major supermarkets and wholesale distributors across India.",
-};
+export const metadata = pageMetadata("/where-to-buy/");
 
 export default function WhereToBuyPage() {
-  const retailAndWholesale = BRAND_CONFIG.retailPartners.filter(
-    (p) => p.category !== "online"
-  );
+  const retailAndWholesale = BRAND_CONFIG.retailPartners.filter((p) => p.category !== "online");
 
   return (
     <div className="w-full bg-brand-canvas pb-20">
+      <SearchData path="/where-to-buy/" />
       <PageHeroBanner
         eyebrow="ONLINE & RETAIL STORES"
         title="Where to Buy BIRMAL"
-        description="Order online for home delivery, shop at neighbourhood supermarkets, or stock up at wholesale cash-and-carry outlets."
+        description="Send your PIN code and preferred pack size to our Hyderabad team to confirm stock, delivery options and current prices."
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
@@ -31,7 +28,7 @@ export default function WhereToBuyPage() {
               Home Delivery
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand-pine">
-              Order Online or Direct via WhatsApp
+              Order online or contact BIRMAL
             </h2>
             <p className="text-sm text-brand-pine-muted">
               Available in 200 ml (₹70), 500 ml (₹170), 1 Litre (₹330), and 5 Litres (₹1,450).
@@ -53,7 +50,8 @@ export default function WhereToBuyPage() {
                 </div>
                 <h3 className="text-lg font-extrabold text-brand-pine">Amazon India</h3>
                 <p className="text-sm text-brand-pine-muted leading-relaxed">
-                  Quick delivery across India on single bottles and multi-pack household bundles.
+                  Search for BIRMAL and check the pack size, seller and delivery date for your PIN
+                  code.
                 </p>
               </div>
               <a
@@ -62,7 +60,7 @@ export default function WhereToBuyPage() {
                 rel="noopener noreferrer"
                 className="btn-interactive inline-flex items-center justify-center gap-2 px-6 min-h-[46px] rounded-full bg-brand-pine hover:bg-brand-pine-deep text-white text-xs font-extrabold uppercase tracking-wider"
               >
-                <span>Buy on Amazon</span>
+                <span>Search Amazon</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
             </div>
@@ -81,7 +79,8 @@ export default function WhereToBuyPage() {
                 </div>
                 <h3 className="text-lg font-extrabold text-brand-pine">Flipkart</h3>
                 <p className="text-sm text-brand-pine-muted leading-relaxed">
-                  Order through Flipkart Grocery with doorstep shipping across major towns and metros.
+                  Look for the BIRMAL name on the label and confirm the seller and price before
+                  ordering.
                 </p>
               </div>
               <a
@@ -90,30 +89,29 @@ export default function WhereToBuyPage() {
                 rel="noopener noreferrer"
                 className="btn-interactive inline-flex items-center justify-center gap-2 px-6 min-h-[46px] rounded-full bg-[#2874F0] hover:bg-blue-700 text-white text-xs font-extrabold uppercase tracking-wider"
               >
-                <span>Buy on Flipkart</span>
+                <span>Search Flipkart</span>
                 <ExternalLink className="w-4 h-4" />
               </a>
             </div>
 
-            {/* Direct WhatsApp */}
+            {/* Customer care */}
             <div className="bg-brand-sand rounded-3xl p-7 border border-brand-emerald/35 shadow-soft flex flex-col justify-between gap-6">
               <div className="space-y-4">
                 <div className="w-11 h-11 rounded-full bg-brand-emerald text-white flex items-center justify-center">
-                  <MessageCircle className="w-5 h-5" />
+                  <Mail className="w-5 h-5" />
                 </div>
-                <h3 className="text-lg font-extrabold text-brand-pine">Direct WhatsApp Desk</h3>
+                <h3 className="text-lg font-extrabold text-brand-pine">BIRMAL Customer Care</h3>
                 <p className="text-sm text-brand-pine-muted leading-relaxed">
-                  Message our Mallapur, Hyderabad dispatch team directly at {BRAND_CONFIG.contacts.primaryPhone} for home orders or 5L bulk cans.
+                  Call our customer care team in Mallapur, Hyderabad at{" "}
+                  {BRAND_CONFIG.contacts.primaryPhone} for home orders or 5L bulk cans.
                 </p>
               </div>
               <a
-                href={BRAND_CONFIG.marketplace.whatsappOrderUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=BIRMAL%20order%20enquiry`}
                 className="btn-interactive inline-flex items-center justify-center gap-2 px-6 min-h-[46px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
               >
-                <MessageCircle className="w-4 h-4" />
-                <span>Order on WhatsApp</span>
+                <Mail className="w-4 h-4" />
+                <span>Email an order enquiry</span>
               </a>
             </div>
           </div>
@@ -126,8 +124,11 @@ export default function WhereToBuyPage() {
               Supermarkets &amp; B2B
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand-pine">
-              Retail Chains &amp; Cash-and-Carry Partners
+              Check availability with your local retailer
             </h2>
+            <p className="text-sm text-brand-pine-muted">
+              Stock varies by branch. Please confirm the pack size and price before travelling.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -166,11 +167,12 @@ export default function WhereToBuyPage() {
               Want to Stock BIRMAL in Your Store?
             </h3>
             <p className="text-sm text-brand-pine-muted">
-              Available in 200 ml, 500 ml, 1L, and 5L bulk cartons for supermarkets, clinics, and kirana outlets.
+              Available in 200 ml, 500 ml, 1L, and 5L bulk cartons for supermarkets, clinics, and
+              kirana outlets.
             </p>
           </div>
           <Link
-            href="/contact/#dealership"
+            href="/bulk-floor-cleaner/"
             className="btn-interactive inline-flex items-center gap-2 px-7 min-h-[48px] rounded-full bg-brand-pine hover:bg-brand-emerald text-white text-xs font-extrabold uppercase tracking-wider shrink-0"
           >
             <span>Inquire for Wholesale</span>

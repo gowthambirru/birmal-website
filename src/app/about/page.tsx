@@ -1,3 +1,5 @@
+import { SearchData } from "@/components/SearchData";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import Link from "next/link";
 import { BRAND_CONFIG } from "@/config/brand";
@@ -5,11 +7,7 @@ import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { TestimonialsSection } from "@/components/TestimonialsSection";
 import { ShieldCheck, Sparkles, HeartHandshake, Leaf, ArrowRight } from "lucide-react";
 
-export const metadata = {
-  title: `About Us | ${BRAND_CONFIG.name} by Birrumalae Pharma`,
-  description:
-    "Learn about Birrumalae Pharma Private Limited in Hyderabad and the concentrated pine formulation behind BIRMAL Floor Cleaner.",
-};
+export const metadata = pageMetadata("/about/");
 
 export default function AboutPage() {
   const pillars = [
@@ -41,10 +39,11 @@ export default function AboutPage() {
 
   return (
     <div className="w-full bg-brand-canvas">
+      <SearchData path="/about/" />
       <PageHeroBanner
         eyebrow="OUR STORY"
         title="About BIRMAL & Birrumalae Pharma"
-        description="Concentrated pine floor care manufactured in Hyderabad for Indian homes, clinics, and workspaces."
+        description="Birrumalae Pharma Pvt Ltd manufactures BIRMAL concentrated pine floor cleaner in Mallapur, Hyderabad for homes and workplaces."
       />
 
       {/* Brand Story Section */}
@@ -87,10 +86,13 @@ export default function AboutPage() {
             </div>
 
             <p className="text-sm sm:text-base text-brand-pine-muted leading-relaxed">
-              We created BIRMAL under <strong className="text-brand-pine">{BRAND_CONFIG.companyLegalName}</strong> to replace watered-down phenyls and harsh acid cleaners that slowly etch Indian marble.
+              We created BIRMAL under{" "}
+              <strong className="text-brand-pine">{BRAND_CONFIG.companyLegalName}</strong> to
+              replace watered-down phenyls and harsh acid cleaners that slowly etch Indian marble.
             </p>
             <p className="text-sm sm:text-base text-brand-pine-muted leading-relaxed">
-              Two caps (15 ml) in 5 litres of water cut kitchen oil, dust, and footprints quickly—leaving a crisp pine finish that is safe barefoot once dry.
+              Two caps (15 ml) in 5 litres of water cut kitchen oil, dust, and footprints
+              quickly—leaving a crisp pine finish that is safe barefoot once dry.
             </p>
 
             {/* Statutory Registration Card */}
@@ -99,7 +101,10 @@ export default function AboutPage() {
                 Corporate &amp; Plant Details
               </span>
               <p className="text-brand-pine font-bold">{BRAND_CONFIG.companyLegalName}</p>
-              <p>CIN: <strong className="text-brand-pine">{BRAND_CONFIG.cin}</strong> • PAN: <strong className="text-brand-pine">{BRAND_CONFIG.pan}</strong></p>
+              <p>
+                CIN: <strong className="text-brand-pine">{BRAND_CONFIG.cin}</strong> • PAN:{" "}
+                <strong className="text-brand-pine">{BRAND_CONFIG.pan}</strong>
+              </p>
               <p>{BRAND_CONFIG.contacts.address.full}</p>
             </div>
 

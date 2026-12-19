@@ -1,11 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { BRAND_CONFIG } from "@/config/brand";
-import { Phone, Mail, MapPin, MessageCircle } from "lucide-react";
+import { Phone, Mail, MapPin } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="w-full bg-brand-pine text-white border-t border-brand-pine-deep">
+    <footer
+      data-nosnippet=""
+      className="w-full bg-brand-pine text-white border-t border-brand-pine-deep"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
           {/* Column 1: Brand, Address & Contact */}
@@ -28,7 +31,8 @@ export function Footer() {
                 {BRAND_CONFIG.companyLegalName}
               </p>
               <p className="text-sm text-emerald-50/80 leading-relaxed max-w-sm">
-                Concentrated pine floor cleaner crafted in Hyderabad for clean, streak-free Indian homes and workplaces.
+                Concentrated pine floor cleaner crafted in Hyderabad for clean, streak-free Indian
+                homes and workplaces.
               </p>
             </div>
 
@@ -42,7 +46,7 @@ export function Footer() {
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-emerald-300 shrink-0" strokeWidth={1.75} />
                 <a
-                  href={`tel:${BRAND_CONFIG.contacts.primaryPhone}`}
+                  href={`tel:${BRAND_CONFIG.contacts.primaryPhone.replaceAll(" ", "")}`}
                   className="font-semibold hover:text-emerald-300 transition-colors"
                 >
                   {BRAND_CONFIG.contacts.primaryPhone}
@@ -100,17 +104,34 @@ export function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm text-emerald-50/85">
               <li>
-                <Link href="/where-to-buy/" className="hover:text-emerald-300 transition-colors inline-block py-0.5">
+                <Link
+                  href="/where-to-buy/"
+                  className="hover:text-emerald-300 transition-colors inline-block py-0.5"
+                >
                   Where to Buy (Online &amp; Retail)
                 </Link>
               </li>
               <li>
-                <Link href="/contact/#dealership" className="hover:text-emerald-300 transition-colors inline-block py-0.5">
+                <Link
+                  href="/bulk-floor-cleaner/"
+                  className="hover:text-emerald-300 transition-colors inline-block py-0.5"
+                >
+                  Bulk Floor Cleaner in Hyderabad
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/contact/#dealership"
+                  className="hover:text-emerald-300 transition-colors inline-block py-0.5"
+                >
                   Distributor &amp; Retail Inquiry
                 </Link>
               </li>
               <li>
-                <Link href="/contact/" className="hover:text-emerald-300 transition-colors inline-block py-0.5">
+                <Link
+                  href="/contact/"
+                  className="hover:text-emerald-300 transition-colors inline-block py-0.5"
+                >
                   Contact Customer Care
                 </Link>
               </li>
@@ -118,13 +139,11 @@ export function Footer() {
 
             <div className="pt-2">
               <a
-                href={BRAND_CONFIG.marketplace.whatsappOrderUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=BIRMAL%20order%20enquiry`}
                 className="btn-interactive inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-brand-emerald hover:bg-brand-emerald-bright text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
               >
-                <MessageCircle className="w-4 h-4" />
-                <span>Order on WhatsApp</span>
+                <Mail className="w-4 h-4" />
+                <span>Email an order enquiry</span>
               </a>
             </div>
 

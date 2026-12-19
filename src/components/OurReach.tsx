@@ -10,10 +10,10 @@ export function OurReach() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="space-y-2 text-center md:text-left">
             <span className="inline-flex items-center px-3 py-1 rounded-full bg-white border border-brand-border text-brand-emerald text-[11px] font-extrabold uppercase tracking-[0.14em]">
-              Pan-India Availability
+              Orders &amp; availability
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand-pine tracking-[-0.02em]">
-              Stocked Across Stores &amp; Online
+              Check local stock and online options
             </h2>
           </div>
 

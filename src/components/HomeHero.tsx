@@ -20,39 +20,37 @@ export function HomeHero() {
           {/* Left Column: Editorial Headline & CTAs */}
           <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: "easeOut" }}
               className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-sage border border-brand-emerald/20 text-brand-emerald text-[11px] font-extrabold uppercase tracking-[0.14em]"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-brand-emerald" />
-              <span>2X Concentrated Pine Formula</span>
+              <span>Made in Hyderabad</span>
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 14 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.05, ease: "easeOut" }}
               className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-brand-pine tracking-[-0.025em] leading-[1.08]"
             >
-              Two Caps.{" "}
-              <span className="text-brand-emerald">Five Litres.</span>{" "}
-              <br className="hidden sm:block" />
-              Mirror-Clean Floors.
+              BIRMAL Concentrated <span className="text-brand-emerald">Pine Floor Cleaner</span>
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
               className="text-base sm:text-lg text-brand-pine-muted leading-relaxed max-w-xl mx-auto lg:mx-0"
             >
-              Concentrated pine floor cleaner crafted in Hyderabad for Indian marble, granite, and tiles—tough on grime, zero sticky residue.
+              Two caps in five litres of water for everyday mopping on marble, granite and tiles.
+              Made by Birrumalae Pharma in Mallapur, Hyderabad.
             </motion.p>
 
             {/* Primary & Secondary Pill CTAs */}
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={false}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.45, delay: 0.15, ease: "easeOut" }}
               className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-1"
@@ -75,14 +73,14 @@ export function HomeHero() {
 
             {/* Inline Trust Strip */}
             <motion.div
-              initial={{ opacity: 0 }}
+              initial={false}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.45, delay: 0.22 }}
               className="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm font-semibold text-brand-pine"
             >
               <span className="inline-flex items-center gap-1.5">
-                <Check className="w-4 h-4 text-brand-emerald shrink-0" strokeWidth={2.5} />
-                2 Caps = 5L Water
+                <Check className="w-4 h-4 text-brand-emerald shrink-0" strokeWidth={2.5} />2 Caps =
+                5L Water
               </span>
               <span className="text-brand-border hidden sm:inline">•</span>
               <span className="inline-flex items-center gap-1.5">
@@ -99,7 +97,7 @@ export function HomeHero() {
 
           {/* Right Column: Bright Living Room Scene + Crisp Layered Studio Bottle Cutouts */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.97 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
             className="lg:col-span-6 relative"

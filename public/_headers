@@ -11,6 +11,9 @@
 /
   Cache-Control: public, max-age=0, must-revalidate
 
+/bulk-floor-cleaner/
+  Cache-Control: public, max-age=0, must-revalidate
+
 /products/
   Cache-Control: public, max-age=0, must-revalidate
 

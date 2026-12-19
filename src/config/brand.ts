@@ -67,38 +67,26 @@ export const BRAND_CONFIG = {
 
   // Verified Contact Information
   contacts: {
-    primaryPhone: "+91 9912359793",
-    whatsappNumber: "+91 9912359793",
+    primaryPhone: "+91 40 4700 0102",
     email: "info@birmal.in",
     corporateEmail: "birrumalaepharma@gmail.com",
     address: {
-      line1: "Plot No: 49, 50 & 51, Shed No. 3",
-      line2: "Bramahapuri Colony, Mallapur",
+      line1: "Plot No: 49, 50 & 51, Shed No. 8",
+      line2: "Brahmapuri Colony, Mallapur",
       city: "Hyderabad",
       state: "Telangana",
       pincode: "500076",
       country: "India",
-      full: "Plot No: 49, 50 & 51, Shed No. 3, Bramahapuri Colony, Mallapur, Hyderabad, Telangana State, India - 500076",
+      full: "Plot No: 49, 50 & 51, Shed No. 8, Brahmapuri Colony, Mallapur, Hyderabad, Telangana State, India - 500076",
     },
-    hours: "Mon – Sat: 9:00 AM – 7:00 PM IST",
+    hours: "Mon – Sat: 9:00 AM – 6:00 PM IST",
   },
 
   // Marketplace & Ordering Links
   marketplace: {
-    amazonUrl: "https://www.amazon.in",
-    flipkartUrl: "https://www.flipkart.com",
-    whatsappOrderUrl:
-      "https://wa.me/919912359793?text=Hi%2C%20I%20would%20like%20to%20order%20BIRMAL%20Floor%20Cleaner.",
-    dealershipInquiryUrl: "/contact#dealership",
-  },
-
-  // Social Links
-  social: {
-    facebook: "https://facebook.com/birmalcleaner",
-    instagram: "https://instagram.com/birmalcleaner",
-    twitter: "https://twitter.com/birmalcleaner",
-    linkedin: "https://linkedin.com/company/birrumalae-pharma",
-    youtube: "https://youtube.com/@birmalcleaner",
+    amazonUrl: "https://www.amazon.in/s?k=Birmal+floor+cleaner",
+    flipkartUrl: "https://www.flipkart.com/search?q=Birmal%20floor%20cleaner",
+    dealershipInquiryUrl: "/contact/#dealership",
   },
 
   // Key Specifications
@@ -114,7 +102,7 @@ export const BRAND_CONFIG = {
   products: [
     {
       id: "200ml",
-      name: "BIRMAL Pine Cleaner — 200 ml",
+      name: "BIRMAL Pine Floor Cleaner — 200 ml",
       volume: "200 ml",
       volumeMl: 200,
       mrp: 70,
@@ -129,7 +117,7 @@ export const BRAND_CONFIG = {
     },
     {
       id: "500ml",
-      name: "BIRMAL Pine Cleaner — 500 ml",
+      name: "BIRMAL Pine Floor Cleaner — 500 ml",
       volume: "500 ml",
       volumeMl: 500,
       mrp: 170,
@@ -144,7 +132,7 @@ export const BRAND_CONFIG = {
     },
     {
       id: "1l",
-      name: "BIRMAL Pine Cleaner — 1 Litre",
+      name: "BIRMAL Pine Floor Cleaner — 1 Litre",
       volume: "1 Litre",
       volumeMl: 1000,
       mrp: 330,
@@ -155,19 +143,19 @@ export const BRAND_CONFIG = {
       solutionLitres: 330,
       bucketsCount: 66,
       description:
-        "Best-value family pack with easy-dose cap. Costs about ₹5 per 5L bucket—less than half ordinary phenyl.",
+        "Best-value family pack with easy-dose cap. Costs about ₹5 per 5L bucket—based on the printed MRP.",
       bestFor: "3–4 BHK homes, villas & daily housekeeping",
     },
     {
       id: "5l",
-      name: "BIRMAL Pine Cleaner — 5 Litres",
+      name: "BIRMAL Pine Floor Cleaner — 5 Litres",
       volume: "5 Litres",
       volumeMl: 5000,
       mrp: 1450,
       image: "/images/products/bottle-5l.webp",
       cutoutImage: "/images/products/bottle-5l-cutout.webp",
       badge: "Bulk Value",
-      solutionLitres: 1650,
+      solutionLitres: 1665,
       bucketsCount: 333,
       description:
         "Heavy-duty 5L can with dual grip handles for offices, clinics, apartments, and large premises.",
@@ -305,8 +293,7 @@ export const BRAND_CONFIG = {
       step: 1,
       title: "Sweep Loose Dust",
       shortTitle: "Sweep & Clear Dust",
-      description:
-        "Broom or vacuum loose dust first so mopping lifts grease and stains directly.",
+      description: "Broom or vacuum loose dust first so mopping lifts grease and stains directly.",
       image: "/images/lifestyle/how-to-use-step2.webp",
       note: "Clear floors stay streak-free with less water.",
     },
@@ -449,14 +436,14 @@ export const BRAND_CONFIG = {
       category: "Orders & Dealership",
       question: "What are the pack prices and how do I inquire for bulk or store orders?",
       answer:
-        "Consumer MRPs (all inclusive) are ₹70 for 200 ml, ₹170 for 500 ml, ₹330 for 1 Litre, and ₹1,450 for the 5 Litre bulk can. For dealership, supermarket supply, or commercial housekeeping quotes, call +91 9912359793 or email birrumalaepharma@gmail.com.",
+        "Consumer MRPs (all inclusive) are ₹70 for 200 ml, ₹170 for 500 ml, ₹330 for 1 Litre, and ₹1,450 for the 5 Litre bulk can. For dealership, supermarket supply, or commercial housekeeping quotes, call our Hyderabad customer care desk or email birrumalaepharma@gmail.com.",
     },
     {
       id: "where-to-buy-online",
       category: "Orders & Dealership",
       question: "Where can I buy BIRMAL?",
       answer:
-        "Find BIRMAL at Reliance SMART, DMart, METRO, Udaan, Amazon, and Flipkart—or order directly via WhatsApp at +91 9912359793.",
+        "Contact our Hyderabad team with your PIN code and pack size to check local stock or order directly. For bulk orders, include your monthly quantity.",
     },
   ] as FAQItem[],
 };

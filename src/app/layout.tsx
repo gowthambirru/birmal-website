@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { origin } from "@/lib/seo";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { BackToTop } from "@/components/BackToTop";
@@ -24,10 +25,7 @@ const jakarta = Plus_Jakarta_Sans({
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://birmal.in"),
-  title: `${BRAND_CONFIG.name} | Strong Concentrated Floor Cleaner — Pine Fresh`,
-  description:
-    "BIRMAL Concentrated Floor Cleaner by Birrumalae Pharma, Hyderabad. 2 caps in 5 litres clean marble, granite, and tiles with zero sticky residue and lasting pine freshness.",
+  metadataBase: new URL(origin),
   icons: {
     icon: [
       { url: `${basePath}/favicon.ico` },
@@ -35,33 +33,8 @@ export const metadata: Metadata = {
     ],
     apple: `${basePath}/apple-touch-icon.png`,
   },
-  keywords: [
-    "BIRMAL",
-    "Floor Cleaner",
-    "Concentrated Floor Cleaner",
-    "Pine Floor Cleaner",
-    "Birrumalae Pharma",
-    "Hyderabad Floor Cleaner",
-    "Marble Safe Cleaner",
-    "Granite Floor Cleaner India",
-  ],
   authors: [{ name: BRAND_CONFIG.companyLegalName }],
-  openGraph: {
-    title: "BIRMAL Concentrated Floor Cleaner — Pine Fresh",
-    description: "Two caps. Five litres. Mirror-clean marble, granite & tile floors.",
-    url: "https://birmal.in",
-    siteName: "BIRMAL Official Website",
-    images: [
-      {
-        url: "/images/lifestyle/hero-living-mop.webp",
-        width: 1200,
-        height: 896,
-        alt: "BIRMAL Pine Fresh Concentrated Floor Cleaner",
-      },
-    ],
-    locale: "en_IN",
-    type: "website",
-  },
+  robots: { googleBot: { "max-image-preview": "large" } },
 };
 
 export default function RootLayout({
@@ -70,7 +43,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${jakarta.variable}`}>
+    <html lang="en-IN" className={`${fraunces.variable} ${jakarta.variable}`}>
       <body className="font-sans antialiased bg-brand-canvas text-brand-pine min-h-screen flex flex-col selection:bg-brand-emerald selection:text-white">
         <MotionProvider>
           <Header />

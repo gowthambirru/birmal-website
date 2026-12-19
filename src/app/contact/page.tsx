@@ -3,16 +3,7 @@
 import { useState } from "react";
 import { BRAND_CONFIG } from "@/config/brand";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
-import {
-  Phone,
-  Mail,
-  MapPin,
-  Clock,
-  Send,
-  CheckCircle2,
-  ShieldCheck,
-  MessageCircle,
-} from "lucide-react";
+import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, ShieldCheck } from "lucide-react";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -31,11 +22,8 @@ export default function ContactPage() {
   };
 
   const compiledText = `BIRMAL Inquiry (${formData.inquiryType})\nName: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email}\nDetails: ${formData.message}`;
-  const whatsappDispatchUrl = `https://wa.me/919912359793?text=${encodeURIComponent(
-    compiledText
-  )}`;
   const mailtoDispatchUrl = `mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=${encodeURIComponent(
-    `BIRMAL Inquiry: ${formData.inquiryType} - ${formData.name}`
+    `BIRMAL Inquiry: ${formData.inquiryType} - ${formData.name}`,
   )}&body=${encodeURIComponent(compiledText)}`;
 
   return (
@@ -43,7 +31,7 @@ export default function ContactPage() {
       <PageHeroBanner
         eyebrow="GET IN TOUCH"
         title="Contact BIRMAL"
-        description="Ordering for your home, stocking a supermarket, or quoting commercial 5L cans? Reach our Hyderabad team directly."
+        description="Contact Birrumalae Pharma in Mallapur, Hyderabad for BIRMAL floor cleaner orders and wholesale enquiries. Please order online or through a retailer."
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
@@ -59,25 +47,17 @@ export default function ContactPage() {
                   Ready to Send, {formData.name}
                 </h2>
                 <p className="text-sm text-brand-pine-muted max-w-md mx-auto leading-relaxed">
-                  Choose below to dispatch your <strong className="text-brand-pine">{formData.inquiryType}</strong> message directly to our Hyderabad desk with one tap:
+                  Open your email app to review and send your enquiry to{" "}
+                  {BRAND_CONFIG.contacts.corporateEmail}.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                  <a
-                    href={whatsappDispatchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 min-h-[48px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
-                  >
-                    <MessageCircle className="w-4 h-4" />
-                    <span>Send via WhatsApp</span>
-                  </a>
                   <a
                     href={mailtoDispatchUrl}
                     className="btn-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-full bg-brand-pine hover:bg-brand-pine-deep text-white text-xs font-extrabold uppercase tracking-wider"
                   >
                     <Mail className="w-4 h-4" />
-                    <span>Send via Email App</span>
+                    <span>Open email app</span>
                   </a>
                 </div>
 
@@ -178,23 +158,17 @@ export default function ContactPage() {
                     <select
                       id="contact-type"
                       value={formData.inquiryType}
-                      onChange={(e) =>
-                        setFormData({ ...formData, inquiryType: e.target.value })
-                      }
+                      onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
                       className="w-full px-4 min-h-[46px] rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-pine focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/25"
                     >
-                      <option value="Retail Household Purchase">
-                        Retail Household Purchase
-                      </option>
+                      <option value="Retail Household Purchase">Retail Household Purchase</option>
                       <option value="Bulk Orders & Commercial Supply">
                         Bulk Orders &amp; Commercial Supply
                       </option>
                       <option value="Distributor / Dealership Inquiry">
                         Distributor / Dealership Inquiry
                       </option>
-                      <option value="Customer Care & Feedback">
-                        Customer Care &amp; Feedback
-                      </option>
+                      <option value="Customer Care & Feedback">Customer Care &amp; Feedback</option>
                     </select>
                   </div>
                 </div>
@@ -212,9 +186,7 @@ export default function ContactPage() {
                     required
                     placeholder="Tell us your city, bottle sizes, or store requirements..."
                     value={formData.message}
-                    onChange={(e) =>
-                      setFormData({ ...formData, message: e.target.value })
-                    }
+                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full p-4 rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-pine focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/25"
                   />
                 </div>
@@ -224,7 +196,7 @@ export default function ContactPage() {
                   className="btn-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 min-h-[48px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Continue to Send</span>
+                  <span>Prepare email</span>
                 </button>
               </form>
             )}
@@ -250,7 +222,7 @@ export default function ContactPage() {
                   <MapPin className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-brand-pine text-xs uppercase tracking-wider mb-0.5">
-                      Registered Plant &amp; Office
+                      Plant &amp; office · No walk-in sales
                     </strong>
                     <p className="leading-relaxed text-xs sm:text-sm">
                       {BRAND_CONFIG.contacts.address.full}
@@ -262,10 +234,10 @@ export default function ContactPage() {
                   <Phone className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-brand-pine text-xs uppercase tracking-wider mb-0.5">
-                      Customer Care &amp; Sales Desk
+                      Customer Care Landline
                     </strong>
                     <a
-                      href={`tel:${BRAND_CONFIG.contacts.primaryPhone}`}
+                      href={`tel:${BRAND_CONFIG.contacts.primaryPhone.replaceAll(" ", "")}`}
                       className="text-sm text-brand-pine font-bold hover:text-brand-emerald transition-colors"
                     >
                       {BRAND_CONFIG.contacts.primaryPhone}
@@ -298,7 +270,7 @@ export default function ContactPage() {
                   <Clock className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-brand-pine text-xs uppercase tracking-wider mb-0.5">
-                      Operating Hours
+                      Customer support hours
                     </strong>
                     <p className="text-sm">{BRAND_CONFIG.contacts.hours}</p>
                   </div>
@@ -307,13 +279,11 @@ export default function ContactPage() {
 
               <div className="pt-2 border-t border-brand-border">
                 <a
-                  href={BRAND_CONFIG.marketplace.whatsappOrderUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=BIRMAL%20order%20enquiry`}
                   className="btn-interactive w-full inline-flex items-center justify-center gap-2 px-6 min-h-[46px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
                 >
-                  <MessageCircle className="w-4 h-4" />
-                  <span>Chat on WhatsApp</span>
+                  <Mail className="w-4 h-4" />
+                  <span>Email our sales team</span>
                 </a>
               </div>
             </div>

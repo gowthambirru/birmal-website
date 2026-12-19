@@ -25,19 +25,23 @@ export default function FAQPage() {
     <div className="w-full bg-brand-canvas pb-20">
       <PageHeroBanner
         eyebrow="HELP & ANSWERS"
-        title="Frequently Asked Questions"
+        title="BIRMAL Floor Cleaner FAQs"
         description="Straight answers on dilution ratios, marble floor safety, pack MRPs, and bulk orders."
       >
         <div className="pt-3 max-w-lg mx-auto">
           <div className="relative">
             <input
               type="text"
+              aria-label="Search frequently asked questions"
               placeholder="Search FAQs (marble, dilution, pets, MRP)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full px-5 min-h-[48px] pl-12 rounded-full bg-white text-brand-pine placeholder-brand-pine-muted/60 text-sm border border-brand-border focus:outline-none focus:ring-2 focus:ring-brand-emerald shadow-soft"
             />
-            <Search className="w-4 h-4 text-brand-pine-muted absolute left-4.5 top-1/2 -translate-y-1/2" style={{ left: "1.1rem" }} />
+            <Search
+              className="w-4 h-4 text-brand-pine-muted absolute left-4.5 top-1/2 -translate-y-1/2"
+              style={{ left: "1.1rem" }}
+            />
           </div>
         </div>
       </PageHeroBanner>
@@ -80,11 +84,7 @@ export default function FAQPage() {
             </button>
           </div>
         ) : (
-          <Accordion.Root
-            type="multiple"
-            defaultValue={["safe-kids-pets"]}
-            className="space-y-3"
-          >
+          <Accordion.Root type="multiple" defaultValue={["safe-kids-pets"]} className="space-y-3">
             {filteredFaqs.map((faq) => (
               <Accordion.Item
                 key={faq.id}
@@ -106,7 +106,10 @@ export default function FAQPage() {
                     </span>
                   </Accordion.Trigger>
                 </Accordion.Header>
-                <Accordion.Content className="px-5 sm:px-6 pb-5 text-sm text-brand-pine-muted leading-relaxed">
+                <Accordion.Content
+                  forceMount
+                  className="data-[state=closed]:hidden px-5 sm:px-6 pb-5 text-sm text-brand-pine-muted leading-relaxed"
+                >
                   {faq.answer}
                 </Accordion.Content>
               </Accordion.Item>
@@ -121,12 +124,12 @@ export default function FAQPage() {
               Need Bulk Rates or Custom Advice?
             </h3>
             <p className="text-sm text-brand-pine-muted">
-              Call or WhatsApp our Hyderabad customer desk directly at {BRAND_CONFIG.contacts.primaryPhone}.
+              Call our Hyderabad customer care desk at {BRAND_CONFIG.contacts.primaryPhone}.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 shrink-0">
             <a
-              href={`tel:${BRAND_CONFIG.contacts.primaryPhone}`}
+              href={`tel:${BRAND_CONFIG.contacts.primaryPhone.replaceAll(" ", "")}`}
               className="btn-interactive inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-white border border-brand-border text-brand-pine text-xs font-extrabold uppercase tracking-wider"
             >
               <Phone className="w-4 h-4 text-brand-emerald" />

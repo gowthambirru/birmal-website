@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { motion } from "framer-motion";
 import { BRAND_CONFIG } from "@/config/brand";
-import { Phone, MessageCircle, Menu, X, ArrowRight } from "lucide-react";
+import { Phone, Mail, Menu, X, ArrowRight } from "lucide-react";
 
 export function Header() {
   const pathname = usePathname();
@@ -89,9 +89,7 @@ export function Header() {
                   key={link.href}
                   href={link.href}
                   className={`text-sm font-semibold tracking-[-0.01em] transition-colors py-2 ${
-                    isActive
-                      ? "text-brand-emerald"
-                      : "text-brand-pine hover:text-brand-emerald"
+                    isActive ? "text-brand-emerald" : "text-brand-pine hover:text-brand-emerald"
                   }`}
                 >
                   {link.label}
@@ -182,24 +180,22 @@ export function Header() {
                       })}
                     </div>
 
-                    {/* Quick Tap Call & WhatsApp Actions */}
+                    {/* Customer care */}
                     <div className="p-5 bg-white border-t border-brand-border space-y-2.5">
                       <div className="grid grid-cols-2 gap-2.5">
                         <a
-                          href={`tel:${BRAND_CONFIG.contacts.primaryPhone}`}
+                          href={`tel:${BRAND_CONFIG.contacts.primaryPhone.replaceAll(" ", "")}`}
                           className="btn-interactive inline-flex items-center justify-center gap-2 min-h-[46px] px-4 rounded-full bg-brand-sand border border-brand-border text-brand-pine text-xs font-extrabold uppercase tracking-wider"
                         >
                           <Phone className="w-4 h-4 text-brand-emerald" />
                           <span>Call Us</span>
                         </a>
                         <a
-                          href={BRAND_CONFIG.marketplace.whatsappOrderUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=BIRMAL%20order%20enquiry`}
                           className="btn-interactive inline-flex items-center justify-center gap-2 min-h-[46px] px-4 rounded-full bg-brand-emerald text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
                         >
-                          <MessageCircle className="w-4 h-4" />
-                          <span>WhatsApp</span>
+                          <Mail className="w-4 h-4" />
+                          <span>Email</span>
                         </a>
                       </div>
                       <p className="text-[11px] text-center text-brand-pine-muted">

@@ -84,7 +84,9 @@ export default function ProductsPage() {
                         : "bg-white text-brand-pine border-brand-border hover:border-brand-emerald/40"
                     }`}
                   >
-                    <Icon className={`w-4 h-4 ${active ? "text-emerald-300" : "text-brand-emerald"}`} />
+                    <Icon
+                      className={`w-4 h-4 ${active ? "text-emerald-300" : "text-brand-emerald"}`}
+                    />
                     <span>{tab.title}</span>
                   </Tabs.Trigger>
                 );
@@ -110,7 +112,10 @@ export default function ProductsPage() {
                     </p>
                     <ul className="space-y-2.5 pt-1">
                       {currentTab.bulletPoints.map((pt, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5 text-sm font-medium text-brand-pine">
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 text-sm font-medium text-brand-pine"
+                        >
                           <span className="w-5 h-5 rounded-full bg-brand-sage text-brand-emerald flex items-center justify-center shrink-0 mt-0.5">
                             <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
                           </span>
@@ -153,7 +158,7 @@ export default function ProductsPage() {
             </div>
 
             <Link
-              href="/contact/#dealership"
+              href="/bulk-floor-cleaner/"
               className="btn-interactive inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-brand-pine hover:bg-brand-emerald text-white text-xs font-extrabold uppercase tracking-wider self-start sm:self-auto"
             >
               <span>Wholesale &amp; Bulk Inquiries</span>
@@ -177,7 +182,12 @@ export default function ProductsPage() {
                   {BRAND_CONFIG.products.map((pack) => (
                     <tr key={pack.id} className="hover:bg-brand-canvas transition-colors">
                       <td className="py-4 px-5 font-extrabold text-brand-pine">
-                        {pack.volume}
+                        <a
+                          href={`/products/?size=${pack.id}#packs`}
+                          className="underline underline-offset-4"
+                        >
+                          {pack.volume}
+                        </a>
                         {pack.isBestseller && (
                           <span className="ml-2 px-2 py-0.5 rounded-full bg-brand-crimson text-white text-[10px] font-extrabold uppercase tracking-wider">
                             Popular
@@ -200,8 +210,14 @@ export default function ProductsPage() {
               </table>
             </div>
             <div className="px-5 py-3.5 bg-brand-sand/60 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-brand-pine-muted">
-              <span>Standard dilution: <strong className="text-brand-pine">2 caps (15 ml) per 5L bucket</strong></span>
-              <span>MRPs are inclusive of all taxes. For shop or bulk quotes call {BRAND_CONFIG.contacts.primaryPhone}.</span>
+              <span>
+                Standard dilution:{" "}
+                <strong className="text-brand-pine">2 caps (15 ml) per 5L bucket</strong>
+              </span>
+              <span>
+                MRPs are inclusive of all taxes. For shop or bulk quotes call{" "}
+                {BRAND_CONFIG.contacts.primaryPhone}.
+              </span>
             </div>
           </div>
         </div>

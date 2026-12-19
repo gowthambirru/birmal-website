@@ -1,12 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import * as Tabs from "@radix-ui/react-tabs";
 import { AnimatePresence, motion } from "framer-motion";
+import { origin } from "@/lib/seo";
 import { BRAND_CONFIG } from "@/config/brand";
-import { ArrowRight, MessageCircle, Droplet, Check } from "lucide-react";
+import { ArrowRight, Mail, Droplet, Check } from "lucide-react";
 
 export function PackSelectorShowcase({
   tradeHref = "/products/#pack-comparison",
@@ -14,11 +16,32 @@ export function PackSelectorShowcase({
   tradeHref?: string;
 } = {}) {
   const products = BRAND_CONFIG.products;
+  const pathname = usePathname();
+  const onProductsPage = pathname?.replace(/\/$/, "") === "/products";
   const [selectedId, setSelectedId] = useState<string>("1l");
+  useEffect(() => {
+    if (!onProductsPage) return;
+    const readSize = () => {
+      const pack = new URLSearchParams(window.location.search).get("size");
+      setSelectedId(products.find((item) => item.id === pack)?.id ?? "1l");
+    };
+    readSize();
+    window.addEventListener("popstate", readSize);
+    return () => window.removeEventListener("popstate", readSize);
+  }, [onProductsPage, products]);
+
+  function selectSize(id: string) {
+    setSelectedId(id);
+    if (!onProductsPage) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("size", id);
+    window.history.replaceState(null, "", url);
+  }
+
   const current = products.find((p) => p.id === selectedId) || products[2];
 
-  const whatsappPackUrl = `https://wa.me/919912359793?text=${encodeURIComponent(
-    `Hi, I would like to inquire/order ${current.name} (MRP ₹${current.mrp}).`
+  const mailPackUrl = `mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=BIRMAL%20order%20enquiry&body=${encodeURIComponent(
+    `Hello, I would like to order ${current.name} (MRP ₹${current.mrp}).`,
   )}`;
 
   return (
@@ -38,7 +61,7 @@ export function PackSelectorShowcase({
         </div>
 
         {/* Interactive Radix Pack Switcher */}
-        <Tabs.Root value={selectedId} onValueChange={setSelectedId} className="space-y-8">
+        <Tabs.Root value={selectedId} onValueChange={selectSize} className="space-y-8">
           <Tabs.List
             aria-label="BIRMAL Bottle Sizes"
             className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
@@ -170,8 +193,8 @@ export function PackSelectorShowcase({
 
                     <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-brand-pine-muted">
                       <span className="inline-flex items-center gap-1.5">
-                        <Droplet className="w-4 h-4 text-brand-emerald" />
-                        2 caps (15 ml) per 5L water
+                        <Droplet className="w-4 h-4 text-brand-emerald" />2 caps (15 ml) per 5L
+                        water
                       </span>
                       <span className="inline-flex items-center gap-1.5">
                         <Check className="w-4 h-4 text-brand-emerald" />
@@ -179,15 +202,13 @@ export function PackSelectorShowcase({
                       </span>
                     </div>
 
-                    <div className="flex flex-col sm:flex-row gap-3 pt-1">
+                    <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
                       <a
-                        href={whatsappPackUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={mailPackUrl}
                         className="btn-interactive inline-flex items-center justify-center gap-2 px-7 min-h-[48px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill hover:shadow-pill-hover"
                       >
-                        <MessageCircle className="w-4 h-4" />
-                        <span>Order {current.volume} on WhatsApp</span>
+                        <Mail className="w-4 h-4" />
+                        <span>Enquire about {current.volume}</span>
                       </a>
                       <Link
                         href={tradeHref}
@@ -199,6 +220,14 @@ export function PackSelectorShowcase({
                     </div>
                   </motion.div>
                 </AnimatePresence>
+                <a
+                  href={`https://wa.me/?text=${encodeURIComponent(current.name + " " + origin + "/products/?size=" + current.id + "#packs")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block text-sm font-bold text-brand-pine underline underline-offset-4"
+                >
+                  Share this pack on WhatsApp
+                </a>
               </div>
             </div>
           </div>
