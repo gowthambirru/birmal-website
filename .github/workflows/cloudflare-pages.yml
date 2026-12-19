@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Pages
+name: Check site and deploy to Cloudflare when configured
 
 on:
   push:
@@ -31,7 +31,21 @@ jobs:
       - name: Verify Cloudflare Pages build output
         run: test -f out/index.html && test -f out/_headers && test -f out/_redirects
 
+      - name: Verify metadata, contact links and sitemap
+        run: node tools/check-seo.cjs
+
+      - name: Check Cloudflare deployment configuration
+        id: cloudflare
+        env:
+          CONFIGURED: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+        run: |
+          echo "configured=$CONFIGURED" >> "$GITHUB_OUTPUT"
+          if [ "$CONFIGURED" != "true" ]; then
+            echo "::warning::Cloudflare deployment skipped. Configure CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID or deploy the checked export with Wrangler."
+          fi
+
       - name: Deploy to Cloudflare Pages
+        if: steps.cloudflare.outputs.configured == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
