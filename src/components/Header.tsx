@@ -8,7 +8,58 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { BRAND_CONFIG } from "@/config/brand";
 import { Phone, Mail, Menu, X, ArrowRight } from "lucide-react";
 
+const motionKey = "birmal-full-motion";
+
+function useMotionChoice() {
+  const [reduced, setReduced] = useState(false);
+  const [enabled, setEnabled] = useState(false);
+
+  function apply(full: boolean) {
+    if (full) document.documentElement.dataset.motion = "full";
+    else delete document.documentElement.dataset.motion;
+    setEnabled(full);
+  }
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    function sync() {
+      setReduced(preference.matches);
+      let saved = false;
+      try {
+        saved = localStorage.getItem(motionKey) === "yes";
+      } catch {
+        // Storage may be unavailable in an embedded or private browser.
+      }
+      apply(preference.matches && saved);
+    }
+    sync();
+    preference.addEventListener("change", sync);
+    return () => preference.removeEventListener("change", sync);
+  }, []);
+
+  function toggle() {
+    apply(!enabled);
+    try {
+      if (enabled) localStorage.removeItem(motionKey);
+      else localStorage.setItem(motionKey, "yes");
+    } catch {
+      // The visitor can still change motion for this page.
+    }
+  }
+
+  return reduced ? (
+    <button
+      type="button"
+      onClick={toggle}
+      className="min-h-11 whitespace-nowrap text-xs font-bold underline underline-offset-4"
+    >
+      {enabled ? "Reduce animations" : "Enable animations"}
+    </button>
+  ) : null;
+}
+
 export function Header() {
+  const motionChoice = useMotionChoice();
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -72,7 +123,7 @@ export function Header() {
           </Link>
 
           {/* Center Desktop Links */}
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-7">
             {navLinks.map((link) => {
               const isActive =
                 !link.href.includes("#") &&
@@ -93,6 +144,7 @@ export function Header() {
 
           {/* Right CTA + Mobile Trigger */}
           <div className="flex items-center gap-2 shrink-0">
+            {motionChoice && <div className="hidden sm:block text-brand-lime">{motionChoice}</div>}
             <Link
               href="/contact/"
               className="hidden sm:inline-flex items-center justify-center px-4 min-h-[44px] text-xs font-bold uppercase tracking-wider text-white hover:text-brand-lime transition-colors"
@@ -147,6 +199,7 @@ export function Header() {
                     </div>
 
                     <div className="flex-1 overflow-y-auto px-5 py-5 space-y-1.5">
+                      {motionChoice && <div className="sm:hidden px-4 text-brand-pine">{motionChoice}</div>}
                       {drawerLinks.map((item) => {
                         const target = normalizePath(item.href);
                         const isActive = currentPath === target;

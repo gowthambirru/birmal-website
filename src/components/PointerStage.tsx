@@ -8,7 +8,10 @@ interface PointerStageProps {
   children: ReactNode;
 }
 
-const motionQuery = "(min-width: 768px) and (any-hover: hover) and (any-pointer: fine) and (prefers-reduced-motion: no-preference)";
+function motionAllowed() {
+  return document.documentElement.dataset.motion === "full" ||
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 // Pointer capture during a swipe can take the cursor outside the stage.
 function coordinate(offset: number, size: number) {
@@ -26,7 +29,7 @@ export function PointerStage({ as: Tag = "div", className, children }: PointerSt
 
   useEffect(() => reset, []);
 
-  function leave({ currentTarget }: PointerEvent<HTMLElement>) {
+  function leave({ currentTarget }: { currentTarget: HTMLElement }) {
     reset();
     delete currentTarget.dataset.tracking;
     currentTarget.style.removeProperty("--mx");
@@ -35,7 +38,11 @@ export function PointerStage({ as: Tag = "div", className, children }: PointerSt
   }
 
   function move({ currentTarget, pointerType, clientX, clientY }: PointerEvent<HTMLElement>) {
-    if (pointerType === "touch" || !window.matchMedia(motionQuery).matches) return;
+    // A mouse can be attached even when the browser advertises only a touchscreen.
+    if (pointerType === "touch" || !motionAllowed()) {
+      if (currentTarget.hasAttribute("data-tracking")) leave({ currentTarget });
+      return;
+    }
     reset();
     pending.current = requestAnimationFrame(() => {
       pending.current = null;
