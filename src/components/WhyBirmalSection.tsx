@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { PointerStage } from "./PointerStage";
 import * as Tabs from "@radix-ui/react-tabs";
 import { BRAND_CONFIG } from "@/config/brand";
 import { Droplets, Sparkles, Layers, ShieldCheck, CheckCircle2 } from "lucide-react";
@@ -101,7 +102,7 @@ export function WhyBirmalSection() {
               </div>
 
               {/* Animated Visual Stage */}
-              <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-brand-sand border border-brand-border">
+              <PointerStage className="surface-photo relative rounded-2xl overflow-hidden aspect-[16/10] bg-brand-sand border border-brand-border">
                 <div
                   key={activeSurface.id}
                   className="switch-in relative w-full h-full"
@@ -127,7 +128,7 @@ export function WhyBirmalSection() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </PointerStage>
 
               {/* Active Tip Panel */}
               <div className="flex items-start gap-3 px-4 py-3.5 rounded-2xl bg-brand-sage/60 border border-brand-emerald/15">

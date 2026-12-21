@@ -81,7 +81,7 @@ export function Header() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`text-sm font-semibold tracking-[-0.01em] transition-colors py-2 ${
+                  className={`nav-item relative text-sm font-semibold tracking-[-0.01em] transition-colors py-2 ${
                     isActive ? "text-brand-lime" : "text-white hover:text-brand-lime"
                   }`}
                 >

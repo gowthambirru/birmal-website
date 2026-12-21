@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
+import { PointerStage } from "./PointerStage";
 import Image from "next/image";
 import Link from "next/link";
 import * as Tabs from "@radix-ui/react-tabs";
@@ -99,11 +100,11 @@ export function PackSelectorShowcase({
           <div className="bg-white rounded-[32px] border border-brand-border shadow-soft-lg p-6 sm:p-10 lg:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Bottle Stage */}
-              <div className="lg:col-span-5 relative flex items-center justify-center min-h-[290px] sm:min-h-[360px] rounded-3xl bg-gradient-to-b from-brand-sage/45 to-brand-sand/55 border border-brand-border/80 p-6 overflow-hidden">
+              <PointerStage className="pack-stage lg:col-span-5 relative flex items-center justify-center min-h-[290px] sm:min-h-[360px] rounded-3xl bg-gradient-to-b from-brand-sage/45 to-brand-sand/55 border border-brand-border/80 p-6 overflow-hidden">
                 {/* Soft Pedestal Shadow */}
                 <div
                   aria-hidden="true"
-                  className="absolute bottom-6 left-1/2 -translate-x-1/2 w-40 h-5 rounded-full bg-brand-pine/15 blur-md"
+                  className="pack-shadow absolute bottom-6 left-1/2 -translate-x-1/2 w-40 h-5 rounded-full bg-brand-pine/15 blur-md"
                 />
 
                 <div
@@ -116,7 +117,7 @@ export function PackSelectorShowcase({
                     width={420}
                     height={900}
                     sizes="(max-width: 768px) 220px, 260px"
-                    className="h-64 sm:h-80 w-auto object-contain drop-shadow-[0_18px_24px_rgba(15,58,38,0.18)]"
+                    className="pack-art h-64 sm:h-80 w-auto object-contain drop-shadow-[0_18px_24px_rgba(15,58,38,0.18)]"
                   />
                 </div>
 
@@ -131,7 +132,7 @@ export function PackSelectorShowcase({
                     {current.badge}
                   </span>
                 </div>
-              </div>
+              </PointerStage>
 
               {/* Right Pack Specs */}
               <div className="lg:col-span-7 space-y-6">
