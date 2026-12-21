@@ -70,7 +70,7 @@ export function SplitFAQSection() {
                     </Accordion.Trigger>
                   </Accordion.Header>
 
-                  <Accordion.Content className="px-5 pb-4 text-sm text-brand-pine-muted leading-relaxed">
+                  <Accordion.Content className="faq-answer px-5 pb-4 text-sm text-brand-pine-muted leading-relaxed">
                     {faq.answer}
                   </Accordion.Content>
                 </Accordion.Item>

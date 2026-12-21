@@ -16,7 +16,7 @@ export default function BulkPage() {
     <div className="bg-brand-canvas">
       <SearchData path="/bulk-floor-cleaner/" />
       <section className="mx-auto max-w-6xl grid items-center md:grid-cols-[1.5fr_1fr] gap-8 px-5 py-12 sm:px-8 sm:py-16">
-        <div className="space-y-5">
+        <div className="intro space-y-5">
           <p className="text-xs font-extrabold uppercase tracking-widest text-brand-emerald">
             Birrumalae Pharma · Mallapur, Hyderabad
           </p>

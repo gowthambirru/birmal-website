@@ -1,5 +1,6 @@
 "use client";
 
+import { BrandFilms } from "@/components/BrandFilms";
 import { useState } from "react";
 import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -107,9 +108,10 @@ export default function GalleryPage() {
       <PageHeroBanner
         eyebrow="BRAND & PRODUCT GALLERY"
         title="BIRMAL in Real Homes & Shelves"
-        description="Explore all four pack sizes, studio bottle shots, and bright surface photography."
+        description="Watch our Telugu ads and explore the full range of BIRMAL floor cleaners."
       />
 
+      <BrandFilms />
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
         {/* Filter Pills */}
         <div className="flex flex-wrap items-center justify-center gap-2.5">

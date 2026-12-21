@@ -11,18 +11,19 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          canvas: "#FAFAF7",
-          sand: "#F5F1E8",
-          sage: "#EAF4EE",
-          border: "#E7E4DA",
+          lime: "#BEEE49",
+          canvas: "#FBFCF8",
+          sand: "#F0F5E9",
+          sage: "#E6F4E4",
+          border: "#DCE6DB",
           pine: {
-            DEFAULT: "#0F3A26",
-            deep: "#092618",
+            DEFAULT: "#083621",
+            deep: "#001B10",
             muted: "#42544B",
           },
           emerald: {
-            DEFAULT: "#148A4B",
-            hover: "#0F723D",
+            DEFAULT: "#087440",
+            hover: "#055A32",
             bright: "#1EA55D",
             soft: "#D7EFE0",
           },
@@ -30,7 +31,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        display: ["var(--font-display)", "Georgia", "serif"],
+        display: ["var(--font-jakarta)", "system-ui", "sans-serif"],
         sans: ["var(--font-jakarta)", "system-ui", "sans-serif"],
       },
       boxShadow: {

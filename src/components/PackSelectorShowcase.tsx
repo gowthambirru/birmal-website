@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import * as Tabs from "@radix-ui/react-tabs";
-import { AnimatePresence, motion } from "framer-motion";
 import { origin } from "@/lib/seo";
 import { BRAND_CONFIG } from "@/config/brand";
 import { ArrowRight, Mail, Droplet, Check } from "lucide-react";
@@ -107,25 +106,19 @@ export function PackSelectorShowcase({
                   className="absolute bottom-6 left-1/2 -translate-x-1/2 w-40 h-5 rounded-full bg-brand-pine/15 blur-md"
                 />
 
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.id}
-                    initial={{ opacity: 0, y: 12, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -8, scale: 0.96 }}
-                    transition={{ duration: 0.25, ease: "easeOut" }}
-                    className="relative z-10 flex items-center justify-center"
-                  >
-                    <Image
-                      src={current.cutoutImage}
-                      alt={current.name}
-                      width={420}
-                      height={900}
-                      sizes="(max-width: 768px) 220px, 260px"
-                      className="h-64 sm:h-80 w-auto object-contain drop-shadow-[0_18px_24px_rgba(15,58,38,0.18)]"
-                    />
-                  </motion.div>
-                </AnimatePresence>
+                <div
+                  key={current.id}
+                  className="switch-in relative z-10 flex items-center justify-center"
+                >
+                  <Image
+                    src={current.cutoutImage}
+                    alt={current.name}
+                    width={420}
+                    height={900}
+                    sizes="(max-width: 768px) 220px, 260px"
+                    className="h-64 sm:h-80 w-auto object-contain drop-shadow-[0_18px_24px_rgba(15,58,38,0.18)]"
+                  />
+                </div>
 
                 <div className="absolute top-4 left-4">
                   <span
@@ -142,84 +135,78 @@ export function PackSelectorShowcase({
 
               {/* Right Pack Specs */}
               <div className="lg:col-span-7 space-y-6">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={current.id}
-                    initial={{ opacity: 0, x: 8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -8 }}
-                    transition={{ duration: 0.22, ease: "easeOut" }}
-                    className="space-y-6"
-                  >
-                    <div className="space-y-2">
-                      <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-emerald">
-                        {current.bestFor}
-                      </p>
-                      <h3 className="font-display text-2xl sm:text-4xl font-bold text-brand-pine tracking-[-0.02em]">
-                        {current.name}
-                      </h3>
-                      <p className="text-sm sm:text-base text-brand-pine-muted leading-relaxed">
-                        {current.description}
-                      </p>
-                    </div>
+                <div
+                  key={current.id}
+                  className="switch-in space-y-6"
+                >
+                  <div className="space-y-2">
+                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-emerald">
+                      {current.bestFor}
+                    </p>
+                    <h3 className="font-display text-2xl sm:text-4xl font-bold text-brand-pine tracking-[-0.02em]">
+                      {current.name}
+                    </h3>
+                    <p className="text-sm sm:text-base text-brand-pine-muted leading-relaxed">
+                      {current.description}
+                    </p>
+                  </div>
 
-                    {/* Key Metrics Row */}
-                    <div className="grid grid-cols-3 gap-3 sm:gap-4">
-                      <div className="rounded-2xl bg-brand-canvas border border-brand-border p-3.5 sm:p-4">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-brand-pine-muted block">
-                          MRP (GST Incl.)
-                        </span>
-                        <span className="text-xl sm:text-2xl font-black text-brand-pine tabular-nums mt-1 block">
-                          ₹{current.mrp}
-                        </span>
-                      </div>
-                      <div className="rounded-2xl bg-brand-canvas border border-brand-border p-3.5 sm:p-4">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-brand-pine-muted block">
-                          5L Buckets
-                        </span>
-                        <span className="text-xl sm:text-2xl font-black text-brand-emerald tabular-nums mt-1 block">
-                          ~{current.bucketsCount}
-                        </span>
-                      </div>
-                      <div className="rounded-2xl bg-brand-canvas border border-brand-border p-3.5 sm:p-4">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-brand-pine-muted block">
-                          Total Solution
-                        </span>
-                        <span className="text-xl sm:text-2xl font-black text-brand-pine tabular-nums mt-1 block">
-                          {current.solutionLitres}L+
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-brand-pine-muted">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Droplet className="w-4 h-4 text-brand-emerald" />2 caps (15 ml) per 5L
-                        water
+                  {/* Key Metrics Row */}
+                  <div className="grid grid-cols-3 gap-3 sm:gap-4">
+                    <div className="rounded-2xl bg-brand-canvas border border-brand-border p-3.5 sm:p-4">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-brand-pine-muted block">
+                        MRP (GST Incl.)
                       </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <Check className="w-4 h-4 text-brand-emerald" />
-                        Neutral pH 7.0 • Safe on Marble &amp; Granite
+                      <span className="text-xl sm:text-2xl font-black text-brand-pine tabular-nums mt-1 block">
+                        ₹{current.mrp}
                       </span>
                     </div>
-
-                    <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
-                      <a
-                        href={mailPackUrl}
-                        className="btn-interactive inline-flex items-center justify-center gap-2 px-7 min-h-[48px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill hover:shadow-pill-hover"
-                      >
-                        <Mail className="w-4 h-4" />
-                        <span>Enquire about {current.volume}</span>
-                      </a>
-                      <Link
-                        href={tradeHref}
-                        className="btn-interactive inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-full bg-brand-sand hover:bg-brand-sage text-brand-pine border border-brand-border text-xs font-bold uppercase tracking-wider"
-                      >
-                        <span>Compare All Pack Sizes</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </Link>
+                    <div className="rounded-2xl bg-brand-canvas border border-brand-border p-3.5 sm:p-4">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-brand-pine-muted block">
+                        5L Buckets
+                      </span>
+                      <span className="text-xl sm:text-2xl font-black text-brand-emerald tabular-nums mt-1 block">
+                        ~{current.bucketsCount}
+                      </span>
                     </div>
-                  </motion.div>
-                </AnimatePresence>
+                    <div className="rounded-2xl bg-brand-canvas border border-brand-border p-3.5 sm:p-4">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-brand-pine-muted block">
+                        Total Solution
+                      </span>
+                      <span className="text-xl sm:text-2xl font-black text-brand-pine tabular-nums mt-1 block">
+                        {current.solutionLitres}L+
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm font-medium text-brand-pine-muted">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Droplet className="w-4 h-4 text-brand-emerald" />2 caps (15 ml) per 5L
+                      water
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Check className="w-4 h-4 text-brand-emerald" />
+                      Neutral pH 7.0 • Safe on Marble &amp; Granite
+                    </span>
+                  </div>
+
+                  <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
+                    <a
+                      href={mailPackUrl}
+                      className="btn-interactive inline-flex items-center justify-center gap-2 px-7 min-h-[48px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill hover:shadow-pill-hover"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Enquire about {current.volume}</span>
+                    </a>
+                    <Link
+                      href={tradeHref}
+                      className="btn-interactive inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-full bg-brand-sand hover:bg-brand-sage text-brand-pine border border-brand-border text-xs font-bold uppercase tracking-wider"
+                    >
+                      <span>Compare All Pack Sizes</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  </div>
+                </div>
                 <a
                   href={`https://wa.me/?text=${encodeURIComponent(current.name + " " + origin + "/products/?size=" + current.id + "#packs")}`}
                   target="_blank"

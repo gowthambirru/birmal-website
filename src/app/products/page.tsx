@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import * as Tabs from "@radix-ui/react-tabs";
-import { AnimatePresence, motion } from "framer-motion";
 import { BRAND_CONFIG } from "@/config/brand";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { PackSelectorShowcase } from "@/components/PackSelectorShowcase";
@@ -94,51 +93,45 @@ export default function ProductsPage() {
             </Tabs.List>
 
             <div className="bg-white rounded-[28px] border border-brand-border shadow-soft p-6 sm:p-10">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={currentTab.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.22 }}
-                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
-                >
-                  <div className="lg:col-span-6 space-y-5">
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-brand-pine">
-                      {currentTab.headline}
-                    </h3>
-                    <p className="text-sm sm:text-base text-brand-pine-muted leading-relaxed">
-                      {currentTab.description}
-                    </p>
-                    <ul className="space-y-2.5 pt-1">
-                      {currentTab.bulletPoints.map((pt, idx) => (
-                        <li
-                          key={idx}
-                          className="flex items-start gap-2.5 text-sm font-medium text-brand-pine"
-                        >
-                          <span className="w-5 h-5 rounded-full bg-brand-sage text-brand-emerald flex items-center justify-center shrink-0 mt-0.5">
-                            <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
-                          </span>
-                          <span>{pt}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <div
+                key={currentTab.id}
+                className="switch-in grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
+              >
+                <div className="lg:col-span-6 space-y-5">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-brand-pine">
+                    {currentTab.headline}
+                  </h3>
+                  <p className="text-sm sm:text-base text-brand-pine-muted leading-relaxed">
+                    {currentTab.description}
+                  </p>
+                  <ul className="space-y-2.5 pt-1">
+                    {currentTab.bulletPoints.map((pt, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-start gap-2.5 text-sm font-medium text-brand-pine"
+                      >
+                        <span className="w-5 h-5 rounded-full bg-brand-sage text-brand-emerald flex items-center justify-center shrink-0 mt-0.5">
+                          <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
+                        </span>
+                        <span>{pt}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                  <div className="lg:col-span-6">
-                    <div className="relative rounded-2xl overflow-hidden aspect-[16/10] border border-brand-border bg-brand-sand">
-                      <Image
-                        src={currentTab.image}
-                        alt={currentTab.headline}
-                        width={1200}
-                        height={750}
-                        sizes="(max-width: 1024px) 100vw, 45vw"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
+                <div className="lg:col-span-6">
+                  <div className="relative rounded-2xl overflow-hidden aspect-[16/10] border border-brand-border bg-brand-sand">
+                    <Image
+                      src={currentTab.image}
+                      alt={currentTab.headline}
+                      width={1200}
+                      height={750}
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="w-full h-full object-cover"
+                    />
                   </div>
-                </motion.div>
-              </AnimatePresence>
+                </div>
+              </div>
             </div>
           </Tabs.Root>
         </div>

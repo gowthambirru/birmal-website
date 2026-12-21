@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Image from "next/image";
 import * as Tabs from "@radix-ui/react-tabs";
-import { AnimatePresence, motion } from "framer-motion";
 import { BRAND_CONFIG } from "@/config/brand";
 import { Droplets, Sparkles, Layers, ShieldCheck, CheckCircle2 } from "lucide-react";
 
@@ -103,37 +102,31 @@ export function WhyBirmalSection() {
 
               {/* Animated Visual Stage */}
               <div className="relative rounded-2xl overflow-hidden aspect-[16/10] bg-brand-sand border border-brand-border">
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={activeSurface.id}
-                    initial={{ opacity: 0, scale: 1.02 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.28, ease: "easeOut" }}
-                    className="relative w-full h-full"
-                  >
-                    <Image
-                      src={activeSurface.image}
-                      alt={`${activeSurface.sceneTitle} — ${activeSurface.label}`}
-                      width={1200}
-                      height={750}
-                      sizes="(max-width: 1024px) 100vw, 45vw"
-                      className="w-full h-full object-cover"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-brand-pine/80 via-brand-pine/15 to-transparent" />
-                    <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-brand-pine text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
-                      {activeSurface.label} Safe
-                    </div>
-                    <div className="absolute bottom-4 left-4 right-4 text-white">
-                      <p className="text-lg sm:text-xl font-bold font-display leading-tight">
-                        {activeSurface.sceneTitle}
-                      </p>
-                      <p className="text-xs text-emerald-100/90 font-medium mt-0.5">
-                        {activeSurface.sceneSubtitle}
-                      </p>
-                    </div>
-                  </motion.div>
-                </AnimatePresence>
+                <div
+                  key={activeSurface.id}
+                  className="switch-in relative w-full h-full"
+                >
+                  <Image
+                    src={activeSurface.image}
+                    alt={`${activeSurface.sceneTitle} — ${activeSurface.label}`}
+                    width={1200}
+                    height={750}
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-pine/80 via-brand-pine/15 to-transparent" />
+                  <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-sm text-brand-pine text-[11px] font-extrabold uppercase tracking-wider shadow-sm">
+                    {activeSurface.label} Safe
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4 text-white">
+                    <p className="text-lg sm:text-xl font-bold font-display leading-tight">
+                      {activeSurface.sceneTitle}
+                    </p>
+                    <p className="text-xs text-emerald-100/90 font-medium mt-0.5">
+                      {activeSurface.sceneSubtitle}
+                    </p>
+                  </div>
+                </div>
               </div>
 
               {/* Active Tip Panel */}

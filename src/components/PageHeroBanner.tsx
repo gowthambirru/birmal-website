@@ -1,7 +1,3 @@
-"use client";
-
-import { motion } from "framer-motion";
-
 interface PageHeroBannerProps {
   eyebrow: string;
   title: React.ReactNode;
@@ -10,71 +6,20 @@ interface PageHeroBannerProps {
   surface?: "sand" | "canvas";
 }
 
-/**
- * Bright editorial inner-page hero banner with clean hairline border
- * and lightweight GPU entrance motion.
- */
-export function PageHeroBanner({
-  eyebrow,
-  title,
-  description,
-  children,
-  surface = "sand",
-}: PageHeroBannerProps) {
+export function PageHeroBanner({ eyebrow, title, description, children }: PageHeroBannerProps) {
   return (
-    <section
-      className={`relative pt-10 sm:pt-14 pb-12 sm:pb-16 border-b border-brand-border overflow-x-clip ${
-        surface === "sand" ? "bg-brand-sand" : "bg-brand-canvas"
-      }`}
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 w-[420px] h-[320px] rounded-full opacity-55"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(234, 244, 238, 0.95) 0%, rgba(234, 244, 238, 0) 70%)",
-        }}
-      />
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center space-y-4">
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.35, ease: "easeOut" }}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-sage border border-brand-emerald/20 text-brand-emerald text-[11px] font-extrabold uppercase tracking-[0.14em]"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-brand-emerald" />
-          <span>{eyebrow}</span>
-        </motion.div>
-
-        <motion.h1
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, delay: 0.05, ease: "easeOut" }}
-          className="font-display text-3xl sm:text-5xl font-bold tracking-[-0.02em] leading-[1.12] text-brand-pine"
-        >
+    <section className="page-banner bg-brand-pine-deep text-white pt-12 pb-14 sm:py-20">
+      <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-5">
+        <div className="intro text-brand-lime text-xs font-extrabold uppercase tracking-[0.16em]">
+          {eyebrow}
+        </div>
+        <h1 className="intro font-display text-3xl sm:text-5xl font-extrabold tracking-[-0.045em] leading-[1.12]">
           {title}
-        </motion.h1>
-
-        <motion.p
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, delay: 0.1, ease: "easeOut" }}
-          className="text-sm sm:text-base text-brand-pine-muted leading-relaxed max-w-xl mx-auto"
-        >
+        </h1>
+        <p className="intro text-sm sm:text-base text-white/85 leading-relaxed max-w-xl mx-auto">
           {description}
-        </motion.p>
-
-        {children && (
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.42, delay: 0.15, ease: "easeOut" }}
-            className="pt-2"
-          >
-            {children}
-          </motion.div>
-        )}
+        </p>
+        {children && <div className="intro pt-2">{children}</div>}
       </div>
     </section>
   );

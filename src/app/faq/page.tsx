@@ -108,7 +108,7 @@ export default function FAQPage() {
                 </Accordion.Header>
                 <Accordion.Content
                   forceMount
-                  className="data-[state=closed]:hidden px-5 sm:px-6 pb-5 text-sm text-brand-pine-muted leading-relaxed"
+                  className="faq-answer data-[state=closed]:hidden px-5 sm:px-6 pb-5 text-sm text-brand-pine-muted leading-relaxed"
                 >
                   {faq.answer}
                 </Accordion.Content>

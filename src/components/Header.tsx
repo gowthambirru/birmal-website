@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
-import { motion } from "framer-motion";
 import { BRAND_CONFIG } from "@/config/brand";
 import { Phone, Mail, Menu, X, ArrowRight } from "lucide-react";
 
@@ -36,6 +35,7 @@ export function Header() {
     { href: "/#why-birmal", label: "Formula", match: "/#why-birmal" },
     { href: "/products/", label: "Packs", match: "/products" },
     { href: "/#how-to-use", label: "How to Use", match: "/#how-to-use" },
+    { href: "/#films", label: "Films", match: "/#films" },
     { href: "/about/", label: "About", match: "/about" },
     { href: "/faq/", label: "FAQ", match: "/faq" },
   ];
@@ -43,6 +43,8 @@ export function Header() {
   const drawerLinks = [
     { href: "/", label: "Home" },
     { href: "/products/", label: "Packs & Prices" },
+    { href: "/#how-to-use", label: "How to Use" },
+    { href: "/#films", label: "Watch Films" },
     { href: "/catalogue/", label: "2026 Price Catalogue" },
     { href: "/about/", label: "About Birrumalae Pharma" },
     { href: "/gallery/", label: "Product Gallery" },
@@ -52,20 +54,12 @@ export function Header() {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full px-3 sm:px-6 pt-3 sm:pt-4 pointer-events-none">
-      <div className="max-w-7xl mx-auto pointer-events-auto">
-        <nav
-          aria-label="Primary Navigation"
-          className={`flex items-center justify-between gap-3 rounded-full px-4 sm:px-6 py-2 sm:py-2.5 border transition-all duration-300 ${
-            isScrolled
-              ? "bg-white/95 backdrop-blur-md border-brand-border shadow-nav"
-              : "bg-white/90 backdrop-blur-md border-black/[0.06] shadow-soft"
-          }`}
-        >
-          {/* Logo */}
+    <header className={`sticky top-0 z-40 bg-brand-pine-deep transition-shadow ${isScrolled ? "shadow-lg" : ""}`}>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        <nav aria-label="Primary Navigation" className="flex h-16 sm:h-20 items-center justify-between gap-3">
           <Link
             href="/"
-            className="flex items-center shrink-0 min-h-[44px] pr-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-emerald rounded-full"
+            className="group self-start flex justify-center bg-white border-b-[3px] border-brand-lime rounded-b-[35%] px-3 sm:px-4 pt-2 pb-3 sm:py-3 focus-visible:outline-brand-lime"
           >
             <Image
               src="/images/birmal-logo-cutout.webp"
@@ -73,7 +67,7 @@ export function Header() {
               width={116}
               height={77}
               priority
-              className="h-10 sm:h-11 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
+              className="h-12 sm:h-16 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.03]"
             />
           </Link>
 
@@ -81,15 +75,14 @@ export function Header() {
           <div className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => {
               const isActive =
-                link.match !== "/#why-birmal" &&
-                link.match !== "/#how-to-use" &&
+                !link.href.includes("#") &&
                 (currentPath === link.match || currentPath.startsWith(`${link.match}/`));
               return (
                 <Link
                   key={link.href}
                   href={link.href}
                   className={`text-sm font-semibold tracking-[-0.01em] transition-colors py-2 ${
-                    isActive ? "text-brand-emerald" : "text-brand-pine hover:text-brand-emerald"
+                    isActive ? "text-brand-lime" : "text-white hover:text-brand-lime"
                   }`}
                 >
                   {link.label}
@@ -102,14 +95,14 @@ export function Header() {
           <div className="flex items-center gap-2 shrink-0">
             <Link
               href="/contact/"
-              className="hidden sm:inline-flex items-center justify-center px-4 min-h-[44px] text-xs font-bold uppercase tracking-wider text-brand-pine hover:text-brand-emerald transition-colors"
+              className="hidden sm:inline-flex items-center justify-center px-4 min-h-[44px] text-xs font-bold uppercase tracking-wider text-white hover:text-brand-lime transition-colors"
             >
               Contact
             </Link>
 
             <Link
               href="/where-to-buy/"
-              className="btn-interactive inline-flex items-center justify-center gap-1.5 px-5 sm:px-6 min-h-[44px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill hover:shadow-pill-hover"
+              className="btn-interactive inline-flex items-center justify-center gap-1.5 px-5 sm:px-6 min-h-[44px] rounded-full bg-brand-lime hover:bg-white text-brand-pine-deep text-xs font-extrabold uppercase tracking-wider"
             >
               <span>Buy Birmal</span>
             </Link>
@@ -120,7 +113,7 @@ export function Header() {
                 <button
                   type="button"
                   aria-label="Open menu"
-                  className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-brand-sand/80 hover:bg-brand-sage text-brand-pine border border-brand-border transition-colors"
+                  className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors"
                 >
                   <Menu className="w-5 h-5" strokeWidth={2} />
                 </button>
@@ -130,14 +123,9 @@ export function Header() {
                 <Dialog.Overlay className="fixed inset-0 z-50 bg-brand-pine/30 backdrop-blur-sm" />
                 <Dialog.Content
                   aria-describedby={undefined}
-                  className="fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-brand-canvas border-l border-brand-border shadow-2xl flex flex-col focus:outline-none"
+                  className="menu-drawer fixed inset-y-0 right-0 z-50 w-full max-w-sm bg-brand-canvas border-l border-brand-border shadow-2xl flex flex-col focus:outline-none"
                 >
-                  <motion.div
-                    initial={{ x: "100%" }}
-                    animate={{ x: 0 }}
-                    transition={{ type: "spring", stiffness: 320, damping: 32 }}
-                    className="flex flex-col h-full"
-                  >
+                  <div className="flex flex-col h-full">
                     <div className="flex items-center justify-between px-5 py-4 border-b border-brand-border bg-white">
                       <Dialog.Title className="sr-only">Navigation Menu</Dialog.Title>
                       <Image
@@ -202,7 +190,7 @@ export function Header() {
                         Customer Care: {BRAND_CONFIG.contacts.primaryPhone}
                       </p>
                     </div>
-                  </motion.div>
+                  </div>
                 </Dialog.Content>
               </Dialog.Portal>
             </Dialog.Root>

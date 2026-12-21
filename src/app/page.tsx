@@ -1,3 +1,4 @@
+import { BrandFilms } from "@/components/BrandFilms";
 import { SearchData } from "@/components/SearchData";
 import { pageMetadata } from "@/lib/seo";
 import { HomeHero } from "@/components/HomeHero";
@@ -15,6 +16,7 @@ export default function HomePage() {
     <div className="w-full flex flex-col">
       <SearchData path="/" />
       <HomeHero />
+      <BrandFilms />
       <WhyBirmalSection />
       <PackSelectorShowcase />
       <HowToUseAndCalculator />

@@ -7,7 +7,7 @@ export function Footer() {
   return (
     <footer
       data-nosnippet=""
-      className="w-full bg-brand-pine text-white border-t border-brand-pine-deep"
+      className="w-full bg-brand-pine-deep text-white border-t border-brand-pine-deep"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
@@ -27,7 +27,7 @@ export function Footer() {
             </Link>
 
             <div className="space-y-1.5">
-              <p className="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+              <p className="text-xs font-extrabold uppercase tracking-wider text-brand-lime">
                 {BRAND_CONFIG.companyLegalName}
               </p>
               <p className="text-sm text-emerald-50/80 leading-relaxed max-w-sm">
@@ -38,32 +38,32 @@ export function Footer() {
 
             <div className="space-y-2.5 text-sm text-emerald-50/90 pt-1">
               <div className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-emerald-300 shrink-0 mt-1" strokeWidth={1.75} />
+                <MapPin className="w-4 h-4 text-brand-lime shrink-0 mt-1" strokeWidth={1.75} />
                 <span className="leading-relaxed text-xs sm:text-sm text-emerald-50/85">
                   {BRAND_CONFIG.contacts.address.full}
                 </span>
               </div>
               <div className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-emerald-300 shrink-0" strokeWidth={1.75} />
+                <Phone className="w-4 h-4 text-brand-lime shrink-0" strokeWidth={1.75} />
                 <a
                   href={`tel:${BRAND_CONFIG.contacts.primaryPhone.replaceAll(" ", "")}`}
-                  className="font-semibold hover:text-emerald-300 transition-colors"
+                  className="font-semibold hover:text-brand-lime transition-colors"
                 >
                   {BRAND_CONFIG.contacts.primaryPhone}
                 </a>
               </div>
               <div className="flex items-center gap-2.5 flex-wrap">
-                <Mail className="w-4 h-4 text-emerald-300 shrink-0" strokeWidth={1.75} />
+                <Mail className="w-4 h-4 text-brand-lime shrink-0" strokeWidth={1.75} />
                 <a
                   href={`mailto:${BRAND_CONFIG.contacts.email}`}
-                  className="hover:text-emerald-300 transition-colors underline underline-offset-4"
+                  className="hover:text-brand-lime transition-colors underline underline-offset-4"
                 >
                   {BRAND_CONFIG.contacts.email}
                 </a>
                 <span className="text-emerald-400/50">•</span>
                 <a
                   href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}`}
-                  className="text-xs text-emerald-100/75 hover:text-emerald-300 transition-colors"
+                  className="text-xs text-emerald-100/75 hover:text-brand-lime transition-colors"
                 >
                   {BRAND_CONFIG.contacts.corporateEmail}
                 </a>
@@ -73,7 +73,7 @@ export function Footer() {
 
           {/* Column 2: Explore */}
           <div className="md:col-span-3 space-y-4">
-            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-300">
+            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-lime">
               Explore
             </h3>
             <ul className="space-y-2.5 text-sm text-emerald-50/85">
@@ -82,13 +82,13 @@ export function Footer() {
                 { href: "/products/", label: "Pack Sizes & MRPs" },
                 { href: "/catalogue/", label: "2026 Price Catalogue" },
                 { href: "/about/", label: "About Us" },
-                { href: "/gallery/", label: "Product Gallery" },
+                { href: "/gallery/", label: "Ads & Product Gallery" },
                 { href: "/faq/", label: "FAQs" },
               ].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="hover:text-emerald-300 transition-colors inline-block py-0.5"
+                    className="hover:text-brand-lime transition-colors inline-block py-0.5"
                   >
                     {item.label}
                   </Link>
@@ -99,14 +99,14 @@ export function Footer() {
 
           {/* Column 3: Buy, Trade & Statutory */}
           <div className="md:col-span-4 space-y-4">
-            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-emerald-300">
+            <h3 className="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-lime">
               Orders &amp; Trade
             </h3>
             <ul className="space-y-2.5 text-sm text-emerald-50/85">
               <li>
                 <Link
                   href="/where-to-buy/"
-                  className="hover:text-emerald-300 transition-colors inline-block py-0.5"
+                  className="hover:text-brand-lime transition-colors inline-block py-0.5"
                 >
                   Where to Buy (Online &amp; Retail)
                 </Link>
@@ -114,7 +114,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/bulk-floor-cleaner/"
-                  className="hover:text-emerald-300 transition-colors inline-block py-0.5"
+                  className="hover:text-brand-lime transition-colors inline-block py-0.5"
                 >
                   Bulk Floor Cleaner in Hyderabad
                 </Link>
@@ -122,7 +122,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact/#dealership"
-                  className="hover:text-emerald-300 transition-colors inline-block py-0.5"
+                  className="hover:text-brand-lime transition-colors inline-block py-0.5"
                 >
                   Distributor &amp; Retail Inquiry
                 </Link>
@@ -130,7 +130,7 @@ export function Footer() {
               <li>
                 <Link
                   href="/contact/"
-                  className="hover:text-emerald-300 transition-colors inline-block py-0.5"
+                  className="hover:text-brand-lime transition-colors inline-block py-0.5"
                 >
                   Contact Customer Care
                 </Link>

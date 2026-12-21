@@ -40,9 +40,9 @@ export const pages = {
   },
   "/gallery/": {
     label: "Gallery",
-    title: "BIRMAL Floor Cleaner Photos | Bottles, Labels & 5 L Can",
+    title: "BIRMAL Floor Cleaner Gallery | Telugu Ads & Product Photos",
     description:
-      "Identify BIRMAL floor cleaner by its bottle, label and green cap. See photos of the 200 ml, 500 ml and 1 L bottles alongside the 5 L can.",
+      "Watch four BIRMAL floor cleaner ads in Telugu and see photos of the 200 ml, 500 ml and 1 L bottles and the 5 L can.",
   },
   "/faq/": {
     label: "Frequently asked questions",
