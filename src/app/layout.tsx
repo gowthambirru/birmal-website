@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
@@ -12,6 +13,10 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   display: "swap",
 });
+
+// Inline this local script at export time. Motion must work before React hydrates,
+// even if a device cannot download the application chunks.
+const motion = readFileSync("src/lib/site-motion.js", "utf8");
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -34,7 +39,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" className={jakarta.variable}>
+    <html lang="en-IN" className={jakarta.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motion }} />
+      </head>
       <body className="font-sans antialiased bg-brand-canvas text-brand-pine min-h-screen flex flex-col selection:bg-brand-emerald selection:text-white">
         <Header />
         <main className="flex-1 w-full">{children}</main>

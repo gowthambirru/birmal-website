@@ -249,7 +249,7 @@ main section[id] { scroll-margin-top: 5rem; }
   .nav-item:is(:hover,:focus-visible)::after { transform: scaleX(1); transform-origin: left; }
 }
 
-/* PointerStage activates these effects on mouse/pen input, including hybrid PCs. */
+/* The inline pointer script activates these effects on mouse/pen input, including hybrid PCs. */
 @media screen {
   .bottle-tilt, .pine-studio > picture > img, .pack-art, .pack-shadow, .hero-pack::before {
     transition: transform 480ms cubic-bezier(.2,.8,.22,1), opacity 350ms;
@@ -444,30 +444,54 @@ main section[id] { scroll-margin-top: 5rem; }
   }
 }
 
-/* Give mouse users immediate feedback even before the application scripts start. */
+/* Standard mouse hover also works when scripts are unavailable. */
 @media (hover: hover) {
   .pine-hero:hover .bottle-float { animation: float-pack 3.2s ease-in-out infinite; }
   .pine-hero:hover .pine-halo { opacity: 1; }
-  .pack-stage:hover:not([data-tracking]) .pack-art { transform: translateY(-8px); }
+  .pine-hero:hover:not([data-tracking]) .bottle-tilt {
+    transform: perspective(1050px) translate(4%, -2%) rotateY(8deg) rotateZ(3deg);
+  }
+  .pine-hero:hover:not([data-tracking]) .pine-studio > picture > img {
+    transform: scale(1.045);
+  }
+  .pine-hero:hover .floor-ripple::before,
+  .pine-hero:hover .floor-ripple::after { animation: ripple 3.2s ease-out infinite; }
+  .pine-hero:hover .floor-ripple::after { animation-delay: .6s; }
+  .pack-cycle:hover .bottle-glint { animation: glint 2.8s ease-in-out infinite; }
+  .pack-stage:hover:not([data-tracking]) .pack-art {
+    transform: perspective(800px) translateY(-8px) rotateY(14deg) rotateZ(3deg);
+  }
+  .surface-photo:hover:not([data-tracking]) img { transform: scale(1.06); }
   .studio-bottle[aria-hidden="false"] {
     animation: change-pack 640ms cubic-bezier(.2,.75,.28,1);
     transform-origin: center 80%;
   }
   .fresh-burst { display: block; }
+
+  @keyframes preview-scenes {
+    from { background-position: 0 0; }
+    to { background-position: 100% 0; }
+  }
+  html:not([data-motion]) .film-still:hover .film-scenes {
+    background-image: var(--scenes);
+    background-size: 500% 100%;
+    animation: preview-scenes 3s steps(4, end) forwards;
+  }
 }
 
-/* Respect the OS setting until the visitor explicitly opts in on this site. */
-@media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="full"]) { scroll-behavior: auto; }
-  html:not([data-motion="full"]) *,
-  html:not([data-motion="full"]) *::before,
-  html:not([data-motion="full"]) *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-  html:not([data-motion="full"]) .fresh-burst { display: none; }
-  html:not([data-motion="full"]) .pine-halo { opacity: 0; }
-  html:not([data-motion="full"]) :is(.btn-interactive, .pack-art, .watch-link span, .bottle-tilt, .film-cover, .surface-photo img) {
-    transform: none;
-  }
+html:not([data-motion]) [data-motion-toggle],
+html[data-motion="full"] .motion-on,
+html[data-motion="off"] .motion-off { display: none; }
+
+html[data-motion="off"] { scroll-behavior: auto; }
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+html[data-motion="off"] .fresh-burst { display: none; }
+html[data-motion="off"] .pine-hero .pine-halo { opacity: 0; }
+html[data-motion="off"] .pointer-stage :is(.btn-interactive, .pack-art, .watch-link span, .bottle-tilt, .film-cover, .surface-photo img, .pine-studio > picture > img) {
+  transform: none !important;
 }
