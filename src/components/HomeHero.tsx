@@ -31,8 +31,8 @@ export function HomeHero() {
             <span className="w-8 h-0.5 bg-current" /> Birmal floor cleaner
           </p>
           <h1 className="intro mt-5 font-extrabold tracking-[-0.058em] leading-[1.08]">
-            Pine floor care<br />
-            <span className="text-brand-lime">from Hyderabad.</span>
+            Just two caps.<br />
+            <span className="text-brand-lime">That&apos;s Birmal power.</span>
           </h1>
           <p className="intro mt-5 text-pretty max-w-md text-white/90 text-base sm:text-lg leading-relaxed">
             Mix two caps of Birmal concentrate with five litres of water to mop marble, granite and tiles.
