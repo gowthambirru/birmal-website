@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { CardPhoto } from "./CardPhoto";
 import Link from "next/link";
 import * as Accordion from "@radix-ui/react-accordion";
 import { BRAND_CONFIG } from "@/config/brand";
@@ -16,12 +16,12 @@ export function SplitFAQSection() {
           {/* Left Side: Clean Visual Feature Card */}
           <div className="lg:col-span-5 space-y-5">
             <div className="relative rounded-[28px] overflow-hidden border border-brand-border shadow-soft aspect-[4/3]">
-              <Image
-                src="/images/lifestyle/birmal-pine-splash.webp"
+              <CardPhoto
+                src="/images/lifestyle/birmal/pine.webp"
                 alt="BIRMAL Concentrated Pine Floor Cleaner splash"
-                width={1200}
-                height={896}
-                sizes="(max-width: 1024px) 100vw, 40vw"
+                width={1448}
+                height={1086}
+                sizes="(min-width: 1280px) 477px, (min-width: 1024px) calc(41.67vw - 56px), (min-width: 640px) calc(100vw - 50px), calc(100vw - 34px)"
                 className="w-full h-full object-cover"
               />
             </div>
