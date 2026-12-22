@@ -302,7 +302,7 @@ export const BRAND_CONFIG = {
       shortTitle: "Mix two caps",
       description:
         "Stir two caps (15 ml) of Birmal into 5 litres of clean water.",
-      image: "/images/lifestyle/how-to-use-step1.webp",
+      image: "/images/lifestyle/birmal-mix-two-caps.webp",
       note: "Use 3 caps for greasy kitchens or muddy balconies.",
     },
     {

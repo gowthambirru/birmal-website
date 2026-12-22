@@ -17,7 +17,7 @@ export function SplitFAQSection() {
           <div className="lg:col-span-5 space-y-5">
             <div className="relative rounded-[28px] overflow-hidden border border-brand-border shadow-soft aspect-[4/3]">
               <Image
-                src="/images/lifestyle/faq-splash.webp"
+                src="/images/lifestyle/birmal-pine-splash.webp"
                 alt="BIRMAL Concentrated Pine Floor Cleaner splash"
                 width={1200}
                 height={896}
