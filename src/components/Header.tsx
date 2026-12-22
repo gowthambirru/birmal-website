@@ -79,7 +79,7 @@ export function Header() {
         >
           <Link
             href="/"
-            className="group self-start flex justify-center bg-white border-b-[3px] border-brand-lime rounded-b-[35%] px-2 min-[360px]:px-3 sm:px-4 pt-2 pb-3 sm:py-3 focus-visible:outline-brand-lime"
+            className="group relative z-10 self-start flex justify-center bg-white border-b-[3px] border-brand-lime rounded-b-[35%] px-2 min-[360px]:px-3 sm:px-4 pt-2 pb-3 sm:py-3 focus-visible:outline-brand-lime"
           >
             <Image
               src="/images/birmal-logo-cutout.webp"
