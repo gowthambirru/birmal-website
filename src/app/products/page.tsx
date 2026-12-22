@@ -7,7 +7,7 @@ import * as Tabs from "@radix-ui/react-tabs";
 import { BRAND_CONFIG } from "@/config/brand";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { PackSelectorShowcase } from "@/components/PackSelectorShowcase";
-import { HowToUseAndCalculator } from "@/components/HowToUseAndCalculator";
+import { HowToUse } from "@/components/HowToUse";
 import { Coins, Layers, ShieldCheck, Sparkles, Check, ArrowRight, FileText } from "lucide-react";
 
 const TAB_ICONS = {
@@ -25,11 +25,11 @@ export default function ProductsPage() {
   const pdfUrl = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/catalogue/birmal-product-catalogue-2026.pdf`;
 
   return (
-    <div className="w-full bg-brand-canvas pb-12">
+    <div className="w-full bg-brand-canvas">
       <PageHeroBanner
         eyebrow="PACK SIZES & PRICING"
         title="BIRMAL Pine Floor Cleaner"
-        description="Concentrated neutral-pH cleaner available in 200 ml, 500 ml, 1 Litre, and 5 Litre packs for Indian homes and institutions."
+        description="From a 200 ml trial bottle to a 5 litre can."
       >
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a
@@ -56,10 +56,7 @@ export default function ProductsPage() {
       {/* Formulation Deep-Dive Tabs */}
       <section className="bg-brand-sand border-y border-brand-border py-16 sm:py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto space-y-2.5 mb-10">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-white border border-brand-border text-brand-emerald text-[11px] font-extrabold uppercase tracking-[0.14em]">
-              Formulation Highlights
-            </span>
+          <div data-reveal className="text-center max-w-2xl mx-auto space-y-2.5 mb-10">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-brand-pine tracking-[-0.02em]">
               Inside Every Bottle
             </h2>
@@ -92,7 +89,7 @@ export default function ProductsPage() {
               })}
             </Tabs.List>
 
-            <div className="bg-white rounded-[28px] border border-brand-border shadow-soft p-6 sm:p-10">
+            <div data-reveal className="bg-white rounded-[28px] border border-brand-border shadow-soft p-6 sm:p-10">
               <div
                 key={currentTab.id}
                 className="switch-in grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
@@ -139,7 +136,7 @@ export default function ProductsPage() {
 
       {/* Consumer Pack Comparison & MRPs */}
       <section id="pack-comparison" className="bg-brand-canvas py-16 sm:py-20">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div data-reveal className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div className="space-y-2">
               <span className="inline-flex items-center px-3 py-1 rounded-full bg-brand-sage border border-brand-emerald/20 text-brand-emerald text-[11px] font-extrabold uppercase tracking-[0.14em]">
@@ -216,8 +213,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* How to Use + Calculator */}
-      <HowToUseAndCalculator />
+      <HowToUse />
     </div>
   );
 }

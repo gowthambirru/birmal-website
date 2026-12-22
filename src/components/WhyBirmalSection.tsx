@@ -31,27 +31,21 @@ export function WhyBirmalSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left Column: Section Heading + Clean 2x2 Benefit Grid */}
           <div className="lg:col-span-6 space-y-6">
-            <div className="space-y-2.5 text-center lg:text-left">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-brand-border text-brand-emerald text-[11px] font-extrabold uppercase tracking-[0.14em]">
-                Why Birmal
-              </span>
+            <div data-reveal className="space-y-2.5 text-center lg:text-left">
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-brand-pine tracking-[-0.02em] leading-[1.15]">
-                Built for Real Indian Floors
+                Made for Indian floors
               </h2>
-              <p className="text-sm sm:text-base text-brand-pine-muted max-w-lg mx-auto lg:mx-0">
-                High-density pine oil concentrate engineered by Birrumalae Pharma in Hyderabad—less waste, clean shine, lasting freshness.
-              </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div data-stagger className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {BRAND_CONFIG.benefitHighlights.map((item) => {
                 const Icon = ICON_MAP[item.icon as keyof typeof ICON_MAP] || Sparkles;
                 return (
                   <div
                     key={item.id}
-                    className="group bg-white rounded-2xl p-6 border border-brand-border hover:border-brand-emerald/45 shadow-soft transition-all duration-200 hover:-translate-y-1"
+                    className="benefit group rounded-2xl p-6 border border-brand-border hover:border-brand-emerald/45 shadow-soft transition-all duration-200 hover:-translate-y-1"
                   >
-                    <div className="w-10 h-10 rounded-full bg-brand-sage text-brand-emerald flex items-center justify-center mb-4 transition-colors group-hover:bg-brand-emerald group-hover:text-white">
+                    <div className="w-10 h-10 rounded-full bg-white/70 text-brand-pine flex items-center justify-center mb-4 transition-colors group-hover:bg-brand-emerald group-hover:text-white">
                       <Icon className="w-5 h-5" strokeWidth={1.75} />
                     </div>
                     <h3 className="text-base font-extrabold text-brand-pine tracking-tight mb-1.5">
@@ -67,7 +61,7 @@ export function WhyBirmalSection() {
           </div>
 
           {/* Right Column: Interactive Radix Tabs Surface Switcher */}
-          <div className="lg:col-span-6">
+          <div data-reveal className="lg:col-span-6">
             <Tabs.Root
               value={activeSurfaceId}
               onValueChange={setActiveSurfaceId}
@@ -76,7 +70,7 @@ export function WhyBirmalSection() {
               {/* Clickable Surface Pills */}
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <span className="text-xs font-extrabold uppercase tracking-[0.12em] text-brand-pine-muted px-1">
-                  Tap a Surface
+                  Floor care
                 </span>
                 <Tabs.List
                   aria-label="Floor Surfaces"
@@ -122,9 +116,6 @@ export function WhyBirmalSection() {
                   <div className="absolute bottom-4 left-4 right-4 text-white">
                     <p className="text-lg sm:text-xl font-bold font-display leading-tight">
                       {activeSurface.sceneTitle}
-                    </p>
-                    <p className="text-xs text-emerald-100/90 font-medium mt-0.5">
-                      {activeSurface.sceneSubtitle}
                     </p>
                   </div>
                 </div>

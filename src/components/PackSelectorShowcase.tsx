@@ -41,25 +41,17 @@ export function PackSelectorShowcase({
   const current = products.find((p) => p.id === selectedId) || products[2];
 
   return (
-    <section id="packs" className="bg-brand-canvas py-16 sm:py-22 lg:py-24">
+    <section id="packs" className="py-14 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading */}
-        <div className="text-center max-w-2xl mx-auto space-y-3 mb-12">
-          <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-brand-sage border border-brand-emerald/20 text-brand-emerald text-[11px] font-extrabold uppercase tracking-[0.14em]">
-            Choose Your Pack
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-bold text-brand-pine tracking-[-0.02em]">
-            Four Sizes for Homes &amp; Businesses
-          </h2>
-          <p className="text-sm sm:text-base text-brand-pine-muted">
-            Select a bottle size below to compare finished solution yields and GST-inclusive MRPs.
-          </p>
-        </div>
+        <h2 data-reveal className="text-center text-3xl sm:text-4xl font-extrabold tracking-tight text-white mb-8">
+          Choose your <span className="text-brand-lime">pack</span>
+        </h2>
 
         {/* Interactive Radix Pack Switcher */}
         <Tabs.Root value={selectedId} onValueChange={selectSize} className="space-y-8">
           <Tabs.List
-            aria-label="BIRMAL Bottle Sizes"
+            data-reveal aria-label="BIRMAL Bottle Sizes"
             className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
           >
             {products.map((pack) => {
@@ -70,14 +62,14 @@ export function PackSelectorShowcase({
                   value={pack.id}
                   className={`relative px-5 sm:px-6 min-h-[46px] rounded-full text-xs sm:text-sm font-extrabold transition-all duration-200 border inline-flex items-center gap-2 ${
                     isSelected
-                      ? "bg-brand-pine text-white border-brand-pine shadow-soft"
-                      : "bg-white text-brand-pine border-brand-border hover:border-brand-emerald/40 hover:bg-brand-sage/40"
+                      ? "bg-brand-lime text-brand-pine border-brand-lime shadow-soft"
+                      : "bg-white text-brand-pine border-brand-border hover:border-brand-emerald/40 hover:bg-brand-sage"
                   }`}
                 >
                   <span>{pack.volume}</span>
                   <span
                     className={`text-xs font-bold ${
-                      isSelected ? "text-emerald-300" : "text-brand-emerald"
+                      isSelected ? "text-brand-pine" : "text-brand-emerald"
                     }`}
                   >
                     ₹{pack.mrp}
@@ -93,10 +85,10 @@ export function PackSelectorShowcase({
           </Tabs.List>
 
           {/* Animated Product Stage */}
-          <div className="bg-white rounded-[32px] border border-brand-border shadow-soft-lg p-6 sm:p-10 lg:p-12">
+          <div data-reveal className="bg-white rounded-[32px] border border-brand-border shadow-soft-lg p-4 sm:p-10 lg:p-12">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
               {/* Left Bottle Stage */}
-              <PointerStage className="pack-stage lg:col-span-5 relative flex items-center justify-center min-h-[290px] sm:min-h-[360px] rounded-3xl bg-gradient-to-b from-brand-sage/45 to-brand-sand/55 border border-brand-border/80 p-6 overflow-hidden">
+              <PointerStage className="pack-stage lg:col-span-5 relative flex items-center justify-center min-h-[290px] sm:min-h-[360px] rounded-3xl border border-brand-border/80 p-6 overflow-hidden">
                 {/* Soft Pedestal Shadow */}
                 <div
                   aria-hidden="true"
@@ -143,13 +135,10 @@ export function PackSelectorShowcase({
                     <h3 className="font-display text-2xl sm:text-4xl font-bold text-brand-pine tracking-[-0.02em]">
                       {current.name}
                     </h3>
-                    <p className="text-sm sm:text-base text-brand-pine-muted leading-relaxed">
-                      {current.description}
-                    </p>
                   </div>
 
                   {/* Key Metrics Row */}
-                  <div className="grid grid-cols-3 gap-3 sm:gap-4">
+                  <div className="pack-metrics grid grid-cols-3 gap-2 sm:gap-4">
                     <div className="rounded-2xl bg-brand-canvas border border-brand-border p-3.5 sm:p-4">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-brand-pine-muted block">
                         MRP (GST Incl.)
@@ -199,7 +188,7 @@ export function PackSelectorShowcase({
                       href={tradeHref}
                       className="btn-interactive inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-full bg-brand-sand hover:bg-brand-sage text-brand-pine border border-brand-border text-xs font-bold uppercase tracking-wider"
                     >
-                      <span>Compare All Pack Sizes</span>
+                      <span>Compare packs</span>
                       <ArrowRight className="w-4 h-4" />
                     </Link>
                   </div>

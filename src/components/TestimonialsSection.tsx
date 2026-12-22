@@ -19,15 +19,12 @@ export function TestimonialsSection() {
   ];
 
   return (
-    <section className="bg-brand-canvas py-16 sm:py-22 lg:py-24">
+    <section className="review-band py-14 lg:py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div data-reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
           <div className="space-y-2">
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-brand-sage border border-brand-emerald/20 text-brand-emerald text-[11px] font-extrabold uppercase tracking-[0.14em]">
-              Trusted at Home &amp; Work
-            </span>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-brand-pine tracking-[-0.02em]">
-              What Buyers Notice First
+              What customers say
             </h2>
           </div>
 
@@ -51,14 +48,14 @@ export function TestimonialsSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div data-stagger className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {visible.map((item) => (
             <article
               key={item.id}
               className="bg-white rounded-3xl p-6 sm:p-7 border border-brand-border shadow-soft flex flex-col justify-between gap-6"
             >
               <div className="space-y-4">
-                <div className="flex items-center gap-1 text-amber-500">
+                <div className="flex items-center gap-1 text-amber-600">
                   {Array.from({ length: item.rating }).map((_, idx) => (
                     <Star key={idx} className="w-4 h-4 fill-current" />
                   ))}

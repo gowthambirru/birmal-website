@@ -291,26 +291,26 @@ export const BRAND_CONFIG = {
     {
       step: 1,
       title: "Sweep Loose Dust",
-      shortTitle: "Sweep & Clear Dust",
-      description: "Broom or vacuum loose dust first so mopping lifts grease and stains directly.",
+      shortTitle: "Sweep the floor",
+      description: "Sweep or vacuum to pick up loose dirt.",
       image: "/images/lifestyle/how-to-use-step2.webp",
       note: "Clear floors stay streak-free with less water.",
     },
     {
       step: 2,
       title: "Mix 2 Caps in 5L Water",
-      shortTitle: "2 Caps (15 ml) in 5L Water",
+      shortTitle: "Mix two caps",
       description:
-        "Pour 2 caps (15 ml) of BIRMAL into a 5-litre bucket of clean water and stir lightly.",
+        "Stir two caps (15 ml) of Birmal into 5 litres of clean water.",
       image: "/images/lifestyle/how-to-use-step1.webp",
       note: "Use 3 caps for greasy kitchens or muddy balconies.",
     },
     {
       step: 3,
       title: "Mop & Let Air-Dry",
-      shortTitle: "Mop & Leave to Dry",
+      shortTitle: "Mop and let dry",
       description:
-        "Wipe evenly across marble, granite, or tiles and let air-dry—no second rinse needed.",
+        "Mop evenly and let the floor air-dry. No second rinse needed.",
       image: "/images/lifestyle/how-to-use-step3.webp",
       note: "For drains or stubborn tiles, apply undiluted for 10 min then rinse.",
     },

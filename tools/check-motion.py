@@ -80,6 +80,40 @@ def check(browser, name, *, width=1366, touch=False, reduced=False, scripts=True
     print(name, "passed")
 
 
+def check_promotion(browser):
+    page = browser.new_page(viewport={"width": 320, "height": 568}, has_touch=True)
+    page.route("**/*", serve_export)
+    page.goto("https://site.test/")
+    dialog = page.get_by_role("dialog")
+    expect(dialog).to_be_visible(timeout=8000)
+    assert dialog.evaluate("d => d.scrollWidth <= d.clientWidth && d.scrollHeight <= d.clientHeight")
+    dialog.get_by_role("button", name="5 Litres").tap()
+    expect(dialog).to_contain_text("1,450")
+    expect(dialog.get_by_role("link", name="Buy now")).to_have_attribute(
+        "href", "/contact/?type=purchase&size=5l#enquiry"
+    )
+    page.keyboard.press("Escape")
+    expect(dialog).to_have_count(0)
+    expect(page.locator(".pack-controls span")).to_have_text("5 Litres")
+    page.reload()
+    page.wait_for_timeout(3200)
+    expect(dialog).to_have_count(0)
+    page.evaluate("""() => {
+        window.reveals = 0;
+        document.addEventListener("animationstart", e => {
+            if (e.animationName === "scroll-in") window.reveals++;
+        });
+        document.querySelector("#how-to-use").scrollIntoView({behavior: "instant"});
+    }""")
+    page.wait_for_function("window.reveals > 0", timeout=3000)
+    page.get_by_role("button", name="Reduce animations").tap()
+    page.evaluate("window.reveals = 0; document.querySelector('#packs').scrollIntoView()")
+    page.wait_for_timeout(400)
+    assert not page.evaluate("window.reveals")
+    page.close()
+    print("mobile promotion and scroll effects passed")
+
+
 if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
@@ -91,4 +125,5 @@ if __name__ == "__main__":
         check(browser, "motion preference", reduced=True)
         check(browser, "missing application scripts", block_chunks=True)
         check(browser, "CSS fallback", scripts=False)
+        check_promotion(browser)
         browser.close()

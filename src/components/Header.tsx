@@ -6,17 +6,19 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import * as Dialog from "@radix-ui/react-dialog";
 import { BRAND_CONFIG } from "@/config/brand";
-import { Phone, Mail, Menu, X, ArrowRight } from "lucide-react";
+import { Phone, Mail, Menu, X, ArrowRight, Pause, Play } from "lucide-react";
 
 function MotionChoice() {
   return (
-    <button
-      type="button"
-      data-motion-toggle=""
-      className="min-h-11 whitespace-nowrap text-xs font-bold underline underline-offset-4"
-    >
-      <span className="motion-on">Enable animations</span>
-      <span className="motion-off">Reduce animations</span>
+    <button type="button" data-motion-toggle="" className="motion-button">
+      <span className="motion-on" title="Play animations">
+        <Play size={14} aria-hidden />
+        <span className="sr-only">Enable animations</span>
+      </span>
+      <span className="motion-off" title="Pause animations">
+        <Pause size={14} aria-hidden />
+        <span className="sr-only">Reduce animations</span>
+      </span>
     </button>
   );
 }
@@ -67,12 +69,17 @@ export function Header() {
   ];
 
   return (
-    <header className={`sticky top-0 z-40 bg-brand-pine-deep transition-shadow ${isScrolled ? "shadow-lg" : ""}`}>
+    <header
+      className={`sticky top-0 z-40 bg-brand-pine-deep transition-shadow ${isScrolled ? "shadow-lg" : ""}`}
+    >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <nav aria-label="Primary Navigation" className="flex h-16 sm:h-20 items-center justify-between gap-3">
+        <nav
+          aria-label="Primary Navigation"
+          className="flex h-16 sm:h-20 items-center justify-between gap-1 sm:gap-3"
+        >
           <Link
             href="/"
-            className="group self-start flex justify-center bg-white border-b-[3px] border-brand-lime rounded-b-[35%] px-3 sm:px-4 pt-2 pb-3 sm:py-3 focus-visible:outline-brand-lime"
+            className="group self-start flex justify-center bg-white border-b-[3px] border-brand-lime rounded-b-[35%] px-2 min-[360px]:px-3 sm:px-4 pt-2 pb-3 sm:py-3 focus-visible:outline-brand-lime"
           >
             <Image
               src="/images/birmal-logo-cutout.webp"
@@ -105,8 +112,8 @@ export function Header() {
           </div>
 
           {/* Right CTA + Mobile Trigger */}
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="hidden sm:block text-brand-lime"><MotionChoice /></div>
+          <div className="flex items-center gap-0.5 min-[360px]:gap-2 shrink-0">
+            <MotionChoice />
             <Link
               href="/contact/"
               className="hidden sm:inline-flex items-center justify-center px-4 min-h-[44px] text-xs font-bold uppercase tracking-wider text-white hover:text-brand-lime transition-colors"
@@ -116,7 +123,7 @@ export function Header() {
 
             <Link
               href="/where-to-buy/"
-              className="btn-interactive inline-flex items-center justify-center gap-1.5 px-5 sm:px-6 min-h-[44px] rounded-full bg-brand-lime hover:bg-white text-brand-pine-deep text-xs font-extrabold uppercase tracking-wider"
+              className="btn-interactive inline-flex items-center justify-center gap-1.5 px-2 min-[360px]:px-4 sm:px-6 min-h-[44px] rounded-full bg-brand-lime hover:bg-white text-brand-pine-deep text-xs font-extrabold uppercase tracking-wider"
             >
               <span>Buy Birmal</span>
             </Link>
@@ -161,7 +168,6 @@ export function Header() {
                     </div>
 
                     <div className="flex-1 overflow-y-auto px-5 py-5 space-y-1.5">
-                      <div className="sm:hidden px-4 text-brand-pine"><MotionChoice /></div>
                       {drawerLinks.map((item) => {
                         const target = normalizePath(item.href);
                         const isActive = currentPath === target;

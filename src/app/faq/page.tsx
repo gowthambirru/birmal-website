@@ -84,7 +84,7 @@ export default function FAQPage() {
             </button>
           </div>
         ) : (
-          <Accordion.Root type="multiple" defaultValue={["safe-kids-pets"]} className="space-y-3">
+          <Accordion.Root data-stagger type="multiple" defaultValue={["safe-kids-pets"]} className="space-y-3">
             {filteredFaqs.map((faq) => (
               <Accordion.Item
                 key={faq.id}

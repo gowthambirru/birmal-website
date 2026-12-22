@@ -10,9 +10,9 @@ export function SplitFAQSection() {
   const faqs = BRAND_CONFIG.faqs.slice(0, 5);
 
   return (
-    <section className="bg-white border-t border-brand-border py-16 sm:py-22 lg:py-24">
+    <section className="question-band py-16 sm:py-22 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div data-stagger className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           {/* Left Side: Clean Visual Feature Card */}
           <div className="lg:col-span-5 space-y-5">
             <div className="relative rounded-[28px] overflow-hidden border border-brand-border shadow-soft aspect-[4/3]">
@@ -24,26 +24,14 @@ export function SplitFAQSection() {
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-pine/75 via-transparent to-transparent" />
-              <div className="absolute bottom-5 left-5 right-5 text-white">
-                <span className="inline-block px-3 py-1 rounded-full bg-brand-emerald text-white text-[10px] font-extrabold uppercase tracking-wider mb-2">
-                  Pure Pine Concentrate
-                </span>
-                <p className="font-display text-xl font-bold leading-snug">
-                  Clean floors without sharp fumes or chalky stone haze.
-                </p>
-              </div>
             </div>
           </div>
 
           {/* Right Side: Accessible Radix UI Accordion */}
           <div className="lg:col-span-7 space-y-6">
             <div className="space-y-2">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-brand-sage border border-brand-emerald/20 text-brand-emerald text-[11px] font-extrabold uppercase tracking-[0.14em]">
-                Quick Answers
-              </span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-brand-pine tracking-[-0.02em]">
-                Common Buyer Questions
+                Common questions
               </h2>
             </div>
 

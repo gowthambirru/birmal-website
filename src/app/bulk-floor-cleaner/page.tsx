@@ -55,7 +55,7 @@ export default function BulkPage() {
           />
         </div>
       </section>
-      <section className="border-y border-brand-border bg-white">
+      <section className="border-y border-brand-border bg-brand-sand">
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 space-y-5">
           <h2 className="font-display text-3xl font-bold">How many cans do you need each month?</h2>
           <p className="text-brand-pine-muted max-w-3xl leading-relaxed">
@@ -63,7 +63,7 @@ export default function BulkPage() {
             covers {can.bucketsCount} full buckets. These estimates assume 30 cleaning days and
             round up to whole cans.
           </p>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div data-stagger className="grid gap-4 sm:grid-cols-3">
             {[5, 10, 20].map((buckets) => {
               const ml = buckets * 30 * 15;
               const cans = Math.ceil(ml / can.volumeMl);
@@ -85,7 +85,7 @@ export default function BulkPage() {
           </Link>
         </div>
       </section>
-      <section className="mx-auto max-w-6xl px-5 py-12 sm:px-8 space-y-4">
+      <section data-reveal className="mx-auto max-w-6xl px-5 py-12 sm:px-8 space-y-4">
         <h2 className="font-display text-3xl font-bold">Buying for a retail shop?</h2>
         <p className="text-brand-pine-muted max-w-3xl leading-relaxed">
           For resale, tell us your shop name, town and preferred mix of 200 ml, 500 ml, 1 L and 5 L

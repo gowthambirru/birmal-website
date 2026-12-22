@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useRef, useState, type CSSProperties } from "react";
 import { PointerStage } from "./PointerStage";
 import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
@@ -18,24 +18,11 @@ const filmPath = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/films`;
 export function BrandFilms() {
   const [selected, setSelected] = useState<(typeof films)[number] | null>(null);
   const trigger = useRef<HTMLAnchorElement | null>(null);
-  const grid = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const element = grid.current;
-    if (!element || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      element.classList.add("films-visible");
-      observer.disconnect();
-    });
-    observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
 
   return (
-    <section id="films" aria-labelledby="films-title" className="border-b border-brand-border bg-brand-canvas">
+    <section id="films" aria-labelledby="films-title" className="text-brand-pine">
       <div className="max-w-7xl mx-auto px-5 sm:px-8 py-10 sm:py-14">
-        <div className="flex items-center justify-between gap-4 mb-6">
+        <div data-reveal className="flex items-center justify-between gap-4 mb-6">
           <h2 id="films-title" className="text-xl min-[360px]:text-[1.65rem] sm:text-4xl font-extrabold tracking-[-0.05em]">
             Birmal on screen
           </h2>
@@ -43,7 +30,7 @@ export function BrandFilms() {
             Telugu ads
           </span>
         </div>
-        <div ref={grid} className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-6">
+        <div data-stagger className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-6">
           {films.map((film) => (
             <a
               key={film.id}

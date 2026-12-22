@@ -48,7 +48,7 @@ export default function AboutPage() {
 
       {/* Brand Story Section */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-22">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div data-stagger className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* 2 Clean Lifestyle Frames */}
           <div className="lg:col-span-6 relative pb-8 sm:pb-10">
             <div className="rounded-3xl overflow-hidden border border-brand-border shadow-soft aspect-[16/10] bg-brand-sand">
@@ -133,7 +133,7 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div data-stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {pillars.map((p) => {
               const Icon = p.icon;
               return (
