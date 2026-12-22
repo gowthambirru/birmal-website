@@ -60,13 +60,6 @@ export function Footer() {
                 >
                   {BRAND_CONFIG.contacts.email}
                 </a>
-                <span className="text-emerald-400/50">•</span>
-                <a
-                  href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}`}
-                  className="text-xs text-emerald-100/75 hover:text-brand-lime transition-colors"
-                >
-                  {BRAND_CONFIG.contacts.corporateEmail}
-                </a>
               </div>
             </div>
           </div>
@@ -121,10 +114,10 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/contact/#dealership"
+                  href="/contact/?type=dealership#enquiry"
                   className="hover:text-brand-lime transition-colors inline-block py-0.5"
                 >
-                  Distributor &amp; Retail Inquiry
+                  Dealership enquiry
                 </Link>
               </li>
               <li>
@@ -138,13 +131,13 @@ export function Footer() {
             </ul>
 
             <div className="pt-2">
-              <a
-                href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=BIRMAL%20order%20enquiry`}
+              <Link
+                href="/contact/?type=purchase#enquiry"
                 className="btn-interactive inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-brand-emerald hover:bg-brand-emerald-bright text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
               >
                 <Mail className="w-4 h-4" />
-                <span>Email an order enquiry</span>
-              </a>
+                <span>Send Enquiry</span>
+              </Link>
             </div>
 
             <div className="pt-3 text-[11px] text-emerald-100/60 space-y-0.5">

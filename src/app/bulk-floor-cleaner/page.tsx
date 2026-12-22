@@ -10,8 +10,6 @@ export const metadata = pageMetadata("/bulk-floor-cleaner/");
 export default function BulkPage() {
   const can = BRAND_CONFIG.products.find((pack) => pack.id === "5l");
   if (!can) throw new Error("Missing BIRMAL 5 L pack");
-  const request =
-    "Hi, I would like a quote for BIRMAL 5 L floor cleaner. My delivery PIN code is ___ and I need ___ cans per month. Please confirm price, stock and delivery.";
   return (
     <div className="bg-brand-canvas">
       <SearchData path="/bulk-floor-cleaner/" />
@@ -32,17 +30,12 @@ export default function BulkPage() {
             5 L can · MRP ₹{can.mrp.toLocaleString("en-IN")} including taxes
           </p>
           <div className="flex gap-5 flex-wrap items-center">
-            <a
-              href={
-                "mailto:" +
-                BRAND_CONFIG.contacts.corporateEmail +
-                "?subject=BIRMAL%205L%20quote&body=" +
-                encodeURIComponent(request)
-              }
+            <Link
+              href="/contact/?type=wholesale&size=5l#enquiry"
               className="inline-flex items-center gap-2 rounded-full bg-brand-pine text-white font-bold px-6 py-3"
             >
               <Mail size={18} /> Request a 5 L quote
-            </a>
+            </Link>
             <Link
               href="/products/?size=5l#packs"
               className="font-bold underline underline-offset-4"
@@ -99,7 +92,7 @@ export default function BulkPage() {
           packs. Ask our team about carton quantities, minimum orders and distributor terms for your
           area.
         </p>
-        <Link className="inline-flex gap-2 items-center font-bold" href="/contact/#dealership">
+        <Link className="inline-flex gap-2 items-center font-bold" href="/contact/?type=wholesale#enquiry">
           Contact the sales team <ArrowRight size={18} />
         </Link>
       </section>

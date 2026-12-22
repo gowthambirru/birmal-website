@@ -106,13 +106,13 @@ export default function WhereToBuyPage() {
                   {BRAND_CONFIG.contacts.primaryPhone} for home orders or 5L bulk cans.
                 </p>
               </div>
-              <a
-                href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=BIRMAL%20order%20enquiry`}
+              <Link
+                href="/contact/?type=purchase#enquiry"
                 className="btn-interactive inline-flex items-center justify-center gap-2 px-6 min-h-[46px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
               >
                 <Mail className="w-4 h-4" />
-                <span>Email an order enquiry</span>
-              </a>
+                <span>Send Enquiry</span>
+              </Link>
             </div>
           </div>
         </section>

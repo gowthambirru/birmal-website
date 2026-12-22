@@ -69,7 +69,6 @@ export const BRAND_CONFIG = {
   contacts: {
     primaryPhone: "+91 40 4700 0102",
     email: "info@birmal.in",
-    corporateEmail: "birrumalaepharma@gmail.com",
     address: {
       line1: "Plot No: 49, 50 & 51, Shed No. 8",
       line2: "Brahmapuri Colony, Mallapur",
@@ -86,7 +85,7 @@ export const BRAND_CONFIG = {
   marketplace: {
     amazonUrl: "https://www.amazon.in/s?k=Birmal+floor+cleaner",
     flipkartUrl: "https://www.flipkart.com/search?q=Birmal%20floor%20cleaner",
-    dealershipInquiryUrl: "/contact/#dealership",
+    dealershipInquiryUrl: "/contact/?type=dealership#enquiry",
   },
 
   // Key Specifications
@@ -436,7 +435,7 @@ export const BRAND_CONFIG = {
       category: "Orders & Dealership",
       question: "What are the pack prices and how do I inquire for bulk or store orders?",
       answer:
-        "Consumer MRPs (all inclusive) are ₹70 for 200 ml, ₹170 for 500 ml, ₹330 for 1 Litre, and ₹1,450 for the 5 Litre bulk can. For dealership, supermarket supply, or commercial housekeeping quotes, call our Hyderabad customer care desk or email birrumalaepharma@gmail.com.",
+        "Consumer MRPs (all inclusive) are ₹70 for 200 ml, ₹170 for 500 ml, ₹330 for 1 Litre, and ₹1,450 for the 5 Litre bulk can. For dealership, supermarket supply, or commercial housekeeping quotes, call our Hyderabad customer care desk or email info@birmal.in.",
     },
     {
       id: "where-to-buy-online",

@@ -155,7 +155,7 @@ def render(work):
         <p>Send your PIN code, pack size and quantity to check availability or ask for a trade quote.</p>
         <a class="phone" href="tel:+{phone}">{contacts["primaryPhone"]}</a>
         <p>{contacts["hours"]}</p>
-        <a href="mailto:{contacts["email"]}">{contacts["email"]}</a> &nbsp; / &nbsp; <a href="mailto:{contacts["corporateEmail"]}">{contacts["corporateEmail"]}</a>
+        <a href="mailto:{contacts["email"]}">{contacts["email"]}</a>
       </div>
       <div class="maker"><strong>Manufactured by Birrumalae Pharma Private Limited</strong>
        <p>{escape(address["line1"])}, {address["line2"]},<br>Hyderabad, Telangana {address["pincode"]}, India</p></div>

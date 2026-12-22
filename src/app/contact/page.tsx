@@ -1,96 +1,109 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { enquiryTypes } from "@/config/enquiries.mjs";
 import { BRAND_CONFIG } from "@/config/brand";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle2, ShieldCheck } from "lucide-react";
 
+const initialForm = { name: "", phone: "", email: "", inquiryType: "general", message: "" };
+
+function EnquiryContext({ onSelect }: { onSelect: (type: string, message: string) => void }) {
+  const params = useSearchParams();
+  useEffect(() => {
+    const type = params.get("type") || (window.location.hash === "#dealership" ? "dealership" : "");
+    if (!enquiryTypes.some((item) => item.id === type)) return;
+    const pack = BRAND_CONFIG.products.find((item) => item.id === params.get("size"));
+    const prefix = type === "wholesale" ? "Please send a wholesale quote for" : "I would like to order";
+    onSelect(type, pack ? `${prefix} ${pack.name}. ` : "");
+  }, [params, onSelect]);
+  return null;
+}
+
 export default function ContactPage() {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    inquiryType: "Retail Household Purchase",
-    message: "",
-  });
+  const [formData, setFormData] = useState(initialForm);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent">("idle");
+  const [error, setError] = useState("");
 
-  const [submitted, setSubmitted] = useState(false);
+  const selectContext = useCallback((type: string, message: string) => {
+    setFormData((current) => ({ ...current, inquiryType: type, message: current.message || message }));
+    setStatus("idle");
+    setError("");
+  }, []);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
-  const compiledText = `BIRMAL Inquiry (${formData.inquiryType})\nName: ${formData.name}\nPhone: ${formData.phone}\nEmail: ${formData.email}\nDetails: ${formData.message}`;
-  const mailtoDispatchUrl = `mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=${encodeURIComponent(
-    `BIRMAL Inquiry: ${formData.inquiryType} - ${formData.name}`,
-  )}&body=${encodeURIComponent(compiledText)}`;
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (status === "sending") return;
+    const website = new FormData(event.currentTarget).get("website");
+    setStatus("sending");
+    setError("");
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, website }),
+        signal: AbortSignal.timeout(30000),
+      });
+      if (response.status === 400 || response.status === 429) {
+        setError(response.status === 429
+          ? "Please wait before sending another enquiry."
+          : "Check your name, phone number, email and message.");
+        setStatus("idle");
+        return;
+      }
+      if (!response.ok || !(await response.json()).ok) throw new Error();
+      setStatus("sent");
+      setFormData(initialForm);
+    } catch {
+      setStatus("idle");
+      setError("We couldn’t confirm that your enquiry was sent.");
+    }
+  }
 
   return (
     <div className="w-full bg-brand-canvas pb-20">
       <PageHeroBanner
         eyebrow="GET IN TOUCH"
         title="Contact BIRMAL"
-        description="Contact Birrumalae Pharma in Mallapur, Hyderabad for BIRMAL floor cleaner orders and wholesale enquiries. Please order online or through a retailer."
+        description="Ask about a product, request a wholesale quote or get help with an order."
       />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-          {/* Left Column (7 cols): Interactive Dispatch Form */}
-          <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-10 border border-brand-border shadow-soft">
-            {submitted ? (
-              <div className="text-center py-8 space-y-5">
-                <div className="w-14 h-14 rounded-full bg-brand-sage text-brand-emerald flex items-center justify-center mx-auto">
-                  <CheckCircle2 className="w-8 h-8" />
-                </div>
-                <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand-pine">
-                  Ready to Send, {formData.name}
-                </h2>
-                <p className="text-sm text-brand-pine-muted max-w-md mx-auto leading-relaxed">
-                  Open your email app to review and send your enquiry to{" "}
-                  {BRAND_CONFIG.contacts.corporateEmail}.
-                </p>
-
-                <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-                  <a
-                    href={mailtoDispatchUrl}
-                    className="btn-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-full bg-brand-pine hover:bg-brand-pine-deep text-white text-xs font-extrabold uppercase tracking-wider"
-                  >
-                    <Mail className="w-4 h-4" />
-                    <span>Open email app</span>
-                  </a>
-                </div>
-
-                <div className="pt-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setFormData({
-                        name: "",
-                        phone: "",
-                        email: "",
-                        inquiryType: "Retail Household Purchase",
-                        message: "",
-                      });
-                    }}
-                    className="text-xs font-bold text-brand-pine-muted hover:text-brand-pine underline underline-offset-4 py-2"
-                  >
-                    Edit or write a new inquiry
-                  </button>
-                </div>
+          <Suspense fallback={null}>
+            <EnquiryContext onSelect={selectContext} />
+          </Suspense>
+          <div id="enquiry" className="lg:col-span-7 scroll-mt-24 bg-white rounded-3xl p-6 sm:p-10 border border-brand-border shadow-soft">
+            {status === "sent" ? (
+              <div role="status" className="text-center py-8 space-y-5">
+                <CheckCircle2 className="w-12 h-12 mx-auto text-brand-emerald" />
+                <h2 className="font-display text-2xl font-bold text-brand-pine">Enquiry sent</h2>
+                <p>Thank you. Our team will get back to you using the details you provided.</p>
+                <button type="button" onClick={() => setStatus("idle")}
+                  className="text-sm font-bold underline underline-offset-4">
+                  Send another enquiry
+                </button>
               </div>
             ) : (
-              <form id="dealership" onSubmit={handleSubmit} className="space-y-5">
+              <form id="dealership" onSubmit={handleSubmit} className="space-y-5 scroll-mt-24" aria-busy={status === "sending"}>
+                <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand-pine">
+                  How can we help?
+                </h2>
+                <input type="text" name="website" className="hidden" aria-hidden="true" tabIndex={-1} autoComplete="off" />
                 <div>
-                  <span className="text-xs font-extrabold uppercase tracking-[0.14em] text-brand-emerald block mb-1">
-                    ONLINE INQUIRY
-                  </span>
-                  <h2 className="font-display text-2xl sm:text-3xl font-bold text-brand-pine">
-                    Send Us a Message
-                  </h2>
+                  <label htmlFor="contact-type" className="block text-xs font-bold text-brand-pine mb-1.5">
+                    Enquiry type
+                  </label>
+                  <select
+                    id="contact-type"
+                    value={formData.inquiryType}
+                    onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
+                    className="w-full px-4 min-h-[46px] rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-pine focus:ring-2 focus:ring-brand-emerald"
+                  >
+                    {enquiryTypes.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
+                  </select>
                 </div>
-
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label
@@ -100,7 +113,7 @@ export default function ContactPage() {
                       Full Name *
                     </label>
                     <input
-                      id="contact-name"
+                      id="contact-name" maxLength={90} autoComplete="name"
                       type="text"
                       required
                       placeholder="e.g. Ramesh Kumar"
@@ -118,7 +131,7 @@ export default function ContactPage() {
                       Phone Number *
                     </label>
                     <input
-                      id="contact-phone"
+                      id="contact-phone" maxLength={26} autoComplete="tel"
                       type="tel"
                       required
                       placeholder="e.g. +91 98765 43210"
@@ -130,7 +143,7 @@ export default function ContactPage() {
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
+                  <div className="sm:col-span-2">
                     <label
                       htmlFor="contact-email"
                       className="block text-xs font-extrabold uppercase tracking-wider text-brand-pine mb-1.5"
@@ -138,39 +151,16 @@ export default function ContactPage() {
                       Email Address *
                     </label>
                     <input
-                      id="contact-email"
+                      id="contact-email" maxLength={254} autoComplete="email"
                       type="email"
                       required
-                      placeholder="e.g. ramesh@example.com"
+                      placeholder="Your email address"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full px-4 min-h-[46px] rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-pine focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/25"
                     />
                   </div>
 
-                  <div>
-                    <label
-                      htmlFor="contact-type"
-                      className="block text-xs font-extrabold uppercase tracking-wider text-brand-pine mb-1.5"
-                    >
-                      Inquiry Type
-                    </label>
-                    <select
-                      id="contact-type"
-                      value={formData.inquiryType}
-                      onChange={(e) => setFormData({ ...formData, inquiryType: e.target.value })}
-                      className="w-full px-4 min-h-[46px] rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-pine focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/25"
-                    >
-                      <option value="Retail Household Purchase">Retail Household Purchase</option>
-                      <option value="Bulk Orders & Commercial Supply">
-                        Bulk Orders &amp; Commercial Supply
-                      </option>
-                      <option value="Distributor / Dealership Inquiry">
-                        Distributor / Dealership Inquiry
-                      </option>
-                      <option value="Customer Care & Feedback">Customer Care &amp; Feedback</option>
-                    </select>
-                  </div>
                 </div>
 
                 <div>
@@ -178,25 +168,32 @@ export default function ContactPage() {
                     htmlFor="contact-msg"
                     className="block text-xs font-extrabold uppercase tracking-wider text-brand-pine mb-1.5"
                   >
-                    Message / Quantity Requirements *
+                    Message *
                   </label>
                   <textarea
-                    id="contact-msg"
+                    id="contact-msg" maxLength={2500} autoComplete="off"
                     rows={4}
                     required
-                    placeholder="Tell us your city, bottle sizes, or store requirements..."
+                    placeholder="Tell us how we can help. For orders, include your PIN code and quantity."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     className="w-full p-4 rounded-xl bg-brand-canvas border border-brand-border text-sm text-brand-pine focus:outline-none focus:border-brand-emerald focus:ring-2 focus:ring-brand-emerald/25"
                   />
                 </div>
 
+                {error && (
+                  <p role="alert" className="text-sm text-red-800">
+                    {error} You can also email{" "}
+                    <a className="underline" href={`mailto:${BRAND_CONFIG.contacts.email}`}>{BRAND_CONFIG.contacts.email}</a>.
+                  </p>
+                )}
                 <button
                   type="submit"
+                  disabled={status === "sending"}
                   className="btn-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 min-h-[48px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
                 >
                   <Send className="w-4 h-4" />
-                  <span>Prepare email</span>
+                  <span>{status === "sending" ? "Sending…" : "Send Enquiry"}</span>
                 </button>
               </form>
             )}
@@ -249,19 +246,13 @@ export default function ContactPage() {
                   <Mail className="w-5 h-5 text-brand-emerald shrink-0 mt-0.5" />
                   <div>
                     <strong className="block text-brand-pine text-xs uppercase tracking-wider mb-0.5">
-                      Email Communication
+                      Email
                     </strong>
                     <a
                       href={`mailto:${BRAND_CONFIG.contacts.email}`}
                       className="text-sm text-brand-emerald font-semibold hover:underline block"
                     >
                       {BRAND_CONFIG.contacts.email}
-                    </a>
-                    <a
-                      href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}`}
-                      className="text-xs text-brand-pine-muted hover:underline block mt-0.5"
-                    >
-                      {BRAND_CONFIG.contacts.corporateEmail}
                     </a>
                   </div>
                 </div>
@@ -279,11 +270,11 @@ export default function ContactPage() {
 
               <div className="pt-2 border-t border-brand-border">
                 <a
-                  href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=BIRMAL%20order%20enquiry`}
+                  href={`mailto:${BRAND_CONFIG.contacts.email}`}
                   className="btn-interactive w-full inline-flex items-center justify-center gap-2 px-6 min-h-[46px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
                 >
                   <Mail className="w-4 h-4" />
-                  <span>Email our sales team</span>
+                  <span>Email Birmal</span>
                 </a>
               </div>
             </div>

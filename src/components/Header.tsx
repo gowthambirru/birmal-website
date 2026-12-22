@@ -194,7 +194,7 @@ export function Header() {
                           <span>Call Us</span>
                         </a>
                         <a
-                          href={`mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=BIRMAL%20order%20enquiry`}
+                          href={`mailto:${BRAND_CONFIG.contacts.email}`}
                           className="btn-interactive inline-flex items-center justify-center gap-2 min-h-[46px] px-4 rounded-full bg-brand-emerald text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
                         >
                           <Mail className="w-4 h-4" />

@@ -40,10 +40,6 @@ export function PackSelectorShowcase({
 
   const current = products.find((p) => p.id === selectedId) || products[2];
 
-  const mailPackUrl = `mailto:${BRAND_CONFIG.contacts.corporateEmail}?subject=BIRMAL%20order%20enquiry&body=${encodeURIComponent(
-    `Hello, I would like to order ${current.name} (MRP ₹${current.mrp}).`,
-  )}`;
-
   return (
     <section id="packs" className="bg-brand-canvas py-16 sm:py-22 lg:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -192,13 +188,13 @@ export function PackSelectorShowcase({
                   </div>
 
                   <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
-                    <a
-                      href={mailPackUrl}
+                    <Link
+                      href={`/contact/?type=purchase&size=${current.id}#enquiry`}
                       className="btn-interactive inline-flex items-center justify-center gap-2 px-7 min-h-[48px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill hover:shadow-pill-hover"
                     >
                       <Mail className="w-4 h-4" />
                       <span>Enquire about {current.volume}</span>
-                    </a>
+                    </Link>
                     <Link
                       href={tradeHref}
                       className="btn-interactive inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-full bg-brand-sand hover:bg-brand-sage text-brand-pine border border-brand-border text-xs font-bold uppercase tracking-wider"

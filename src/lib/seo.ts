@@ -54,7 +54,7 @@ export const pages = {
     label: "Contact",
     title: "Contact BIRMAL | Birrumalae Pharma, Mallapur, Hyderabad",
     description:
-      "Call +91 40 4700 0102 for BIRMAL floor cleaner orders, dealership enquiries and customer care. Find office hours, email and the plant address.",
+      "Call +91 40 4700 0102 for BIRMAL floor cleaner orders, dealership enquiries and customer care. Email info@birmal.in or send an enquiry online.",
   },
 };
 

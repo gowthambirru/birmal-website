@@ -2,5 +2,12 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "birmal-website",
   "pages_build_output_dir": "./out",
+  "d1_databases": [
+    {
+      "binding": "LIMITS",
+      "database_name": "birmal-enquiry-limits",
+      "database_id": "0488023d-30d0-4cde-9a65-16d3f966fcb0"
+    }
+  ],
   "compatibility_date": "2026-11-26"
 }

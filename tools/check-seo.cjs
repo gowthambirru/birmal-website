@@ -25,6 +25,9 @@ for (const file of files) {
     );
   }
   if (/\.(html|txt|xml|js|svg|json)$/.test(file)) {
+    for (const match of read(file).matchAll(/[a-z0-9._%+-]+@(?:birmal\.in|gmail\.com)\b/gi)) {
+      assert.equal(match[0], "info@birmal.in", "Unexpected contact email in " + file);
+    }
     assert(!/wa\.me\/\d/.test(read(file)), "Unexpected direct WhatsApp link in " + file);
   }
 }
@@ -51,6 +54,9 @@ for (const url of sitemap) {
   ];
   const org = graph.find((node) => node["@type"] === "Organization");
   assert.equal(org.telephone, phone);
+  assert.equal(org.email, "info@birmal.in");
+  const emails = doc.querySelectorAll('a[href^="mailto:"]');
+  assert(emails.length && emails.every((a) => a.getAttribute("href") === "mailto:info@birmal.in"), path);
   assert(org.address.streetAddress.includes("Shed No. 8"));
   assert.equal(org.brand.name, "BIRMAL");
   assert(graph.some((node) => node["@type"] === "WebSite" && node.url === origin + "/"));
