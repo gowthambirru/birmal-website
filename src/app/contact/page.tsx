@@ -2,6 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
+import { monthlyUsage } from "@/lib/usage";
 import { enquiryTypes } from "@/config/enquiries.mjs";
 import { BRAND_CONFIG } from "@/config/brand";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
@@ -15,6 +16,14 @@ function EnquiryContext({ onSelect }: { onSelect: (type: string, message: string
     const type = params.get("type") || (window.location.hash === "#dealership" ? "dealership" : "");
     if (!enquiryTypes.some((item) => item.id === type)) return;
     const pack = BRAND_CONFIG.products.find((item) => item.id === params.get("size"));
+    if (type === "wholesale" && pack?.id === "5l") {
+      const usage = monthlyUsage(params.get("buckets") || "", params.get("days") || "", pack);
+      if (usage) {
+        const quantity = usage.cans === 1 ? "one 5 L can" : `${usage.cans} × 5 L cans`;
+        onSelect(type, `Please quote for ${quantity} of Birmal floor cleaner. We use about ${usage.total} buckets per month (${usage.litres} L of concentrate). Our delivery PIN code is `);
+        return;
+      }
+    }
     const prefix = type === "wholesale" ? "Please send a wholesale quote for" : "I would like to order";
     onSelect(type, pack ? `${prefix} ${pack.name}. ` : "");
   }, [params, onSelect]);

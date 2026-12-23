@@ -178,7 +178,7 @@ export const BRAND_CONFIG = {
       sceneTitle: "Outdoor Balcony",
       sceneSubtitle: "Granite, Pavers & Muddy Paths",
       image: "/images/lifestyle/about-balcony.webp",
-      tip: "Cuts monsoon mud and outdoor grit on rough granite—add a third cap for heavy dirt.",
+      tip: "Sweep loose grit from the balcony before mopping. Change the water when it turns muddy.",
     },
     {
       id: "tiles",
@@ -194,7 +194,7 @@ export const BRAND_CONFIG = {
       sceneTitle: "Bathrooms & Drains",
       sceneSubtitle: "Ceramic, Sinks & Corners",
       image: "/images/lifestyle/how-to-use-step3.webp",
-      tip: "Use neat on tough drain corners for 10 minutes before rinsing to clear soap scum and odour.",
+      tip: "Use a separate mop for bathroom tiles and change the water before cleaning another room.",
     },
   ] as SurfaceGuide[],
 
@@ -202,8 +202,8 @@ export const BRAND_CONFIG = {
   benefitHighlights: [
     {
       id: "concentrated",
-      title: "2X Concentrated",
-      summary: "Just 2 caps (15 ml) clean a full 5-litre bucket.",
+      title: "Concentrated formula",
+      summary: "Mix two caps (15 ml) in 5 litres of water for daily mopping.",
       icon: "Droplets",
     },
     {
@@ -220,8 +220,8 @@ export const BRAND_CONFIG = {
     },
     {
       id: "safe-dry",
-      title: "Family & Pet Friendly",
-      summary: "Safe for bare feet, kids, and pets once diluted and dry.",
+      title: "Pine Fresh fragrance",
+      summary: "A fresh pine scent for your home or shop after mopping.",
       icon: "ShieldCheck",
     },
   ],
@@ -234,11 +234,11 @@ export const BRAND_CONFIG = {
       icon: "Coins",
       headline: "One 1L Bottle Covers 65+ Buckets",
       description:
-        "Ordinary diluted phenyl finishes in days. BIRMAL packs pure pine concentrate—just 15 ml per 5L bucket runs ~₹5 per mop across a 1,500 sq.ft home.",
+        "At the ₹330 MRP, a 1 litre bottle costs ₹5 per full bucket when you mix 15 ml in 5 litres of water.",
       bulletPoints: [
         "1 Litre yields 66 buckets (330+ litres at 15 ml / 5L)",
         "Only ₹5.00 per 5L bucket on the 1L family pack",
-        "Less plastic thrown out and fewer monthly refills",
+        "At two buckets per day, one bottle lasts 33 days",
       ],
       image: "/images/lifestyle/about-indoor.webp",
     },
@@ -258,15 +258,15 @@ export const BRAND_CONFIG = {
     },
     {
       id: "trusted",
-      title: "Hyderabad Pharma Standards",
+      title: "Made in Hyderabad",
       icon: "ShieldCheck",
       headline: "Made by Birrumalae Pharma in Mallapur",
       description:
-        "Every batch is blended and sealed at our Mallapur facility for steady viscosity, reliable 99.9% germ protection, and clean pine odour control.",
+        "Birrumalae Pharma blends and packs Birmal in Mallapur, Hyderabad. Our local team handles pack availability, pricing and trade enquiries.",
       bulletPoints: [
         "Tamper-evident sealed green caps on every pack",
-        "Safe once diluted and air-dried for families & pets",
-        "Crisp pine oil scent keeps flies and damp odours away",
+        "Four pack sizes from 200 ml to 5 L",
+        "Pine Fresh fragrance",
       ],
       image: "/images/lifestyle/about-balcony.webp",
     },
@@ -276,11 +276,11 @@ export const BRAND_CONFIG = {
       icon: "Sparkles",
       headline: "Pour, Mop & Let Dry in Minutes",
       description:
-        "Built for busy Indian mornings and commercial housekeeping teams. Measure two caps into half a bucket, wring well, and walk away.",
+        "Measure two caps into 5 litres of clean water, wring the mop well and wipe the floor evenly.",
       bulletPoints: [
         "Calibrated bottle cap doubles as a 7.5 ml scoop",
-        "Fast air-drying finish cuts slip risk indoors",
-        "Works undiluted on drain traps and bathroom stains",
+        "Let the floor dry before walking on it",
+        "Change the water when it gets dirty",
       ],
       image: "/images/lifestyle/how-to-use-step1.webp",
     },
@@ -303,7 +303,7 @@ export const BRAND_CONFIG = {
       description:
         "Stir two caps (15 ml) of Birmal into 5 litres of clean water.",
       image: "/images/lifestyle/birmal/mix.webp",
-      note: "Use 3 caps for greasy kitchens or muddy balconies.",
+      note: "Measure the water before adding the concentrate.",
     },
     {
       step: 3,
@@ -312,7 +312,7 @@ export const BRAND_CONFIG = {
       description:
         "Mop evenly and let the floor air-dry. No second rinse needed.",
       image: "/images/lifestyle/how-to-use-step3.webp",
-      note: "For drains or stubborn tiles, apply undiluted for 10 min then rinse.",
+      note: "Rinse the mop and let it dry between uses.",
     },
   ],
 
@@ -407,14 +407,14 @@ export const BRAND_CONFIG = {
       category: "Product & Safety",
       question: "Is BIRMAL safe for homes with children and pets?",
       answer:
-        "Yes. Once diluted as directed (2 caps in 5 litres of water) and left to dry, floors are safe for bare feet, toddlers, and pets. Keep the sealed concentrate bottle out of children's reach.",
+        "Follow the bottle label and keep the concentrate and mop water out of reach. Keep children and pets away while cleaning. For a pet store or a home with animals, ask your vet to review the ingredients for the species in your care before use.",
     },
     {
       id: "dilution-ratio",
       category: "Usage & Dilution",
       question: "How much BIRMAL should I mix per bucket?",
       answer:
-        "Mix 2 full caps (15 ml) into a 5-litre bucket of water for everyday mopping—no second rinse needed. For stubborn bathroom spots or drain corners, apply undiluted for 10 minutes before rinsing.",
+        "Measure 15 ml (two caps) of Birmal floor cleaner into 5 litres of clean water. For a 10 litre bucket filled halfway, use the same 15 ml. Wring out the mop before wiping the floor.",
     },
     {
       id: "marble-granite-safe",
@@ -428,7 +428,7 @@ export const BRAND_CONFIG = {
       category: "Product & Safety",
       question: "How long does the pine aroma last?",
       answer:
-        "Natural distilled pine oil clears kitchen and damp monsoon odours cleanly and leaves rooms smelling fresh for 8–12 hours after mopping.",
+        "Birmal leaves a fresh pine scent after mopping. How long you notice it depends on ventilation, foot traffic and the room.",
     },
     {
       id: "bulk-dealership",
@@ -436,6 +436,20 @@ export const BRAND_CONFIG = {
       question: "What are the pack prices and how do I inquire for bulk or store orders?",
       answer:
         "Consumer MRPs (all inclusive) are ₹70 for 200 ml, ₹170 for 500 ml, ₹330 for 1 Litre, and ₹1,450 for the 5 Litre bulk can. For dealership, supermarket supply, or commercial housekeeping quotes, call our Hyderabad customer care desk or email info@birmal.in.",
+    },
+    {
+      id: "floor-odour",
+      category: "Usage & Dilution",
+      question: "Why does my floor smell bad after mopping?",
+      answer:
+        "Check the mop head and bucket first. A damp mop or dirty water can spread odours from one room to another. Wash and dry the mop, change cloudy water and clean the source of the smell before mopping again. If the smell returns in the same spot, check for a leak or drain problem.",
+    },
+    {
+      id: "shop-usage",
+      category: "Orders & Dealership",
+      question: "Which floor cleaner pack should I buy for a shop in Hyderabad?",
+      answer:
+        "At two 5 litre buckets a day for 26 days, a shop uses 780 ml of concentrate. A 1 litre bottle covers that month. For larger shops and showrooms, a 5 litre can makes 333 full buckets. Share your PIN code and quantity for a local quote.",
     },
     {
       id: "where-to-buy-online",

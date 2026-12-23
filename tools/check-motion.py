@@ -85,6 +85,8 @@ def check_promotion(browser):
     page.route("**/*", serve_export)
     page.goto("https://site.test/")
     dialog = page.get_by_role("dialog")
+    expect(dialog).to_have_count(0)
+    page.get_by_role("button", name="Check prices").tap()
     expect(dialog).to_be_visible(timeout=8000)
     assert dialog.evaluate("d => d.scrollWidth <= d.clientWidth && d.scrollHeight <= d.clientHeight")
     dialog.get_by_role("button", name="5 Litres").tap()
@@ -114,6 +116,38 @@ def check_promotion(browser):
     print("mobile promotion and scroll effects passed")
 
 
+def check_bulk_quote(browser):
+    page = browser.new_page(viewport={"width": 360, "height": 800})
+    page.route("**/*", serve_export)
+    page.goto("https://site.test/bulk-floor-cleaner/")
+    status = page.locator('[role="status"]')
+    buckets = page.get_by_label("5 L buckets per day")
+    days = page.get_by_label("Cleaning days per month")
+    quote = page.get_by_role("link", name="Get a quote for this amount")
+    expect(status).to_contain_text("4.5 L")
+    for value in ("", "0", "-1", "2.5", "10001"):
+        buckets.fill(value)
+        expect(quote).to_have_count(0)
+    buckets.fill("2")
+    days.fill("32")
+    expect(quote).to_have_count(0)
+    days.fill("26")
+    expect(status).to_contain_text("0.78 L")
+    days.fill("1")
+    buckets.fill("333")
+    expect(status).to_contain_text("1 × 5 L can")
+    buckets.fill("334")
+    expect(status).to_contain_text("2 × 5 L cans")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    quote.click()
+    expect(page.locator("#contact-type")).to_have_value("wholesale")
+    expect(page.locator("#contact-msg")).to_have_value(re.compile(r".*2 × 5 L cans.*334 buckets.*5\.01 L.*"))
+    page.goto("https://site.test/contact/?type=wholesale&size=5l&buckets=0&days=1")
+    expect(page.locator("#contact-msg")).to_have_value(re.compile("Please send a wholesale quote for BIRMAL.*"))
+    page.close()
+    print("bulk usage, input limits and quote handoff passed")
+
+
 if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(
@@ -126,4 +160,5 @@ if __name__ == "__main__":
         check(browser, "missing application scripts", block_chunks=True)
         check(browser, "CSS fallback", scripts=False)
         check_promotion(browser)
+        check_bulk_quote(browser)
         browser.close()

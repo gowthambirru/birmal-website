@@ -4,9 +4,9 @@ export const origin = "https://birmal.in";
 export const pages = {
   "/": {
     label: "BIRMAL",
-    title: "BIRMAL | Concentrated Pine Floor Cleaner from Hyderabad",
+    title: "Birmal Floor Cleaner | Concentrated Pine Fresh, Hyderabad",
     description:
-      "BIRMAL is a concentrated pine floor cleaner made by Birrumalae Pharma in Hyderabad. Compare 200 ml to 5 L packs for marble, granite and tile floors.",
+      "Birmal is a concentrated pine floor cleaner made in Hyderabad for homes and shops. Compare 200 ml to 5 L packs, check prices or request a bulk quote.",
   },
   "/products/": {
     label: "Floor cleaner packs",
@@ -16,9 +16,9 @@ export const pages = {
   },
   "/bulk-floor-cleaner/": {
     label: "Bulk floor cleaner",
-    title: "Bulk Floor Cleaner in Hyderabad | BIRMAL 5 L Cans",
+    title: "5 L Bulk Floor Cleaner Supplier in Hyderabad | Birmal",
     description:
-      "Plan your monthly floor cleaner supply for offices, apartments and schools. Ask Birrumalae Pharma in Mallapur, Hyderabad for 5 L quotes and dealer terms.",
+      "Plan floor cleaner supply for shops, showrooms and offices. Calculate monthly usage, see the cost per bucket and request a 5 L quote from Birmal in Hyderabad.",
   },
   "/catalogue/": {
     label: "Catalogue",
@@ -28,7 +28,7 @@ export const pages = {
   },
   "/about/": {
     label: "About BIRMAL",
-    title: "Birrumalae Pharma | BIRMAL Floor Cleaner Manufacturer",
+    title: "Birmal Floor Cleaner Manufacturer in Hyderabad | Birrumalae Pharma",
     description:
       "Meet Birrumalae Pharma Private Limited, the manufacturer of BIRMAL concentrated pine floor cleaner in Mallapur, Hyderabad, Telangana.",
   },
@@ -48,7 +48,7 @@ export const pages = {
     label: "Frequently asked questions",
     title: "How to Use BIRMAL Floor Cleaner | Dilution & Pack FAQs",
     description:
-      "How much BIRMAL goes in a 5 litre bucket? Find the mixing ratio for mopping, answers about marble and granite, pack prices and ordering information.",
+      "How much Birmal goes in a 5 litre bucket? Find tips for fresh-smelling floors, the mixing ratio for daily mopping, pack prices and bulk ordering details.",
   },
   "/contact/": {
     label: "Contact",

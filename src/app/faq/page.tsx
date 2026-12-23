@@ -84,7 +84,7 @@ export default function FAQPage() {
             </button>
           </div>
         ) : (
-          <Accordion.Root data-stagger type="multiple" defaultValue={["safe-kids-pets"]} className="space-y-3">
+          <Accordion.Root data-stagger type="multiple" defaultValue={["dilution-ratio"]} className="space-y-3">
             {filteredFaqs.map((faq) => (
               <Accordion.Item
                 key={faq.id}
@@ -136,11 +136,11 @@ export default function FAQPage() {
               <span>Call Desk</span>
             </a>
             <Link
-              href="/contact/"
+              href="/bulk-floor-cleaner/"
               className="btn-interactive inline-flex items-center gap-2 px-6 min-h-[44px] rounded-full bg-brand-emerald hover:bg-brand-emerald-hover text-white text-xs font-extrabold uppercase tracking-wider shadow-pill"
             >
               <MessageCircle className="w-4 h-4" />
-              <span>Contact Form</span>
+              <span>Estimate bulk supply</span>
             </Link>
           </div>
         </div>

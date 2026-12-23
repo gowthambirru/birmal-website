@@ -89,7 +89,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     title: "Natural Pine Freshness",
     category: "lifestyle",
     src: "/images/lifestyle/faq-splash.webp",
-    description: "Concentrated pine extract leaves rooms smelling crisp for 8–12 hours.",
+    description: "Birmal Pine Fresh concentrate leaves a fresh pine scent after mopping.",
   },
 ];
 

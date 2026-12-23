@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import * as Tabs from "@radix-ui/react-tabs";
+import { bucketCost } from "@/lib/usage";
 import { BRAND_CONFIG } from "@/config/brand";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { PackSelectorShowcase } from "@/components/PackSelectorShowcase";
@@ -29,7 +30,7 @@ export default function ProductsPage() {
       <PageHeroBanner
         eyebrow="PACK SIZES & PRICING"
         title="BIRMAL Pine Floor Cleaner"
-        description="From a 200 ml trial bottle to a 5 litre can."
+        description="Compare prices and cost per 5 litre bucket, from the 200 ml trial bottle to the 5 litre can."
       >
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <a
@@ -163,9 +164,10 @@ export default function ProductsPage() {
                   <tr className="bg-brand-sand border-b border-brand-border text-[11px] font-extrabold uppercase tracking-wider text-brand-pine">
                     <th className="py-4 px-5">Pack Size</th>
                     <th className="py-4 px-5">Best For</th>
-                    <th className="py-4 px-5">5L Buckets / Bottle</th>
+                    <th className="py-4 px-5">5 L buckets per pack</th>
                     <th className="py-4 px-5">Total Solution</th>
                     <th className="py-4 px-5">Consumer MRP</th>
+                    <th className="py-4 px-5">Cost per bucket</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-brand-border text-sm">
@@ -186,13 +188,16 @@ export default function ProductsPage() {
                       </td>
                       <td className="py-4 px-5 text-brand-pine-muted">{pack.bestFor}</td>
                       <td className="py-4 px-5 font-bold text-brand-emerald tabular-nums">
-                        ~{pack.bucketsCount} buckets
+                        {pack.bucketsCount} buckets
                       </td>
                       <td className="py-4 px-5 text-brand-pine-muted tabular-nums">
                         {pack.solutionLitres}L+
                       </td>
                       <td className="py-4 px-5 font-extrabold text-brand-pine tabular-nums">
                         ₹{pack.mrp.toLocaleString("en-IN")}.00
+                      </td>
+                      <td className="py-4 px-5 font-bold text-brand-emerald tabular-nums">
+                        ₹{bucketCost(pack)}
                       </td>
                     </tr>
                   ))}
@@ -201,7 +206,7 @@ export default function ProductsPage() {
             </div>
             <div className="px-5 py-3.5 bg-brand-sand/60 border-t border-brand-border flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-brand-pine-muted">
               <span>
-                Standard dilution:{" "}
+                Cost per full bucket at MRP using{" "}
                 <strong className="text-brand-pine">2 caps (15 ml) per 5L bucket</strong>
               </span>
               <span>

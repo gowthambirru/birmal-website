@@ -35,6 +35,10 @@ export function WhyBirmalSection() {
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-brand-pine tracking-[-0.02em] leading-[1.15]">
                 Made for Indian floors
               </h2>
+              <p className="text-brand-pine-muted leading-relaxed">
+                Birrumalae Pharma makes Birmal concentrated pine floor cleaner in Mallapur,
+                Hyderabad. Choose your floor type to see how to use it.
+              </p>
             </div>
 
             <div data-stagger className="grid grid-cols-1 sm:grid-cols-2 gap-4">

@@ -15,13 +15,13 @@ export default function AboutPage() {
       num: "01",
       icon: ShieldCheck,
       title: "Consistent Batch Quality",
-      desc: "Blended in Mallapur, Hyderabad under Birrumalae Pharma controls for dependable 99.9% germ protection.",
+      desc: "Birrumalae Pharma blends and packs Birmal floor cleaner at its Mallapur facility in Hyderabad.",
     },
     {
       num: "02",
       icon: Leaf,
       title: "Distilled Pine Freshness",
-      desc: "Natural pine oil removes damp kitchen and bathroom odours cleanly instead of masking them.",
+      desc: "A fresh pine fragrance after mopping, from the entrance to the kitchen.",
     },
     {
       num: "03",
@@ -33,7 +33,7 @@ export default function AboutPage() {
       num: "04",
       icon: HeartHandshake,
       title: "Concentrated Value",
-      desc: "Two caps (15 ml) clean a full 5L bucket—more washes per bottle and less plastic waste.",
+      desc: "At 15 ml per 5 litre bucket, a 1 litre bottle makes 66 full buckets for everyday mopping.",
     },
   ];
 
@@ -81,18 +81,22 @@ export default function AboutPage() {
                 Made in Mallapur, Hyderabad
               </span>
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-brand-pine tracking-[-0.02em] leading-[1.15]">
-                Less Water. Honest Yield. Stone-Safe Clean.
+                A Hyderabad floor cleaner manufacturer
               </h2>
             </div>
 
             <p className="text-sm sm:text-base text-brand-pine-muted leading-relaxed">
-              We created BIRMAL under{" "}
-              <strong className="text-brand-pine">{BRAND_CONFIG.companyLegalName}</strong> to
-              replace watered-down phenyls and harsh acid cleaners that slowly etch Indian marble.
+              <strong className="text-brand-pine">{BRAND_CONFIG.companyLegalName}</strong>{" "}
+              makes Birmal Pine Fresh floor cleaner for homes and businesses. We pack the same
+              green concentrate in 200 ml, 500 ml and 1 litre bottles and a 5 litre can.
             </p>
             <p className="text-sm sm:text-base text-brand-pine-muted leading-relaxed">
-              Two caps (15 ml) in 5 litres of water cut kitchen oil, dust, and footprints
-              quickly—leaving a crisp pine finish that is safe barefoot once dry.
+              For a shop, showroom or housekeeping team, start with the number of buckets you
+              mix each day. Our{" "}
+              <Link href="/bulk-floor-cleaner/" className="font-bold underline underline-offset-4">
+                bulk floor cleaner calculator
+              </Link>{" "}
+              estimates monthly consumption and helps you request a quote.
             </p>
 
             {/* Statutory Registration Card */}

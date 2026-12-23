@@ -24,6 +24,7 @@ const manufacturer = {
     "@type": "Brand",
     "@id": origin + "/#brand",
     name: brand.name,
+    alternateName: "Birmal Floor Cleaner",
     url: origin + "/",
     logo: origin + "/logo.png",
   },
@@ -34,7 +35,9 @@ const site = {
   "@id": origin + "/#website",
   url: origin + "/",
   name: brand.name,
-  alternateName: brand.fullName,
+  alternateName: ["Birmal Floor Cleaner", brand.fullName, "birmal.in"],
+  inLanguage: "en-IN",
+  about: { "@id": manufacturer.brand["@id"] },
   publisher: { "@id": manufacturer["@id"] },
 };
 
@@ -56,6 +59,7 @@ function productGroup() {
       name: "BIRMAL Pine Floor Cleaner " + pack.volume,
       url: origin + "/products/?size=" + pack.id,
       size: pack.volume,
+      brand: { "@id": manufacturer.brand["@id"] },
       image: origin + pack.image,
       description: pack.description,
       additionalProperty: {
@@ -77,6 +81,9 @@ export function SearchData({ path }: { path: SitePath }) {
     description,
     url,
     isPartOf: { "@id": site["@id"] },
+    inLanguage: "en-IN",
+    ...(path === "/" && { mainEntity: { "@id": manufacturer.brand["@id"] } }),
+    ...(path === "/about/" && { mainEntity: { "@id": manufacturer["@id"] } }),
     ...(path === "/products/" && { mainEntity: productGroup() }),
     ...(path !== "/" && {
       breadcrumb: {

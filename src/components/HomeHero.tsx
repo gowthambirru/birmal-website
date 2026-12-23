@@ -6,7 +6,7 @@ import { BuyPrompt } from "./BuyPrompt";
 import { PointerStage } from "./PointerStage";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronLeft, ChevronRight, Play } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 
 const packs = BRAND_CONFIG.products;
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -36,16 +36,16 @@ export function HomeHero() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="hero-copy relative z-10">
             <p className="intro flex items-center gap-3 text-xs font-extrabold tracking-[0.16em] uppercase text-brand-lime">
-              <span className="w-8 h-0.5 bg-current" /> Birmal floor cleaner
+              <span className="w-8 h-0.5 bg-current" /> Made in Hyderabad
             </p>
             <h1 className="intro mt-5 font-extrabold tracking-[-0.058em] leading-[1.08]">
-              Just two caps.
+              Birmal{" "}
               <br />
-              <span className="text-brand-lime">That&apos;s Birmal power.</span>
+              <span className="text-brand-lime">Floor Cleaner</span>
             </h1>
             <p className="intro mt-5 text-pretty max-w-md text-white/90 text-base sm:text-lg leading-relaxed">
-              Mix two caps of Birmal concentrate with five litres of water to mop marble, granite
-              and tiles.
+              Just two caps (15 ml) in five litres of water. Our green concentrate leaves a
+              fresh pine scent on marble, granite and tile floors in homes and shops.
             </p>
             <div className="intro flex flex-wrap items-center gap-3 min-[360px]:gap-5 sm:gap-8 mt-7 sm:mt-9 text-xs min-[360px]:text-sm font-bold">
               <PointerStage as="span" className="magnetic inline-flex">
@@ -56,16 +56,14 @@ export function HomeHero() {
                   Explore packs <ArrowRight size={18} />
                 </Link>
               </PointerStage>
-              <a
-                href="#films"
-                className="watch-link flex items-center gap-2 min-h-12 hover:text-brand-lime transition-colors"
-              >
-                <span className="grid place-items-center size-8 rounded-full border border-current">
-                  <Play size={13} fill="currentColor" />
-                </span>
-                Watch ads
-              </a>
+              <BuyPrompt pack={pack} onSelect={setIndex} />
             </div>
+            <Link
+              href="/bulk-floor-cleaner/"
+              className="intro mt-4 inline-flex items-center gap-2 py-2 text-sm font-semibold text-brand-lime hover:underline underline-offset-4"
+            >
+              5 L bulk supply for businesses <ArrowRight size={16} />
+            </Link>
           </div>
         </div>
         <div
@@ -178,7 +176,6 @@ export function HomeHero() {
           </div>
         </div>
       </PointerStage>
-      <BuyPrompt pack={pack} onSelect={setIndex} />
     </>
   );
 }

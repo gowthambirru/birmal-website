@@ -62,7 +62,26 @@ for (const url of sitemap) {
   assert(graph.some((node) => node["@type"] === "WebSite" && node.url === origin + "/"));
   const page = graph.find((node) => node.url === url && node["@id"].endsWith("#page"));
   assert(page && (path === "/" || page.breadcrumb.itemListElement.at(-1).item === url));
-  if (path === "/products/") assert.equal(page.mainEntity.hasVariant.length, 4);
+  if (path === "/") {
+    assert.match(title, /^Birmal Floor Cleaner/i);
+    assert.match(doc.querySelector("h1").text, /Birmal\s+Floor Cleaner/i);
+    assert.equal(page.mainEntity["@id"], org.brand["@id"]);
+    assert(doc.querySelector('main a[href="/bulk-floor-cleaner/"]'));
+  }
+  if (path === "/bulk-floor-cleaner/") {
+    assert.match(doc.querySelector("h1").text, /floor cleaner in Hyderabad/i);
+    assert.match(doc.querySelector("main").text, /₹\d+\.\d{2} per bucket/);
+    assert(doc.querySelector('a[href*="type=wholesale"]'));
+  }
+  if (path === "/products/") {
+    const packs = page.mainEntity.hasVariant;
+    assert.equal(packs.length, 4);
+    assert.equal(new Set(packs.map((pack) => pack.url)).size, packs.length);
+    for (const pack of packs) {
+      assert.equal(pack.brand["@id"], org.brand["@id"]);
+      assert(existsSync(join("out", new URL(pack.image).pathname)));
+    }
+  }
   assert(
     doc.querySelectorAll('a[href^="tel:"]').every((a) => a.getAttribute("href") === "tel:" + phone),
   );

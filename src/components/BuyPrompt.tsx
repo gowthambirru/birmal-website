@@ -1,14 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, X } from "lucide-react";
 import { BRAND_CONFIG, type ProductSize } from "@/config/brand";
-
-const sessionKey = "birmal-buy-prompt";
-let shown = false;
 
 export function BuyPrompt({
   pack,
@@ -17,42 +13,14 @@ export function BuyPrompt({
   pack: ProductSize;
   onSelect: (index: number) => void;
 }) {
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    if (shown || location.hash) return;
-    try {
-      if (sessionStorage.getItem(sessionKey)) return;
-    } catch {
-      // Fall back to the module flag across client navigations.
-    }
-    const timer = window.setTimeout(() => {
-      // Never interrupt a deep link, keyboard navigation or another dialog.
-      if (scrollY > 10 || location.hash || document.activeElement !== document.body) return;
-      shown = true;
-      setOpen(true);
-      try {
-        sessionStorage.setItem(sessionKey, "1");
-      } catch {
-        // Storage is optional.
-      }
-    }, 2600);
-    return () => window.clearTimeout(timer);
-  }, []);
-
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
+    <Dialog.Root>
+      <Dialog.Trigger className="min-h-12 font-bold underline underline-offset-4 hover:text-brand-lime">
+        Check prices
+      </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="buy-overlay fixed inset-0 z-50 bg-brand-pine-deep/70" />
-        <Dialog.Content
-          className="buy-prompt"
-          onCloseAutoFocus={(event) => {
-            event.preventDefault();
-            document
-              .querySelector<HTMLButtonElement>(".pack-cycle")
-              ?.focus({ preventScroll: true });
-          }}
-        >
+        <Dialog.Content className="buy-prompt">
           <Dialog.Close
             aria-label="Close promotion"
             className="absolute top-3 right-3 z-10 grid place-items-center size-11 bg-white rounded-full text-brand-pine hover:bg-brand-pine hover:text-white"

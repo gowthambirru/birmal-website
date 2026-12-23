@@ -38,7 +38,7 @@ export function SplitFAQSection() {
             <Accordion.Root
               type="single"
               collapsible
-              defaultValue="safe-kids-pets"
+              defaultValue="dilution-ratio"
               className="space-y-3"
             >
               {faqs.map((faq) => (

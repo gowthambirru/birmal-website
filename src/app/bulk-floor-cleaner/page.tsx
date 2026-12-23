@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, Mail } from "lucide-react";
 import { SearchData } from "@/components/SearchData";
 import { BRAND_CONFIG } from "@/config/brand";
+import { BulkCalculator } from "@/components/BulkCalculator";
+import { bucketCost, doseMl } from "@/lib/usage";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata("/bulk-floor-cleaner/");
@@ -19,15 +21,19 @@ export default function BulkPage() {
             Birrumalae Pharma · Mallapur, Hyderabad
           </p>
           <h1 className="font-display text-4xl sm:text-5xl font-bold leading-tight">
-            Bulk floor cleaner for offices and apartments
+            Bulk floor cleaner in Hyderabad
           </h1>
           <p className="text-brand-pine-muted leading-relaxed">
-            Our Hyderabad team supplies BIRMAL concentrated pine floor cleaner in 5 litre cans. For
-            a quote, send your monthly quantity and delivery PIN code. We’ll confirm availability,
-            freight and lead time before you order.
+            Birrumalae Pharma supplies Birmal concentrated pine floor cleaner in 5 litre cans for
+            shops, vehicle showrooms, offices and apartment buildings. Send us your delivery PIN
+            code and monthly requirement to check availability, freight and lead time.
           </p>
           <p className="font-bold">
             5 L can · MRP ₹{can.mrp.toLocaleString("en-IN")} including taxes
+          </p>
+          <p className="text-brand-pine-muted">
+            About <strong className="text-brand-pine">₹{bucketCost(can)} per bucket</strong> at MRP.
+            Each can makes {can.bucketsCount} full 5 litre buckets at {doseMl} ml per bucket.
           </p>
           <div className="flex gap-5 flex-wrap items-center">
             <Link
@@ -59,27 +65,37 @@ export default function BulkPage() {
         <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8 space-y-5">
           <h2 className="font-display text-3xl font-bold">How many cans do you need each month?</h2>
           <p className="text-brand-pine-muted max-w-3xl leading-relaxed">
-            Count how many 5 litre buckets your team mixes each day. At 15 ml per bucket, one can
-            covers {can.bucketsCount} full buckets. These estimates assume 30 cleaning days and
-            round up to whole cans.
+            Estimate your monthly supply at {doseMl} ml per 5 litres of water, rounded up to whole cans.
+            Take any stock you have left into account before ordering.
           </p>
-          <div data-stagger className="grid gap-4 sm:grid-cols-3">
-            {[5, 10, 20].map((buckets) => {
-              const ml = buckets * 30 * 15;
-              const cans = Math.ceil(ml / can.volumeMl);
-              return (
-                <div key={buckets} className="rounded-2xl bg-brand-sand p-6 space-y-2">
-                  <h3 className="font-semibold">{buckets} buckets a day</h3>
-                  <p className="font-display text-3xl font-bold text-brand-emerald">
-                    {cans} {cans === 1 ? "can" : "cans"}
-                  </p>
-                  <p className="text-sm text-brand-pine-muted">
-                    {buckets * 30} buckets use {ml / 1000} L of concentrate.
-                  </p>
-                </div>
-              );
-            })}
+          <BulkCalculator pack={can} />
+        </div>
+      </section>
+      <section className="mx-auto max-w-6xl px-5 pt-12 sm:px-8 sm:pt-16 space-y-6">
+        <h2 className="font-display text-3xl font-bold">Planning a cleaning routine for your business</h2>
+        <div className="grid md:grid-cols-3 gap-6 leading-relaxed text-brand-pine-muted">
+          <div>
+            <h3 className="font-bold text-brand-pine mb-2">Shops and showrooms</h3>
+            <p>Count the buckets for the entrance and sales floor separately. Two buckets a day
+              for 26 days use 780 ml, so a 1 L bottle covers that month.</p>
           </div>
+          <div>
+            <h3 className="font-bold text-brand-pine mb-2">Theatres and shared spaces</h3>
+            <p>Include lobby refills between shows and the last clean after closing. Ten buckets a
+              day for 30 days use 4.5 L, leaving 500 ml from a new can.</p>
+          </div>
+          <div>
+            <h3 className="font-bold text-brand-pine mb-2">Industrial premises</h3>
+            <p>Plan routine mopping of tiled offices, corridors and reception areas separately
+              from production floors that need specialist degreasers or disinfectants.</p>
+          </div>
+        </div>
+        <p className="max-w-3xl text-brand-pine-muted leading-relaxed">
+          Buying for a pet shop or chicken shop? Check the label and your premises’ hygiene
+          requirements first. Ask us about the formulation before use near animals or food.
+        </p>
+        <div className="flex flex-wrap gap-x-7 gap-y-3">
+          <Link className="font-bold underline underline-offset-4" href="/faq/">Floor care questions</Link>
           <Link href="/products/#how-to-use" className="inline-flex gap-2 items-center font-bold">
             See how to mix BIRMAL <ArrowRight size={18} />
           </Link>

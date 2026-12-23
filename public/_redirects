@@ -1,4 +1,3 @@
-https://birmal-website.pages.dev/* https://birmal.in/:splat 301
 # Convenience aliases and legacy subpath fallback
 /home / 301
 /product /products/ 301
