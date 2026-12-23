@@ -19,16 +19,16 @@ interface GalleryItem {
 const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: "real-bottles-lineup",
-    title: "BIRMAL Shelf-Ready Bottles",
+    title: "BIRMAL 200 ml Trial Bottles",
     category: "packs",
-    src: "/images/products/birmal-bottles-real.webp",
-    description: "Tamper-evident green-capped BIRMAL pine concentrate bottles ready for dispatch.",
+    src: "/images/products/birmal-bottles-real.webp?v=200ml-2",
+    description: "A closer look at the green cap, clear neck and ribbed base of the 200 ml trial pack.",
   },
   {
     id: "bottle-lineup",
     title: "Complete Pack Family",
     category: "packs",
-    src: "/images/products/bottle-lineup.webp",
+    src: "/images/products/bottle-lineup.webp?v=200ml-2",
     description: "From 200 ml starter bottles to 5L commercial jerry cans.",
   },
   {
@@ -59,7 +59,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
     id: "bottle-200ml",
     title: "200 ml Trial Bottle (MRP ₹70)",
     category: "packs",
-    src: "/images/products/bottle-200ml-cutout.webp",
+    src: "/images/products/bottle-200ml-cutout.webp?v=200ml-2",
     description: "Handy starter size for bathrooms and first-time home trial.",
     isCutout: true,
   },

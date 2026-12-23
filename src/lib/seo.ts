@@ -64,7 +64,7 @@ export function pageMetadata(path: SitePath): Metadata {
   const { title, description } = pages[path];
   const url = origin + path;
   const image = {
-    url: origin + "/images/birmal-floor-cleaner.jpg",
+    url: origin + "/images/birmal-floor-cleaner.jpg?v=200ml-2",
     width: 1200,
     height: 630,
     alt: "BIRMAL concentrated pine floor cleaner in four pack sizes from 200 ml to 5 L",

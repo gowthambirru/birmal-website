@@ -22,7 +22,7 @@ export default function ProductsPage() {
   const currentTab =
     BRAND_CONFIG.benefitTabs.find((t) => t.id === activeTabId) || BRAND_CONFIG.benefitTabs[0];
 
-  const pdfUrl = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/catalogue/birmal-product-catalogue-2026.pdf`;
+  const pdfUrl = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/catalogue/birmal-product-catalogue-2026.pdf?v=200ml-2`;
 
   return (
     <div className="w-full bg-brand-canvas">

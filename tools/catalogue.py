@@ -38,7 +38,7 @@ def font(family):
 
 
 def bottle(i, height):
-    src = (public / packs[i]["cutoutImage"].lstrip("/")).as_uri()
+    src = (public / packs[i]["cutoutImage"].split("?", 1)[0].lstrip("/")).as_uri()
     return f'<img style="height:{height}px" src="{src}" alt="{packs[i]["volume"]}">'
 
 

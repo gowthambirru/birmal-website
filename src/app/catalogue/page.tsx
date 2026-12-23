@@ -15,7 +15,7 @@ const CATALOGUE_PAGES = [
     subtitle: "200 ml to 5 L",
     description:
       "See the four sizes of concentrated pine floor cleaner for marble, granite and tiles.",
-    previewSrc: "/catalogue/previews/page_1.webp",
+    previewSrc: "/catalogue/previews/page_1.webp?v=200ml-2",
   },
   {
     pageNumber: 2,
@@ -23,7 +23,7 @@ const CATALOGUE_PAGES = [
     subtitle: "200 ml · 500 ml · 1 L",
     description:
       "Compare home packs by MRP and how many days each one lasts at your usual mopping rate.",
-    previewSrc: "/catalogue/previews/page_2.webp",
+    previewSrc: "/catalogue/previews/page_2.webp?v=200ml-2",
   },
   {
     pageNumber: 3,
@@ -45,7 +45,7 @@ const CATALOGUE_PAGES = [
 
 export default function CataloguePage() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const pdfUrl = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/catalogue/birmal-product-catalogue-2026.pdf`;
+  const pdfUrl = `${process.env.NEXT_PUBLIC_BASE_PATH || ""}/catalogue/birmal-product-catalogue-2026.pdf?v=200ml-2`;
 
   const selectedPage = selectedIndex !== null ? CATALOGUE_PAGES[selectedIndex] : null;
 

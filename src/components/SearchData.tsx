@@ -46,7 +46,7 @@ function productGroup() {
     url: origin + "/products/",
     name: "BIRMAL Concentrated Pine Floor Cleaner",
     description: pages["/products/"].description,
-    image: origin + "/images/products/bottle-lineup.webp",
+    image: origin + "/images/products/bottle-lineup.webp?v=200ml-2",
     brand: { "@id": manufacturer.brand["@id"] },
     manufacturer: { "@id": manufacturer["@id"] },
     variesBy: ["https://schema.org/size"],
